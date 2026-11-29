@@ -28,9 +28,11 @@ from django.contrib.auth import logout, login
 from django.utils.text import slugify
 from django.core.mail import send_mail
 
+from shop.home_categories import HOME_CATEGORY_CODES, HOME_CATEGORY_SPECS
 from shop.models import (
     BlogPost,
     Customer,
+    HomeCategoryCard,
     HomeHeroContent,
     HomeHeroSlide,
     HomePromoBanner,
@@ -1721,6 +1723,25 @@ def staff_home_banners(request):
             get_object_or_404(HomeHeroSlide, pk=sid).delete()
             messages.success(request, "Hero slide removed.")
             return redirect("administration:staff_home_banners")
+        if action == "update_home_category":
+            code = (request.POST.get("category_code") or "").strip()
+            if code not in HOME_CATEGORY_CODES:
+                messages.error(request, "Unknown category.")
+                return redirect("administration:staff_home_banners")
+            new_image = request.FILES.get("category_image")
+            if not new_image:
+                messages.error(request, "Choose an image for this category.")
+                return redirect("administration:staff_home_banners")
+            card, _created = HomeCategoryCard.objects.get_or_create(code=code)
+            if card.image:
+                try:
+                    card.image.delete(save=False)
+                except OSError:
+                    pass
+            card.image = new_image
+            card.save()
+            messages.success(request, "Category photo updated.")
+            return redirect("administration:staff_home_banners")
         if action == "update_hero_slide":
             try:
                 sid = int(request.POST.get("slide_id", "0"))
@@ -1802,6 +1823,7 @@ def staff_home_banners(request):
         messages.error(request, "Unknown action.")
         return redirect("administration:staff_home_banners")
 
+    uploaded_categories = {row.code: row for row in HomeCategoryCard.objects.all()}
     return render(
         request,
         "persons/staff_home_banners.html",
@@ -1810,6 +1832,10 @@ def staff_home_banners(request):
             "hero_content": HomeHeroContent.load(),
             "hero_slides": HomeHeroSlide.objects.all(),
             "promo_banners": HomePromoBanner.objects.all(),
+            "home_category_slots": [
+                {"label": spec["label"], "code": spec["code"], "card": uploaded_categories.get(spec["code"])}
+                for spec in HOME_CATEGORY_SPECS
+            ],
             "max_hero_slides": _MAX_HERO_SLIDES,
             "max_promo_banners": _MAX_HOME_PROMO_BANNERS,
             "page_heading": "Shop home",

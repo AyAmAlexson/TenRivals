@@ -3,10 +3,10 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 14:33+0400\n"
+"POT-Creation-Date: 2026-11-28 21:09+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: persons/adapters.py:27
+#: persons/adapters.py:47
 msgid ""
 "An account is already registered with this email address. Please log in or "
 "reset your password."
@@ -28,9 +28,8 @@ msgstr ""
 msgid "+995 …"
 msgstr ""
 
-#: persons/forms.py:98 shop/models.py:1130 templates/account/signup.html:118
+#: persons/forms.py:98 shop/models.py:1472 templates/account/signup.html:118
 #: templates/rivals/player_wizard_step5.html:32
-#: templates/shop/includes/shop_footer.html:250
 #: templates/shop/includes/shop_public_site_header.html:42
 #: templates/shop/legal/company.html:38
 msgid "Telegram"
@@ -107,338 +106,697 @@ msgstr ""
 msgid "Could not update your stats. Please try again or contact support."
 msgstr ""
 
-#: shop/models.py:73
+#: shop/home_preview.py:72
+msgid "Free delivery in Tbilisi"
+msgstr "Бесплатная доставка по Тбилиси"
+
+#: shop/home_preview.py:74
+msgid "Pre-order from US & EU with official customs clearance"
+msgstr "Предзаказ из США и ЕС с официальным таможенным оформлением"
+
+#: shop/home_preview.py:78 templates/shop/index.html:729
+msgid "Featured Products"
+msgstr "Избранные товары"
+
+#: shop/home_preview.py:80 templates/shop/index.html:736
+msgid "Featured products carousel controls"
+msgstr "Управление блоком избранных товаров"
+
+#: shop/home_preview.py:81 templates/shop/index.html:737
+msgid "Scroll featured products left"
+msgstr "Прокрутить избранные влево"
+
+#: shop/home_preview.py:82 templates/shop/index.html:739
+msgid "Scroll featured products right"
+msgstr "Прокрутить избранные вправо"
+
+#: shop/home_preview.py:95
+msgid "New Arrivals"
+msgstr "Новинки"
+
+#: shop/home_preview.py:97
+msgid "New arrivals carousel controls"
+msgstr "Управление блоком новинок"
+
+#: shop/home_preview.py:98
+msgid "Scroll new arrivals left"
+msgstr "Прокрутить новинки влево"
+
+#: shop/home_preview.py:99
+msgid "Scroll new arrivals right"
+msgstr "Прокрутить новинки вправо"
+
+#: shop/home_preview.py:115 templates/shop/index.html:702
+#: templates/shop/index.html:729 templates/shop/index.html:786
+msgid "View all"
+msgstr "Смотреть все"
+
+#: shop/home_preview.py:116
+msgid "Shop categories"
+msgstr "Категории магазина"
+
+#: shop/home_preview.py:117 templates/shop/index.html:596
+msgid "Previous hero slide"
+msgstr "Предыдущий слайд баннера"
+
+#: shop/home_preview.py:118 templates/shop/index.html:599
+msgid "Next hero slide"
+msgstr "Следующий слайд баннера"
+
+#: shop/home_preview.py:119
+msgid "Hero image — add slides in Staff → Shop home"
+msgstr "Главное фото баннера — добавьте слайды в Staff → главная магазина"
+
+#: shop/home_preview.py:122 templates/shop/index.html:798
+msgid "Ten Rivals"
+msgstr "Ten Rivals"
+
+#: shop/home_preview.py:129 templates/shop/includes/shop_footer_explore.html:5
+#: templates/shop/includes/stock_catalog_nav.html:5
+#: templates/shop/index.html:620 templates/shop/legal/sitemap.html:46
+msgid "Rackets"
+msgstr "Ракетки"
+
+#: shop/home_preview.py:130 templates/shop/includes/shop_footer_explore.html:6
+#: templates/shop/includes/stock_catalog_nav.html:72
+#: templates/shop/index.html:627
+msgid "Shoes"
+msgstr "Обувь"
+
+#: shop/home_preview.py:131 templates/shop/index.html:634
+msgid "Bags"
+msgstr "Сумки"
+
+#: shop/home_preview.py:132 templates/shop/includes/stock_catalog_nav.html:43
+#: templates/shop/index.html:641
+msgid "Clothing"
+msgstr "Одежда"
+
+#: shop/home_preview.py:133 templates/shop/includes/shop_footer_explore.html:9
+#: templates/shop/includes/stock_catalog_nav.html:101
+#: templates/shop/index.html:648 templates/shop/legal/sitemap.html:54
+msgid "Balls"
+msgstr "Мячи"
+
+#: shop/home_preview.py:134 templates/shop/includes/stock_catalog_nav.html:120
+#: templates/shop/includes/stock_catalog_nav.html:125
+#: templates/shop/index.html:655 templates/shop/legal/sitemap.html:56
+msgid "Accessories"
+msgstr "Аксессуары"
+
+#: shop/home_preview.py:162
+msgid "Promo banner"
+msgstr "Промо-баннер"
+
+#: shop/home_preview.py:179
+msgid "Promo banner controls"
+msgstr "Управление промо-баннером"
+
+#: shop/home_preview.py:180
+msgid "Previous promo banner"
+msgstr "Предыдущий промо-баннер"
+
+#: shop/home_preview.py:181
+msgid "Next promo banner"
+msgstr "Следующий промо-баннер"
+
+#: shop/home_preview.py:182
+msgid "Go to banner"
+msgstr "Баннер"
+
+#: shop/home_preview.py:188
+msgid "Next drop"
+msgstr ""
+
+#: shop/home_preview.py:189
+msgid "Pre-order gear from the US and EU"
+msgstr ""
+
+#: shop/home_preview.py:191
+msgid ""
+"Rackets, shoes, and strings, cleared through customs and delivered in "
+"Tbilisi."
+msgstr ""
+
+#: shop/home_preview.py:195 templates/shop/company_story.html:216
+#: templates/shop/includes/shop_footer_ctas.html:7
+#: templates/shop/includes/shop_public_site_header.html:56
+#: templates/shop/includes/shop_public_site_header.html:97
+#: templates/shop/includes/stock_catalog_nav.html:166
+#: templates/shop/legal/sitemap.html:34
+msgid "Order for me"
+msgstr "Персональный заказ"
+
+#: shop/home_preview.py:199
+msgid "Delivery and payment"
+msgstr ""
+
+#: shop/home_preview.py:232 templates/shop/index.html:786
+msgid "Featured Stories"
+msgstr "Истории"
+
+#: shop/home_preview.py:234 templates/shop/index.html:809
+msgid "Featured stories carousel controls"
+msgstr "Управление блоком историй"
+
+#: shop/home_preview.py:235 templates/shop/index.html:810
+msgid "Scroll stories left"
+msgstr "Прокрутить истории влево"
+
+#: shop/home_preview.py:236 templates/shop/index.html:812
+msgid "Scroll stories right"
+msgstr "Прокрутить истории вправо"
+
+#: shop/home_preview.py:249 templates/shop/index.html:708
+#: templates/shop/index.html:715
+#, python-format
+#| msgid "Shop %%(brand)s in stock"
+msgid "Shop %(brand)s in stock"
+msgstr "%(brand)s в наличии"
+
+#: shop/home_preview.py:256 templates/shop/index.html:702
+msgid "Our Brands"
+msgstr "Наши бренды"
+
+#: shop/home_preview.py:258 templates/shop/index.html:703
+msgid "Featured tennis brands"
+msgstr "Подборка теннисных брендов"
+
+#: shop/models.py:80
+msgid ""
+"Staff-only: weighted-average landed cost per unit (₾). Updated via stock "
+"receipts; never shown to shoppers."
+msgstr ""
+
+#: shop/models.py:89
 msgid "Show in Featured block on the shop home (up to 5, newest first)."
 msgstr ""
 
-#: shop/models.py:286
+#: shop/models.py:302
 msgid "Width / last (e.g. D, 2E, Wide)."
 msgstr ""
 
-#: shop/models.py:442
+#: shop/models.py:446
 msgid "Use a line break for a second line, e.g. before “Your Growth”."
 msgstr ""
 
-#: shop/models.py:458
+#: shop/models.py:462
 msgid "Russian (ge_ru). Empty = use English fields above."
 msgstr ""
 
-#: shop/models.py:468
+#: shop/models.py:472
 msgid "Georgian (ge_ka). Empty = use English fields above."
 msgstr ""
 
-#: shop/models.py:574
+#: shop/models.py:582
 msgid ""
 "Raster (PNG/JPEG/WebP) or SVG. Recommended raster size: 1600x420 px (wide "
 "landscape). SVG keeps text sharp at any width."
 msgstr ""
 
-#: shop/models.py:618
+#: shop/models.py:630
 msgid ""
 "Raster (PNG/JPEG/WebP) or SVG. Recommended raster size: 1600x560 px (wide "
 "banner). SVG keeps text sharp at any width."
 msgstr ""
 
-#: shop/models.py:660
+#: shop/models.py:672
 msgid ""
 "Optional square image for this group. Raster recommendation: 1200x1200 px. "
 "SVG is allowed."
 msgstr ""
 
-#: shop/models.py:689
+#: shop/models.py:701
 msgid "Short intro under the title (plain text)."
 msgstr ""
 
-#: shop/models.py:692
+#: shop/models.py:704
 msgid "Legacy aggregated body (auto-built from text blocks)."
 msgstr ""
 
-#: shop/models.py:694
+#: shop/models.py:706
 msgid "Article text block 1/4 (before quote)."
 msgstr ""
 
-#: shop/models.py:695
+#: shop/models.py:707
 msgid "Article text block 2/4 (after quote, before mid CTA)."
 msgstr ""
 
-#: shop/models.py:696
+#: shop/models.py:708
 msgid "Article text block 3/4 (after mid CTA, before product rail)."
 msgstr ""
 
-#: shop/models.py:697
+#: shop/models.py:709
 msgid "Article text block 4/4 (after product rail, before end CTA)."
 msgstr ""
 
-#: shop/models.py:702
+#: shop/models.py:714
 msgid "Wide image for the article page header (landscape recommended)."
 msgstr ""
 
-#: shop/models.py:708
+#: shop/models.py:720
 msgid ""
 "Portrait image for the home “Featured stories” carousel (3:4 works best). "
 "Falls back to hero if empty."
 msgstr ""
 
-#: shop/models.py:714
+#: shop/models.py:726
 msgid ""
 "Optional inline figure (1/3). Raster (JPEG/PNG/WebP) is auto-optimized; SVG "
 "is allowed."
 msgstr ""
 
-#: shop/models.py:720
+#: shop/models.py:732
 msgid ""
 "Optional inline figure (2/3). Raster is auto-optimized; SVG is allowed."
 msgstr ""
 
-#: shop/models.py:726
+#: shop/models.py:738
 msgid ""
 "Optional inline figure (3/3). Raster is auto-optimized; SVG is allowed."
 msgstr ""
 
-#: shop/models.py:730
+#: shop/models.py:742
 msgid "Highlighted quote block shown mid-article."
 msgstr ""
 
-#: shop/models.py:735
+#: shop/models.py:747
 msgid "Optional quote author/signature."
 msgstr ""
 
-#: shop/models.py:740
+#: shop/models.py:752
 msgid "Middle CTA heading text."
 msgstr ""
 
-#: shop/models.py:747
+#: shop/models.py:759
 msgid "Ending CTA heading text."
 msgstr ""
 
-#: shop/models.py:791
+#: shop/models.py:803
 msgid "Show this post in the Featured stories carousel on the shop home page."
 msgstr ""
 
-#: shop/models.py:796
+#: shop/models.py:808
 msgid "Lower numbers appear first in the home carousel."
 msgstr ""
 
-#: shop/models.py:802
+#: shop/models.py:814
 msgid "Button text on the home card (default: Read more)."
 msgstr ""
 
-#: shop/models.py:859 templates/shop/includes/shop_footer_ctas.html:5
-#: templates/shop/legal/sitemap.html:32
+#: shop/models.py:875 shop/models.py:1825
+#: templates/shop/includes/shop_footer_ctas.html:5
+#: templates/shop/index.html:611 templates/shop/legal/sitemap.html:32
 msgid "In stock"
 msgstr "В наличии"
 
-#: shop/models.py:860
+#: shop/models.py:876 shop/models.py:1826
 msgid "Preorder"
 msgstr ""
 
-#: shop/models.py:937
+#: shop/models.py:963
+msgid "Units in this batch."
+msgstr ""
+
+#: shop/models.py:967
+msgid "Landed cost per unit for this batch (₾)."
+msgstr ""
+
+#: shop/models.py:970
+msgid "Units on hand before this batch (averaging basis)."
+msgstr ""
+
+#: shop/models.py:980
+msgid "Grip / shoe or apparel size / string gauge the batch was added to."
+msgstr ""
+
+#: shop/models.py:984
+msgid "Whether this receipt also increased the STOCK listing quantity."
+msgstr ""
+
+#: shop/models.py:1011 templates/rivals/player_wizard_step5.html:34
+msgid "Personal"
+msgstr ""
+
+#: shop/models.py:1012
+msgid "Advertising"
+msgstr ""
+
+#: shop/models.py:1013
+msgid "Demo"
+msgstr ""
+
+#: shop/models.py:1014
+msgid "Barter"
+msgstr ""
+
+#: shop/models.py:1015
+#, fuzzy
+#| msgid "Blog"
+msgid "Blogger"
+msgstr "Блог"
+
+#: shop/models.py:1016
+msgid "Other"
+msgstr ""
+
+#: shop/models.py:1054
+msgid "Sum of the written-off units’ batch costs (₾). Not revenue."
+msgstr ""
+
+#: shop/models.py:1072
+msgid "On hand"
+msgstr ""
+
+#: shop/models.py:1073
+msgid "Sold"
+msgstr ""
+
+#: shop/models.py:1074
+msgid "Written off"
+msgstr ""
+
+#: shop/models.py:1085
+msgid "Empty until staff dates a past batch, or a new receipt stamps it."
+msgstr ""
+
+#: shop/models.py:1138
+msgid "Measured"
+msgstr ""
+
+#: shop/models.py:1139
+msgid "Estimated"
+msgstr ""
+
+#: shop/models.py:1146
+msgid "Σ qty × min(actual, initial) shelf price (₾)."
+msgstr ""
+
+#: shop/models.py:1151
+msgid "Σ qty × Product.landed_cost_gel for units with a known cost (₾)."
+msgstr ""
+
+#: shop/models.py:1242
 msgid "Pending"
 msgstr ""
 
-#: shop/models.py:938 shop/models.py:1240
+#: shop/models.py:1243 shop/models.py:1618
 msgid "Confirmed"
 msgstr ""
 
-#: shop/models.py:939
+#: shop/models.py:1244
 msgid "Fulfilled"
 msgstr ""
 
-#: shop/models.py:940 shop/models.py:1135 shop/models.py:1243
+#: shop/models.py:1245 shop/models.py:1477 shop/models.py:1623
 msgid "Cancelled"
 msgstr ""
 
-#: shop/models.py:959
+#: shop/models.py:1264
 msgid "Total in GEL (₾); updated from line items on save."
 msgstr ""
 
-#: shop/models.py:962
+#: shop/models.py:1267
 msgid "Staff only, not shown to customer."
 msgstr ""
 
-#: shop/models.py:999
+#: shop/models.py:1304
 msgid "Size, grip, colorway, etc."
 msgstr ""
 
-#: shop/models.py:1051
+#: shop/models.py:1356
 msgid "Georgian / local script first name (optional)."
 msgstr ""
 
-#: shop/models.py:1056
+#: shop/models.py:1361
 msgid "Georgian / local script last name (optional)."
 msgstr ""
 
-#: shop/models.py:1064
+#: shop/models.py:1369
 msgid "Telegram username or handle (optional)."
 msgstr ""
 
-#: shop/models.py:1128 templates/account/login.html:76
+#: shop/models.py:1375
+msgid "Instagram username or handle (optional)."
+msgstr ""
+
+#: shop/models.py:1382
+msgid "Staff-only: acquisition source (UTM, referral, Organic Website, …)."
+msgstr ""
+
+#: shop/models.py:1387
+msgid "Staff-only internal comment about this customer."
+msgstr ""
+
+#: shop/models.py:1470 templates/account/login.html:76
 #: templates/account/password_reset.html:76 templates/account/signup.html:100
 #: templates/shop/legal/company.html:34
 msgid "Email"
 msgstr "Электронная почта"
 
-#: shop/models.py:1129 templates/shop/includes/shop_footer.html:249
+#: shop/models.py:1471
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: shop/models.py:1133 shop/models.py:1238
+#: shop/models.py:1475
 msgid "Submitted"
 msgstr ""
 
-#: shop/models.py:1134
+#: shop/models.py:1476
 msgid "Quote provided"
 msgstr ""
 
-#: shop/models.py:1136
+#: shop/models.py:1478
 msgid "Ordered"
 msgstr ""
 
-#: shop/models.py:1214
+#: shop/models.py:1556
 msgid "Delivery / extra charge, VAT-inclusive (₾)."
 msgstr ""
 
-#: shop/models.py:1221
-msgid "List of {\"name\": str, \"gross\": str|number} — VAT-inclusive amounts."
+#: shop/models.py:1564
+msgid ""
+"Staff-only: what we pay the delivery contractor (₾). Counts toward order "
+"COGS with product landed costs. Never shown to customers."
 msgstr ""
 
-#: shop/models.py:1228
+#: shop/models.py:1578
+msgid ""
+"List of {\"name\": str, \"gross\": str|number, \"cost\": str|number} — VAT-"
+"inclusive customer amounts; cost is staff-only contractor pay (₾)."
+msgstr ""
+
+#: shop/models.py:1587
 msgid "Promo code string applied at checkout (snapshot)."
 msgstr ""
 
-#: shop/models.py:1234
+#: shop/models.py:1593
 msgid "VAT-inclusive promo discount (₾), subtracted from line subtotal."
 msgstr ""
 
-#: shop/models.py:1239
-msgid "Awaiting payment"
+#: shop/models.py:1599
+msgid "Currency for payment (line totals remain in GEL)."
 msgstr ""
 
-#: shop/models.py:1241
-msgid "Shipped"
+#: shop/models.py:1605
+msgid ""
+"₾ per 1 unit of payment currency; foreign amount = gross_total ÷ rate (1 for"
+" GEL)."
 msgstr ""
 
-#: shop/models.py:1242
+#: shop/models.py:1611
+msgid "Order gross in payment_currency (gross_total ÷ exchange_rate)."
+msgstr ""
+
+#: shop/models.py:1617
+msgid "Received"
+msgstr ""
+
+#: shop/models.py:1619
+msgid "Buying"
+msgstr ""
+
+#: shop/models.py:1620
+msgid "Waiting for Stock"
+msgstr ""
+
+#: shop/models.py:1621
+#, fuzzy
+#| msgid "7. Delivery"
+msgid "Ready for Delivery"
+msgstr "7. Доставка"
+
+#: shop/models.py:1622
 msgid "Completed"
 msgstr ""
 
-#: shop/models.py:1244
+#: shop/models.py:1624
 msgid "Refunded"
 msgstr ""
 
-#: shop/models.py:1277
+#: shop/models.py:1669
+msgid "Unpaid"
+msgstr ""
+
+#: shop/models.py:1670
+msgid "Partially paid"
+msgstr ""
+
+#: shop/models.py:1671
+msgid "Paid"
+msgstr ""
+
+#: shop/models.py:1672
+msgid "Overpaid"
+msgstr ""
+
+#: shop/models.py:1741
+msgid "Amount received, VAT-inclusive (₾). Negative for refunds."
+msgstr ""
+
+#: shop/models.py:1788
+msgid "Empty for non-stock (legacy / free-text) lines."
+msgstr ""
+
+#: shop/models.py:1794
+msgid "Free-text item name for non-stock lines (when product is empty)."
+msgstr ""
+
+#: shop/models.py:1800
 msgid "Unit price including VAT (₾)."
 msgstr ""
 
-#: shop/models.py:1287
+#: shop/models.py:1810
 msgid "Grip size (L2, …) or shoe US size when product uses size grid."
 msgstr ""
 
-#: shop/models.py:1319
+#: shop/models.py:1819
+msgid ""
+"Staff-only: per-unit landed cost (₾), snapshotted when the order is saved. "
+"Never shown on invoices or to customers."
+msgstr ""
+
+#: shop/models.py:1835
+msgid ""
+"Staff analytics: sold from shelf stock or as a preorder. Defaults to In "
+"stock; change retrospectively as needed."
+msgstr ""
+
+#: shop/models.py:1848
+msgid ""
+"Product category for analytics. Auto-set from the catalog product; required "
+"on legacy free-text lines."
+msgstr ""
+
+#: shop/models.py:1904
 msgid "Fixed amount (₾)"
 msgstr ""
 
-#: shop/models.py:1320
+#: shop/models.py:1905
 msgid "Percent of eligible subtotal"
 msgstr ""
 
-#: shop/models.py:1323
+#: shop/models.py:1908
 msgid "Entire catalog"
 msgstr ""
 
-#: shop/models.py:1324
+#: shop/models.py:1909
 msgid "Specific products (SKU)"
 msgstr ""
 
-#: shop/models.py:1325
+#: shop/models.py:1910
 msgid "Specific collections"
 msgstr ""
 
-#: shop/models.py:1331
+#: shop/models.py:1916
 msgid "Case-insensitive; stored uppercase."
 msgstr ""
 
-#: shop/models.py:1336
+#: shop/models.py:1921
 msgid "Internal label for staff (optional)."
 msgstr ""
 
-#: shop/models.py:1341
+#: shop/models.py:1926
 msgid "Turn off to deactivate regardless of dates."
 msgstr ""
 
-#: shop/models.py:1353
+#: shop/models.py:1938
 msgid ""
 "For fixed type: amount to subtract (₾), capped by eligible subtotal and by %"
 " cap below."
 msgstr ""
 
-#: shop/models.py:1359
+#: shop/models.py:1944
 msgid ""
 "For fixed type: discount cannot exceed this % of eligible subtotal (default "
 "100)."
 msgstr ""
 
-#: shop/models.py:1366
+#: shop/models.py:1951
 msgid "For percent type: 0–100."
 msgstr ""
 
-#: shop/models.py:1372
+#: shop/models.py:1957
 msgid "For percent type: eligible subtotal must be at least this (₾)."
 msgstr ""
 
-#: shop/models.py:1377
+#: shop/models.py:1962
 msgid "If set, code is not valid before this instant (site timezone)."
 msgstr ""
 
-#: shop/models.py:1382
+#: shop/models.py:1967
 msgid "If set, code is not valid after this instant."
 msgstr ""
 
-#: shop/models.py:1386
+#: shop/models.py:1971
 msgid "If true, only one redemption ever (across all customers)."
 msgstr ""
 
-#: shop/models.py:1391
+#: shop/models.py:1976
 msgid ""
 "Optional cap on total redemptions; leave empty for unlimited (within dates)."
 msgstr ""
 
-#: shop/models.py:1399
+#: shop/models.py:1984
 msgid "If set, only this signed-in user may redeem the code."
 msgstr ""
 
-#: shop/models.py:1410
+#: shop/models.py:1995
 msgid "When scope is “Specific products” — eligible SKUs."
 msgstr ""
 
-#: shop/models.py:1416
+#: shop/models.py:2001
 msgid ""
 "When scope is “Specific collections” — union of collection + group products."
 msgstr ""
 
-#: shop/models.py:1424
+#: shop/models.py:2009
 #, fuzzy
 #| msgid "Promo banner"
 msgid "Promo code"
 msgstr "Промо-баннер"
 
-#: shop/models.py:1425
+#: shop/models.py:2010
 #, fuzzy
 #| msgid "Promo banner"
 msgid "Promo codes"
 msgstr "Промо-баннер"
 
-#: shop/models.py:1460
+#: shop/models.py:2045
 #, fuzzy
 #| msgid "Promo banner pagination"
 msgid "Promo redemption"
 msgstr "Нумерация промо-баннеров"
 
-#: shop/models.py:1461
+#: shop/models.py:2046
 #, fuzzy
 #| msgid "Promo banner pagination"
 msgid "Promo redemptions"
 msgstr "Нумерация промо-баннеров"
+
+#: shop/models.py:2074
+msgid "VAT and turnover-tax credit applied to this month (₾)."
+msgstr ""
 
 #: shop/site_locale.py:22
 msgid "Georgia · English"
@@ -488,11 +846,11 @@ msgstr ""
 msgid "Georgia · Turkish"
 msgstr ""
 
-#: shop/views.py:399
+#: shop/views.py:386
 msgid "Tenrivals | Tennis rackets, shoes & strings | Tbilisi, Georgia"
 msgstr "Tenrivals | Теннисные ракетки, обувь и струны | Тбилиси, Грузия"
 
-#: shop/views.py:402
+#: shop/views.py:389
 msgid ""
 "Buy tennis equipment in Tbilisi, Georgia: in-stock Wilson, HEAD, Babolat, "
 "Prince; preorder from the EU and USA with official import. Free delivery in "
@@ -824,7 +1182,7 @@ msgid ""
 msgstr ""
 
 #: templates/account/signup.html:142
-#: templates/shop/includes/shop_footer.html:213
+#: templates/shop/includes/shop_footer.html:214
 #: templates/shop/includes/shop_info_nav_links.html:4
 #: templates/shop/legal/sitemap.html:78
 msgid "Payment"
@@ -978,8 +1336,10 @@ msgid ""
 "information. We promise not to spam you with unnecessary messages."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:7
-#: templates/rivals/player_wizard.html:17
+#: templates/rivals/player_wizard_step1.html:6
+msgid "Player Profile Setup - Step 1"
+msgstr ""
+
 #: templates/rivals/player_wizard_step1.html:16
 #: templates/rivals/player_wizard_step2.html:16
 #: templates/rivals/player_wizard_step3.html:16
@@ -988,67 +1348,22 @@ msgstr ""
 msgid "Player Profile Setup"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:19
-msgid "Complete your player profile to start participating"
+#: templates/rivals/player_wizard_step1.html:18
+msgid "Step 1 of 5: Link your Telegram Account"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:38
-msgid "Telegram Account"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:39
-msgid "Link your Telegram"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:47
-msgid "Verify Telegram"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:48
-msgid "Confirm via code or link"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:56
-msgid "Personal Information"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:57
-msgid "Basic details about you"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:65
-msgid "Tennis Profile"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:66
-#: templates/rivals/player_wizard_step4.html:46
-msgid "Your physical stats & experience"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:74
-msgid "Review & Submit"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:75
-msgid "Review and submit your profile"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:105
 #: templates/rivals/player_wizard_step1.html:88
 msgid "Step 1: Link Telegram"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:106
 #: templates/rivals/player_wizard_step1.html:91
 msgid "Enter your Telegram username"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:110
 #: templates/rivals/player_wizard_step1.html:115
 msgid "Why Telegram?"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:111
 #: templates/rivals/player_wizard_step1.html:116
 msgid ""
 "Telegram is essential for tournament communication, receiving match "
@@ -1056,204 +1371,32 @@ msgid ""
 "up."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:112
 #: templates/rivals/player_wizard_step1.html:117
 msgid "How to find or set your username:"
 msgstr ""
 
-#: templates/rivals/player_wizard.html:114
 #: templates/rivals/player_wizard_step1.html:119
 msgid "Open Telegram app."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:115
 #: templates/rivals/player_wizard_step1.html:120
 msgid "Go to Settings."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:116
 #: templates/rivals/player_wizard_step1.html:121
 msgid ""
 "If you see 'Username' listed, that's it! Enter it below (without the leading"
 " '@')."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:117
 #: templates/rivals/player_wizard_step1.html:122
 msgid ""
 "If you see 'None' or no username, tap it to set one up. It must be unique, "
 "5-32 characters, using a-z, 0-9, and underscores."
 msgstr ""
 
-#: templates/rivals/player_wizard.html:136
-msgid "Error loading Telegram form."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:143
 #: templates/rivals/player_wizard_step1.html:129
 msgid "Save & Proceed to Verification"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:153
-#: templates/rivals/player_wizard_step2.html:88
-msgid "Step 2: Verify Telegram"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:155
-#: templates/rivals/player_wizard_step2.html:93
-#, python-format
-msgid "Confirm your account @%(username)s"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:157
-#: templates/rivals/player_wizard_step2.html:95
-msgid "Verification Options"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:167
-#: templates/rivals/player_wizard_step2.html:105
-msgid "Verify via QR Code or Link"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:168
-#: templates/rivals/player_wizard_step2.html:106
-msgid "Fastest way! Scan or click below."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:174
-#: templates/rivals/player_wizard_step2.html:112
-msgid "Click Link to Verify"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:177
-#: templates/rivals/player_wizard_step2.html:115
-msgid "QR code/link generation failed. Check bot settings."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:182
-#: templates/rivals/player_wizard_step2.html:120
-msgid "Try Again"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:186
-msgid "After verifying, click 'Check Status & Continue' below."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:196
-#: templates/rivals/player_wizard_step2.html:134
-msgid "Verify Manually"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:197
-#: templates/rivals/player_wizard_step2.html:135
-msgid "Enter the 6-digit code sent to your Telegram."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:203
-#: templates/rivals/player_wizard_step2.html:141
-#, python-format
-msgid "Check messages from <strong>@%(bot_name)s</strong>."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:205
-#: templates/rivals/player_wizard_step2.html:143
-msgid "Bot information not available."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:211
-#: templates/rivals/player_wizard_step2.html:149
-msgid "Verification Code"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:225
-#: templates/rivals/player_wizard_step2.html:166
-msgid "Verify Code & Continue"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:229
-msgid "Error loading code form."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:239
-#: templates/rivals/player_wizard_step2.html:183
-msgid "Back to Username"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:243
-#: templates/rivals/player_wizard_step2.html:186
-msgid "Check Status & Continue"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:253
-msgid "Step 3"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:254
-msgid "Enter your personal information"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:327
-#: templates/rivals/player_wizard.html:410
-#: templates/rivals/player_wizard_step3.html:137
-#: templates/rivals/player_wizard_step4.html:125
-msgid "Next"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:337
-msgid "Step 4"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:338
-msgid "Your tennis profile and skill level"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:342
-#: templates/rivals/player_wizard_step4.html:50
-msgid "Physical Attributes"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:370
-#: templates/rivals/player_wizard_step4.html:77
-msgid "Tennis Experience & Skill Assessment"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:409
-#: templates/rivals/player_wizard.html:498
-#: templates/rivals/player_wizard_step3.html:134
-#: templates/rivals/player_wizard_step4.html:122
-#: templates/rivals/player_wizard_step5.html:152
-msgid "Previous"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:419
-msgid "Step 5"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:420
-msgid "Review your information and submit"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:482
-msgid "Please correct the errors below:"
-msgstr ""
-
-#: templates/rivals/player_wizard.html:491
-msgid ""
-"You might need to go back to previous steps using the 'Edit' buttons to fix "
-"them."
-msgstr ""
-
-#: templates/rivals/player_wizard.html:502
-#: templates/rivals/player_wizard_step5.html:156
-msgid "Submit Profile"
-msgstr ""
-
-#: templates/rivals/player_wizard_step1.html:6
-msgid "Player Profile Setup - Step 1"
-msgstr ""
-
-#: templates/rivals/player_wizard_step1.html:18
-msgid "Step 1 of 5: Link your Telegram Account"
 msgstr ""
 
 #: templates/rivals/player_wizard_step1.html:137
@@ -1273,8 +1416,74 @@ msgstr ""
 msgid "Step 2 of 5: Verify Telegram Account"
 msgstr ""
 
+#: templates/rivals/player_wizard_step2.html:88
+msgid "Step 2: Verify Telegram"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:93
+#, python-format
+msgid "Confirm your account @%(username)s"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:95
+msgid "Verification Options"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:105
+msgid "Verify via QR Code or Link"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:106
+msgid "Fastest way! Scan or click below."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:112
+msgid "Click Link to Verify"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:115
+msgid "QR code/link generation failed. Check bot settings."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:120
+msgid "Try Again"
+msgstr ""
+
 #: templates/rivals/player_wizard_step2.html:124
 msgid "After verifying via QR/Link, click 'Check Status & Continue' below."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:134
+msgid "Verify Manually"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:135
+msgid "Enter the 6-digit code sent to your Telegram."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:141
+#, python-format
+msgid "Check messages from <strong>@%(bot_name)s</strong>."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:143
+msgid "Bot information not available."
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:149
+msgid "Verification Code"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:166
+msgid "Verify Code & Continue"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:183
+msgid "Back to Username"
+msgstr ""
+
+#: templates/rivals/player_wizard_step2.html:186
+msgid "Check Status & Continue"
 msgstr ""
 
 #: templates/rivals/player_wizard_step3.html:6
@@ -1303,6 +1512,17 @@ msgstr ""
 msgid "Choose Image"
 msgstr "Выберите язык"
 
+#: templates/rivals/player_wizard_step3.html:134
+#: templates/rivals/player_wizard_step4.html:122
+#: templates/rivals/player_wizard_step5.html:152
+msgid "Previous"
+msgstr ""
+
+#: templates/rivals/player_wizard_step3.html:137
+#: templates/rivals/player_wizard_step4.html:125
+msgid "Next"
+msgstr ""
+
 #: templates/rivals/player_wizard_step4.html:6
 msgid "Player Profile Setup - Step 4"
 msgstr ""
@@ -1315,6 +1535,18 @@ msgstr ""
 msgid "Step 4: Tennis Profile"
 msgstr ""
 
+#: templates/rivals/player_wizard_step4.html:46
+msgid "Your physical stats & experience"
+msgstr ""
+
+#: templates/rivals/player_wizard_step4.html:50
+msgid "Physical Attributes"
+msgstr ""
+
+#: templates/rivals/player_wizard_step4.html:77
+msgid "Tennis Experience & Skill Assessment"
+msgstr ""
+
 #: templates/rivals/player_wizard_step5.html:7
 msgid "Player Profile Setup - Review"
 msgstr ""
@@ -1325,10 +1557,6 @@ msgstr ""
 
 #: templates/rivals/player_wizard_step5.html:33
 msgid "Verify"
-msgstr ""
-
-#: templates/rivals/player_wizard_step5.html:34
-msgid "Personal"
 msgstr ""
 
 #: templates/rivals/player_wizard_step5.html:35
@@ -1365,27 +1593,763 @@ msgid ""
 "upload the avatar."
 msgstr ""
 
+#: templates/rivals/player_wizard_step5.html:156
+msgid "Submit Profile"
+msgstr ""
+
 #: templates/shop/base_marketing.html:10
-#| msgid ""
-#| "Tenrivals | Tennis rackets, shoes & strings | Tbilisi, Georgia"
 msgid "Tenrivals | Tennis shop, Tbilisi, Georgia"
 msgstr "Tenrivals | Теннисный магазин, Тбилиси, Грузия"
+
+#: templates/shop/company_story.html:8
+#| msgid "Why choose Tennis Rivals for your gear?"
+msgid "Tennis Rivals | Who we are"
+msgstr "Tennis Rivals | Кто мы"
+
+#: templates/shop/company_story.html:11
+msgid ""
+"A player-run tennis shop in Tbilisi. Curated gear, official receipts, free "
+"city delivery, and preorders from the US and EU."
+msgstr ""
+"Теннисный магазин в Тбилиси, который ведут игроки. Отобранная экипировка, "
+"официальные чеки, бесплатная доставка по городу и предзаказ из США и ЕС."
+
+#: templates/shop/company_story.html:41
+msgid "Clay court line and a tennis ball"
+msgstr "Линия грунтового корта и теннисный мяч"
+
+#: templates/shop/company_story.html:45 templates/shop/company_story.html:228
+#: templates/shop/index.html:580 templates/shop/index.html:827
+#| msgid "About Tennis Rivals"
+msgid "Tennis Rivals · Tbilisi"
+msgstr "Tennis Rivals · Тбилиси"
+
+#: templates/shop/company_story.html:46
+msgid "The line for your growth"
+msgstr "Линия для вашего роста"
+
+#: templates/shop/company_story.html:47 templates/shop/index.html:582
+msgid ""
+"A shop built by players, for the next point. We edit the shelf, prove the "
+"gear is real, and put it on the court in Tbilisi."
+msgstr ""
+"Магазин, который собрали игроки, для следующего мяча. Мы отбираем полку, "
+"подтверждаем, что экипировка настоящая, и выводим её на корт в Тбилиси."
+
+#: templates/shop/company_story.html:49 templates/shop/company_story.html:298
+#: templates/shop/index.html:584 templates/shop/index.html:897
+#| msgid "Shop %%(brand)s in stock"
+msgid "Shop in stock"
+msgstr "Смотреть наличие"
+
+#: templates/shop/company_story.html:50 templates/shop/index.html:585
+msgid "Why buy here"
+msgstr "Почему здесь"
+
+#: templates/shop/company_story.html:52
+#: templates/shop/includes/home_about_block.html:7
+#: templates/shop/index.html:587
+msgid "Store highlights"
+msgstr "О магазине кратко"
+
+#: templates/shop/company_story.html:53 templates/shop/index.html:588
+#| msgid "Player-first curation"
+msgid "Player-first"
+msgstr "Сначала игрок"
+
+#: templates/shop/company_story.html:54 templates/shop/index.html:589
+#| msgid "Official fiscal receipts"
+msgid "Official receipt"
+msgstr "Официальный чек"
+
+#: templates/shop/company_story.html:55 templates/shop/index.html:590
+#| msgid "Free delivery in Tbilisi"
+msgid "Free in Tbilisi"
+msgstr "Бесплатно в Тбилиси"
+
+#: templates/shop/company_story.html:56 templates/shop/index.html:591
+msgid "US and EU preorder"
+msgstr "Предзаказ из США и ЕС"
+
+#: templates/shop/company_story.html:77
+msgid "What we stand for"
+msgstr "На чём мы стоим"
+
+#: templates/shop/company_story.html:78
+msgid "Four lines we do not cross"
+msgstr "Четыре линии, которые мы не переступаем"
+
+#: templates/shop/company_story.html:79
+msgid ""
+"Tennis Rivals is the retail side of a tennis community in Georgia. The "
+"values are the reason the shelf looks the way it does."
+msgstr ""
+"Tennis Rivals: розничная сторона теннисного сообщества в Грузии. Ценности и "
+"есть причина, по которой полка выглядит именно так."
+
+#: templates/shop/company_story.html:86
+#| msgid "Player-first curation"
+msgid "Players first"
+msgstr "Сначала игроки"
+
+#: templates/shop/company_story.html:87
+msgid ""
+"We play the same courts you do: Mziuri, Raketo, City Sport. Advice comes "
+"from a session, not from a script."
+msgstr ""
+"Мы играем на тех же кортах: Мзиури, Raketo, City Sport. Совет приходит с "
+"сессии, а не из скрипта."
+
+#: templates/shop/company_story.html:93
+msgid "A filter, not a warehouse"
+msgstr "Фильтр, а не склад"
+
+#: templates/shop/company_story.html:94
+msgid ""
+"Wilson, HEAD, Babolat, Solinco, Prince, Toroline. A frame earns a place only"
+" when it makes sense for a real game here."
+msgstr ""
+"Wilson, HEAD, Babolat, Solinco, Prince, Toroline. Ракетка попадает на полку,"
+" только если она имеет смысл для настоящей игры здесь."
+
+#: templates/shop/company_story.html:100
+msgid "In the white"
+msgstr "В белую"
+
+#: templates/shop/company_story.html:101
+msgid ""
+"Every sale includes an official fiscal receipt. We buy from distributors and"
+" trusted retailers. Grey imports do not make the shelf."
+msgstr ""
+"К каждой продаже прилагается официальный фискальный чек. Мы покупаем у "
+"дистрибьюторов и проверенных магазинов. Серый импорт на полку не попадает."
+
+#: templates/shop/company_story.html:107
+msgid "Fair at the door"
+msgstr "Честно у двери"
+
+#: templates/shop/company_story.html:108
+msgid ""
+"In-stock orders are delivered free inside Tbilisi. Unsure of a shoe size? We"
+" bring two. You pay for the one that fits."
+msgstr ""
+"Заказы из наличия доставляем бесплатно по Тбилиси. Не уверены в размере "
+"обуви? Привезём две пары. Платите за ту, что села."
+
+#: templates/shop/company_story.html:118 templates/shop/index.html:666
+msgid "Hands wrapping a fresh overgrip"
+msgstr "Руки наматывают свежий овергрип"
+
+#: templates/shop/company_story.html:120 templates/shop/index.html:668
+msgid "Online-first"
+msgstr "Сначала онлайн"
+
+#: templates/shop/company_story.html:121 templates/shop/index.html:669
+msgid "So the price stays honest and the delivery stays fast."
+msgstr "Чтобы цена оставалась честной, а доставка быстрой."
+
+#: templates/shop/company_story.html:125 templates/shop/index.html:673
+msgid "Who we are"
+msgstr "Кто мы"
+
+#: templates/shop/company_story.html:126 templates/shop/index.html:674
+msgid "A shop that still plays"
+msgstr "Магазин, который всё ещё играет"
+
+#: templates/shop/company_story.html:127 templates/shop/index.html:675
+msgid ""
+"Tennis in Georgia is growing. Tennis Rivals grew with it: players who got "
+"tired of guessing which frame was real, which shoe would survive clay, and "
+"which shop would still answer after the payment."
+msgstr ""
+"Теннис в Грузии растёт. Tennis Rivals вырос вместе с ним: игроки, которым "
+"надоело гадать, настоящая ли ракетка, переживёт ли обувь грунт и ответит ли "
+"магазин после оплаты."
+
+#: templates/shop/company_story.html:128 templates/shop/index.html:676
+msgid ""
+"We stay online-first. When you want to hold a racket before you buy, we meet"
+" you at a court in the city. The gear is the product. The conversation is "
+"how you pick it."
+msgstr ""
+"Мы остаёмся онлайн. Если хотите подержать ракетку до покупки, встретимся на "
+"корте в городе. Экипировка это товар. Разговор это то, как вы её выбираете."
+
+#: templates/shop/company_story.html:131
+#: templates/shop/includes/shop_public_site_header.html:14
+#: templates/shop/includes/shop_public_site_header.html:83
+#: templates/shop/index.html:679
+msgid "Tbilisi"
+msgstr "Тбилиси"
+
+#: templates/shop/company_story.html:132 templates/shop/index.html:680
+msgid "Local delivery, local courts, a shop you can actually reach."
+msgstr ""
+"Местная доставка, местные корты, магазин, до которого можно дозвониться."
+
+#: templates/shop/company_story.html:135 templates/shop/index.html:683
+#| msgid "Registered name"
+msgid "Registered"
+msgstr "Зарегистрированы"
+
+#: templates/shop/company_story.html:136 templates/shop/index.html:684
+msgid ""
+"A legal retail channel in Georgia, with fiscal documentation on the sale."
+msgstr "Легальный магазин в Грузии, с фискальным документом на продажу."
+
+#: templates/shop/company_story.html:139 templates/shop/index.html:687
+msgid "Edited shelf"
+msgstr "Отобранная полка"
+
+#: templates/shop/company_story.html:140 templates/shop/index.html:688
+msgid "Rackets, shoes, strings, and the small things that change a session."
+msgstr "Ракетки, обувь, струны и мелочи, которые меняют сессию."
+
+#: templates/shop/company_story.html:143 templates/shop/index.html:691
+msgid "The long order"
+msgstr "Долгий заказ"
+
+#: templates/shop/company_story.html:144 templates/shop/index.html:692
+msgid "If it is not in the city yet, we quote the import and bring it in."
+msgstr "Если этого ещё нет в городе, посчитаем импорт и привезём."
+
+#: templates/shop/company_story.html:151
+msgid "Brands on the shelf"
+msgstr "Бренды на полке"
+
+#: templates/shop/company_story.html:153
+msgid "On the shelf now"
+msgstr "Сейчас на полке"
+
+#: templates/shop/company_story.html:167 templates/shop/index.html:751
+#| msgid "About Tennis Rivals"
+msgid "Why buy at Tennis Rivals"
+msgstr "Почему покупать в Tennis Rivals"
+
+#: templates/shop/company_story.html:168 templates/shop/index.html:752
+msgid "The next session needs a better tool"
+msgstr "Следующей сессии нужен инструмент получше"
+
+#: templates/shop/company_story.html:169 templates/shop/index.html:753
+msgid ""
+"Professional gear should not be a luxury you wait on. It should be the line "
+"you trust on Thursday night."
+msgstr ""
+"Профессиональная экипировка не должна быть роскошью, которой ждут. Это "
+"линия, которой доверяешь в четверг вечером."
+
+#: templates/shop/company_story.html:174
+msgid "Two balls resting in a string bed"
+msgstr "Два мяча на струнной поверхности"
+
+#: templates/shop/company_story.html:177
+msgid "01 · The shelf"
+msgstr "01 · Полка"
+
+#: templates/shop/company_story.html:178
+msgid "Already edited for this city"
+msgstr "Уже отобрано для этого города"
+
+#: templates/shop/company_story.html:179
+msgid ""
+"We do not list every frame on the market. From a Wilson Blade to a spin "
+"frame like the Solinco Whiteout, the gear here is picked for players from "
+"NTRP 2.5 upward, on the courts we actually use."
+msgstr ""
+"Мы не выкладываем каждую ракетку с рынка. От Wilson Blade до кручёной "
+"ракетки вроде Solinco Whiteout: здесь то, что подходит игрокам от NTRP 2.5 и"
+" выше, на кортах, где мы сами играем."
+
+#: templates/shop/company_story.html:180
+#| msgid "All rackets"
+msgid "Browse rackets"
+msgstr "Смотреть ракетки"
+
+#: templates/shop/company_story.html:186
+msgid "Tennis shoes on a clay court line"
+msgstr "Теннисные кроссовки на линии грунта"
+
+#: templates/shop/company_story.html:189
+msgid "02 · The feet"
+msgstr "02 · Ноги"
+
+#: templates/shop/company_story.html:190
+msgid "Shoes that belong on clay"
+msgstr "Обувь, которой место на грунте"
+
+#: templates/shop/company_story.html:191
+msgid ""
+"Movement is the point. We carry clay and hard-court shoes and help you read "
+"the size before you commit. If you are between sizes, we bring both. You "
+"keep the pair that holds the slide."
+msgstr ""
+"Движение и есть смысл. У нас обувь для грунта и харда, и мы помогаем "
+"прочитать размер до покупки. Если вы между размерами, привезём обе пары. "
+"Оставляете ту, что держит скольжение."
+
+#: templates/shop/company_story.html:192
+#| msgid "Browse"
+msgid "Browse shoes"
+msgstr "Смотреть обувь"
+
+#: templates/shop/company_story.html:198
+msgid "A fresh overgrip going on a racket handle"
+msgstr "Свежий овергрип на ручке ракетки"
+
+#: templates/shop/company_story.html:201
+msgid "03 · The proof"
+msgstr "03 · Подтверждение"
+
+#: templates/shop/company_story.html:202
+msgid "The paperwork is part of the gear"
+msgstr "Документы это часть экипировки"
+
+#: templates/shop/company_story.html:203
+msgid ""
+"A Tennis Rivals purchase is a legal sale in Georgia. The fiscal receipt is "
+"your proof of authenticity, and the return rules are written down. You are "
+"not buying a suitcase special."
+msgstr ""
+"Покупка в Tennis Rivals это легальная продажа в Грузии. Фискальный чек "
+"подтверждает подлинность, а правила возврата записаны. Это не чемодан с "
+"рынка."
+
+#: templates/shop/company_story.html:204
+#| msgid "Account details"
+msgid "Company details"
+msgstr "Реквизиты компании"
+
+#: templates/shop/company_story.html:210
+msgid "Late light on a clay court"
+msgstr "Поздний свет на грунтовом корте"
+
+#: templates/shop/company_story.html:213
+msgid "04 · The long order"
+msgstr "04 · Долгий заказ"
+
+#: templates/shop/company_story.html:214
+msgid "If it is not in Tbilisi, we still get it"
+msgstr "Если этого нет в Тбилиси, мы всё равно привезём"
+
+#: templates/shop/company_story.html:215
+msgid ""
+"A rare grip, a limited frame, a shoe from a US or EU warehouse: send the "
+"link. We quote shipping and customs, handle the paperwork, and you pay "
+"locally when it arrives."
+msgstr ""
+"Редкий грип, лимитированная ракетка, обувь со склада в США или ЕС: пришлите "
+"ссылку. Посчитаем доставку и таможню, оформим документы, и вы платите на "
+"месте, когда заказ приедет."
+
+#: templates/shop/company_story.html:222 templates/shop/index.html:821
+#| msgid "2. What we collect"
+msgid "What we believe"
+msgstr "Во что мы верим"
+
+#: templates/shop/company_story.html:227 templates/shop/index.html:826
+msgid "Professional gear should be a tool for your next win."
+msgstr ""
+"Профессиональная экипировка должна быть инструментом вашей следующей победы."
+
+#: templates/shop/company_story.html:239 templates/shop/index.html:838
+msgid "How it works"
+msgstr "Как это работает"
+
+#: templates/shop/company_story.html:240 templates/shop/index.html:839
+msgid "From a question to a frame that fits"
+msgstr "От вопроса до ракетки, которая садится"
+
+#: templates/shop/company_story.html:245 templates/shop/index.html:844
+msgid "Tell us the game"
+msgstr "Расскажите об игре"
+
+#: templates/shop/company_story.html:246 templates/shop/index.html:845
+msgid "Level, surface, and what feels wrong in the current frame or shoe."
+msgstr "Уровень, покрытие и что не так в текущей ракетке или обуви."
+
+#: templates/shop/company_story.html:250 templates/shop/index.html:849
+msgid "We narrow it"
+msgstr "Мы сужаем выбор"
+
+#: templates/shop/company_story.html:251 templates/shop/index.html:850
+msgid "A short list, not a catalog dump. Strings, tension, and grip included."
+msgstr "Короткий список, а не свалка каталога. Струны, натяжение и грип тоже."
+
+#: templates/shop/company_story.html:255 templates/shop/index.html:854
+msgid "It shows up"
+msgstr "Оно приезжает"
+
+#: templates/shop/company_story.html:256 templates/shop/index.html:855
+msgid "In stock today, or a preorder with shipping and customs in the quote."
+msgstr ""
+"Сегодня в наличии или предзаказ, где доставка и таможня уже в расчёте."
+
+#: templates/shop/company_story.html:260 templates/shop/index.html:859
+msgid "You keep the line"
+msgstr "Вы оставляете линию"
+
+#: templates/shop/company_story.html:261 templates/shop/index.html:860
+msgid "Two sizes when you need them, and a receipt either way."
+msgstr "Два размера, когда нужно, и чек в любом случае."
+
+#: templates/shop/company_story.html:267 templates/shop/company_story.html:269
+#: templates/shop/index.html:866 templates/shop/index.html:868
+msgid "Before you order"
+msgstr "Перед заказом"
+
+#: templates/shop/company_story.html:272 templates/shop/index.html:871
+msgid "Do I get a real receipt?"
+msgstr "Я получу настоящий чек?"
+
+#: templates/shop/company_story.html:273 templates/shop/index.html:872
+msgid ""
+"Yes. Purchases include an official fiscal receipt. That is the guarantee of "
+"authenticity, not a story about a friend of a friend."
+msgstr ""
+"Да. К покупке прилагается официальный фискальный чек. Это гарантия "
+"подлинности, а не история про знакомого знакомого."
+
+#: templates/shop/company_story.html:276 templates/shop/index.html:875
+#| msgid "Fast delivery in Tbilisi"
+msgid "Is delivery in Tbilisi really free?"
+msgstr "Доставка по Тбилиси правда бесплатная?"
+
+#: templates/shop/company_story.html:277 templates/shop/index.html:876
+#| msgid ""
+#| "Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether "
+#| "it is a high-end racket or just a single pack of overgrips, we will bring it"
+#| " to your door. For other cities in Georgia, contact us and we will provide a"
+#| " quick courier quote before you checkout."
+msgid ""
+"In-stock orders are delivered free inside Tbilisi, including a single pack "
+"of overgrips. For other cities in Georgia, we quote a courier before you "
+"pay."
+msgstr ""
+"Заказы из наличия доставляем бесплатно по Тбилиси, даже одну пачку "
+"овергрипов. Для других городов Грузии назовём курьера до оплаты."
+
+#: templates/shop/company_story.html:280 templates/shop/index.html:879
+#| msgid "What happens if the shoes or clothes do not fit?"
+msgid "What if the shoes do not fit?"
+msgstr "Что, если обувь не сядет?"
+
+#: templates/shop/company_story.html:281 templates/shop/index.html:880
+msgid ""
+"Ask for two adjacent sizes. We bring both, you try them at the door, and you"
+" pay for the pair that fits."
+msgstr ""
+"Попросите два соседних размера. Привезём оба, примерите у двери и оплатите "
+"ту пару, которая села."
+
+#: templates/shop/company_story.html:284 templates/shop/index.html:883
+#| msgid "Can you help me choose a racket if I am a beginner?"
+msgid "Can you help me choose if I am still new?"
+msgstr "Поможете выбрать, если я только начинаю?"
+
+#: templates/shop/company_story.html:285 templates/shop/index.html:884
+msgid ""
+"That is the job. Tell us your level and how you want the ball to come off "
+"the strings. We recommend a setup, not a box."
+msgstr ""
+"Для этого мы и есть. Напишите уровень и как хотите, чтобы мяч сходил со "
+"струны. Посоветуем сетап, а не коробку."
+
+#: templates/shop/company_story.html:294 templates/shop/index.html:893
+msgid "Your next session"
+msgstr "Ваша следующая сессия"
+
+#: templates/shop/company_story.html:295 templates/shop/index.html:894
+msgid "See the shelf"
+msgstr "Смотреть полку"
+
+#: templates/shop/company_story.html:296 templates/shop/index.html:895
+msgid ""
+"The next match does not need a bigger promise. It needs a frame, a shoe, and"
+" a string you trust."
+msgstr ""
+"Следующему матчу не нужно обещание побольше. Ему нужны ракетка, обувь и "
+"струна, которым вы доверяете."
+
+#: templates/shop/company_story.html:299 templates/shop/index.html:898
+msgid "Ask for a fit"
+msgstr "Спросить про посадку"
+
+#: templates/shop/company_story.html:303 templates/shop/index.html:902
+#| msgid "Clay-court shoes in Tbilisi"
+msgid "Clay-court shoes ready for a session"
+msgstr "Грунтовые кроссовки к сессии"
+
+#: templates/shop/includes/home_about_block.html:2
+msgid "About Tennis Rivals"
+msgstr "О Tennis Rivals"
+
+#: templates/shop/includes/home_about_block.html:5
+msgid "Your Premium Tennis Destination<br>in Tbilisi, Georgia"
+msgstr "Ваш премиальный теннисный магазин<br>в Тбилиси, Грузия"
+
+#: templates/shop/includes/home_about_block.html:6
+msgid "Expertly curated gear for the dedicated player"
+msgstr "Честный отбор экипировки для игроков, которые играют всерьёз"
+
+#: templates/shop/includes/home_about_block.html:8
+msgid "Player-first curation"
+msgstr "Отбор с позиции игрока"
+
+#: templates/shop/includes/home_about_block.html:9
+msgid "Official fiscal receipts"
+msgstr "Официальные фискальные чеки"
+
+#: templates/shop/includes/home_about_block.html:10
+msgid "Expert fitting support"
+msgstr "Помощь с подбором и примеркой"
+
+#: templates/shop/includes/home_about_block.html:11
+msgid "Fast delivery in Tbilisi"
+msgstr "Быстрая доставка по Тбилиси"
+
+#: templates/shop/includes/home_about_block.html:14
+msgid ""
+"At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We"
+" are a community-driven project founded by players, for players. Whether you"
+" are stepping onto the clay courts of Mziuri or training at Raketo, we "
+"understand that the right equipment is the foundation of your growth. Our "
+"mission is to provide the Georgian tennis community with access to the "
+"world's most advanced tennis technology, backed by radical transparency and "
+"expert advice."
+msgstr ""
+"Tennis Rivals — это больше, чем интернет-магазин в Тбилиси. Проект игроков "
+"для игроков: мы сами на корте, знаем, как важна правильная экипировка и "
+"рост. Наша цель — дать теннисному сообществу Грузии доступ к самым "
+"современным технологиям с прозрачностью по ценам и честными консультациями."
+
+#: templates/shop/includes/home_about_block.html:17
+msgid "Why choose Tennis Rivals for your gear?"
+msgstr "Почему стоит выбрать нас"
+
+#: templates/shop/includes/home_about_block.html:19
+msgid ""
+"<strong>Curated professional selection:</strong> We do not just stock every "
+"racket on the market. We act as a filter, offering a hand-picked selection "
+"of high-performance gear from industry leaders like Wilson, Solinco, Prince,"
+" and Toroline. From the legendary Wilson Blade v9 to the spin-friendly "
+"Solinco Whiteout, every item in our store has been tested on local courts to"
+" ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and "
+"beyond."
+msgstr ""
+"<strong>Селекция профессионального уровня:</strong> Мы не заливаем все "
+"ракетки подряд. Фильтруем ассортимент Wilson, Solinco, Prince, Toroline и "
+"других топ-брендов: от Wilson Blade v9 до Solinco Whiteout — то, что реально"
+" имеет смысл на ваших кортах, для игроков от NTRP 2.5 и выше."
+
+#: templates/shop/includes/home_about_block.html:20
+msgid ""
+"<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is "
+"the soul of tennis. That is why we offer specialized tennis footwear "
+"designed for both hard and clay courts. Our size guides and personal "
+"consultations help you find the perfect fit to prevent injury and maximize "
+"your lateral speed."
+msgstr ""
+"<strong>Обувь и одежда под грунт и хард:</strong> Передвижение — основа "
+"тенниса. Специализированная корточная обувь для грунта и хардов, подбор "
+"размера по гиду и советам, чтобы снизить риск травмы и сохранить скорость по"
+" корту."
+
+#: templates/shop/includes/home_about_block.html:21
+msgid ""
+"<strong>Official and transparent service:</strong> We are proud to be a "
+"fully legal business in Georgia. When you buy a tennis racket in Tbilisi "
+"from us, you receive an official fiscal receipt. We stand against grey "
+"imports, ensuring that every product is authentic and covered by our fair-"
+"play return policy."
+msgstr ""
+"<strong>Официально и прозрачно:</strong> Работаем «в белую» по Грузии. За "
+"каждую ракетку в Тбилиси — официальный фискальный чек. Без серых импортов; "
+"подлинность и честное право возврата."
+
+#: templates/shop/includes/home_about_block.html:22
+msgid ""
+"<strong>Global pre-orders, local delivery:</strong> Cannot find a specific "
+"grip size or a limited-edition frame in Tbilisi? Our global pre-order "
+"service connects you to the best warehouses in the US and Europe. We handle "
+"the logistics, customs, and paperwork, delivering your dream gear directly "
+"to your door with free delivery in Tbilisi."
+msgstr ""
+"<strong>Предзаказ из США и Европы:</strong> Нет нужного grip size или "
+"лимитки у нас в наличии? Заказываем на проверенных складах США и ЕС — берём "
+"таможню и документы на себя и привезём домой по Тбилиси с нашей обычной "
+"доставкой."
+
+#: templates/shop/includes/home_about_block.html:26
+msgid "Join the Rivals community"
+msgstr "Сообщество Rivals"
+
+#: templates/shop/includes/home_about_block.html:28
+msgid ""
+"Tennis in Georgia is growing, and we are here to support that momentum. "
+"Beyond being a store, we provide expert insights into tennis stringing, "
+"racket customization, and gear maintenance. We believe that professional-"
+"grade equipment should not be a luxury — it should be a tool for your next "
+"victory."
+msgstr ""
+"Теннис в Грузии растёт — мы хотим поддерживать этот темп. Это не только "
+"магазин: подсказываем по натяжке, модификациям ракеток и уходу за "
+"экипировкой. Струны и рамки уровня pro не должны быть «роскошью» — это "
+"инструмент для вашей следующей победы."
+
+#: templates/shop/includes/home_about_block.html:31
+msgid ""
+"Explore our collection today and see why Tennis Rivals is the preferred "
+"choice for players who take their game seriously. From high-quality strings "
+"to the latest racket innovations, we help you find the line for your growth."
+msgstr ""
+"Загляните в каталог: Tennis Rivals выбирают те, кто относится к игре "
+"серьёзно. От струн до новейших ракеток — поможем найти баланс под ваш рост и"
+" стиль."
+
+#: templates/shop/includes/home_about_block.html:36
+msgid "Frequently asked questions"
+msgstr "Частые вопросы"
+
+#: templates/shop/includes/home_about_block.html:39
+msgid "Do you offer free delivery in Tbilisi?"
+msgstr "Есть ли бесплатная доставка по Тбилиси?"
+
+#: templates/shop/includes/home_about_block.html:41
+msgid ""
+"Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether "
+"it is a high-end racket or just a single pack of overgrips, we will bring it"
+" to your door. For other cities in Georgia, contact us and we will provide a"
+" quick courier quote before you checkout."
+msgstr ""
+"Да: для заказов из наличия доставка по Тбилиси бесплатно (0₾) — и для "
+"дорогой ракетки, и для пачки овергрипов. В другие города Грузии — напишите, "
+"рассчитаем курьера до оплаты."
+
+#: templates/shop/includes/home_about_block.html:45
+msgid "Which brands do you carry?"
+msgstr "Какие бренды у вас есть?"
+
+#: templates/shop/includes/home_about_block.html:47
+msgid ""
+"We offer a curated selection of world leaders like Wilson, HEAD, and "
+"Babolat, alongside “hidden gems” favored by pro players, such as Solinco, "
+"Prince, and Toroline. From rackets and shoes to strings and accessories — if"
+" it is on our shelves, it is because we trust its performance."
+msgstr ""
+"У нас — честный микс лидеров Wilson, HEAD, Babolat и «глубинных» брендов "
+"вроде Solinco, Prince, Toroline, которыми пользуются про-игроки. Ракетки, "
+"обувь, струны, аксессуары: если висит у нас на полке, значит, верим в этот "
+"материал."
+
+#: templates/shop/includes/home_about_block.html:47
+msgid "All brands"
+msgstr "Все бренды"
+
+#: templates/shop/includes/home_about_block.html:47
+msgid "Use the category strip above to browse."
+msgstr "Категории — в разноцветной полоске над блоком ниже."
+
+#: templates/shop/includes/home_about_block.html:51
+msgid "Are the products original? Do I get a receipt?"
+msgstr "Товары оригинальные? Есть чек?"
+
+#: templates/shop/includes/home_about_block.html:53
+msgid ""
+"Absolutely. We operate fully “in the white.” Every item in our stock is "
+"sourced directly from official distributors or trusted global retailers. "
+"Every purchase includes an official fiscal receipt (RS.ge), which serves as "
+"your guarantee of authenticity and quality."
+msgstr ""
+"Да, работаем полностью «в белую». Поставки у официальных дистрибьюторов и "
+"проверенных магазинов. На покупку — официальный фискальный чек (RS.ge) как "
+"доказательство подлинности и качества."
+
+#: templates/shop/includes/home_about_block.html:57
+msgid "Can you help me choose a racket if I am a beginner?"
+msgstr "Поможете подобрать ракетку новичку?"
+
+#: templates/shop/includes/home_about_block.html:59
+msgid ""
+"That is exactly what we are here for. We do not just “sell boxes” — we "
+"consult. As players ourselves, we analyze your NTRP level, play style, and "
+"goals to recommend a racket that will help you grow. Message us for a "
+"personalized gear audit."
+msgstr ""
+"Именно за этим мы и здесь. Не просто отправляем «коробки» — разбираем ваш "
+"NTRP, стиль и цели под рекомендацию рамки под рост. Напишите — сделаем "
+"персональный мини-подбор."
+
+#: templates/shop/includes/home_about_block.html:63
+msgid "How does the global pre-order service work?"
+msgstr "Как работает международный предзаказ?"
+
+#: templates/shop/includes/home_about_block.html:65
+msgid ""
+"If you need something that is not in our local stock (like a rare grip size "
+"or a specific brand from the US or EU), send us a link. We will provide an "
+"official quote including shipping and customs. We handle the paperwork and "
+"logistics, and you pay locally upon delivery."
+msgstr ""
+"Если нужного grip size или бренда нет в локальном каталоге (США или ЕУ) — "
+"пришлите ссылку: делаем официальный расчёт с доставкой и пошлиной; документы"
+" и логистику тянем мы, платите уже при получении в Грузии."
+
+#: templates/shop/includes/home_about_block.html:69
+msgid "What happens if the shoes or clothes do not fit?"
+msgstr "А если обувь или одежда не подошла по размеру?"
+
+#: templates/shop/includes/home_about_block.html:71
+msgid ""
+"We offer a “two-size delivery” service. If you are unsure about your size, "
+"tell us and we will bring two adjacent sizes for you to try on at delivery. "
+"You only pay for what fits perfectly."
+msgstr ""
+"У нас есть доставка «двух соседних размеров»: если сомневаетесь — привезём "
+"два соседних номера померять при курьере. Оплачиваете только то, что село "
+"идеально."
+
+#: templates/shop/includes/home_about_block.html:75
+msgid "Do you have a physical store where I can see the gear?"
+msgstr "Есть ли офлайн-магазин, где можно посмотреть товар?"
+
+#: templates/shop/includes/home_about_block.html:77
+msgid ""
+"We are an online-first shop to keep our prices fair and our delivery fast. "
+"However, we are deeply involved in the Tbilisi tennis scene. You can often "
+"find us at City Sport or Mziuri. If you want to see a specific racket before"
+" buying, we can arrange a meeting at a court near you."
+msgstr ""
+"Мы в первую очередь онлайн — чтобы цены и доставка оставались честными. Но "
+"мы в теннисной жизни Тбилиси: часто на City Sport и Mziuri. Нужно «пощупать»"
+" конкретную ракетку — договоримся о встрече на корте рядом с вами."
+
+#: templates/shop/includes/home_about_block.html:81
+msgid "Do you provide stringing services?"
+msgstr "Натягиваете струны сами?"
+
+#: templates/shop/includes/home_about_block.html:83
+msgid ""
+"While we specialize in high-performance strings like Toroline and Solinco, "
+"we can also recommend the best stringing professionals in Tbilisi and help "
+"you choose the right tension for your racket and game style."
+msgstr ""
+"Сами специализируемся на струнах уровня Toroline и Solinco; плюс подскажем "
+"проверенных стрингеров в Тбилиси и натяжку под вашу ракетку и стиль."
 
 #: templates/shop/includes/shop_cart_header_link.html:3
 msgid "Shopping cart"
 msgstr "Корзина"
 
-#: templates/shop/includes/shop_footer.html:205
-#| msgid "Store highlights"
+#: templates/shop/includes/shop_footer.html:206
 msgid "Customer service highlights"
 msgstr "Основные моменты обслуживания клиентов"
 
-#: templates/shop/includes/shop_footer.html:209
+#: templates/shop/includes/shop_footer.html:210
 #: templates/shop/legal/sitemap.html:75
 msgid "Customer service"
 msgstr "Обслуживание клиентов"
 
-#: templates/shop/includes/shop_footer.html:210
+#: templates/shop/includes/shop_footer.html:211
 msgid ""
 "Our team is available Monday to Sunday to help with product selection, "
 "sizing, and custom orders."
@@ -1393,7 +2357,7 @@ msgstr ""
 "Наша команда доступна с понедельника по воскресенье, чтобы помочь с выбором "
 "продукта, размером и индивидуальными заказами."
 
-#: templates/shop/includes/shop_footer.html:214
+#: templates/shop/includes/shop_footer.html:215
 #, python-format
 msgid ""
 "Pay on delivery by card or cash in GEL, or by bank transfer where we offer "
@@ -1407,11 +2371,11 @@ msgstr ""
 "weight:700;text-decoration:underline\">Платежи</a> перечислены принятые "
 "методы."
 
-#: templates/shop/includes/shop_footer.html:217
+#: templates/shop/includes/shop_footer.html:218
 msgid "Contact us"
 msgstr "Связаться с нами"
 
-#: templates/shop/includes/shop_footer.html:218
+#: templates/shop/includes/shop_footer.html:219
 msgid ""
 "Need help? Send us an e-mail at <a "
 "href=\"mailto:andy.rivals@tenrivals.com\">andy.rivals@tenrivals.com</a>."
@@ -1419,39 +2383,41 @@ msgstr ""
 "Нужна помощь? Отправьте нам электронное письмо по адресу <a "
 "href=\"mailto:andy.rivals@tenrivals.com\">andy.rivals@tenrivals.com</a>."
 
-#: templates/shop/includes/shop_footer.html:232
+#: templates/shop/includes/shop_footer.html:233
 msgid "THE LINE FOR YOUR GROWTH"
 msgstr "ЛИНИЯ ТВОЕГО ПРОГРЕССА"
 
-#: templates/shop/includes/shop_footer.html:233
+#: templates/shop/includes/shop_footer.html:234
 msgid "Equipment and stories for players who want more from the game."
 msgstr "Снаряжение и истории для игроков, которые хотят большего от игры."
 
-#: templates/shop/includes/shop_footer.html:238
+#: templates/shop/includes/shop_footer.html:239
 msgid "Explore"
 msgstr "Исследовать"
 
-#: templates/shop/includes/shop_footer.html:242
+#: templates/shop/includes/shop_footer.html:243
 #: templates/shop/includes/shop_public_site_header.html:92
 msgid "Help"
 msgstr "Помощь"
 
 #: templates/shop/includes/shop_footer.html:247
+#: templates/shop/includes/shop_info_nav_links.html:9
+msgid "Partnership"
+msgstr ""
+
+#: templates/shop/includes/shop_footer.html:251
 #: templates/shop/includes/shop_info_nav_links.html:7
 #: templates/shop/legal/sitemap.html:81
 msgid "Contacts"
 msgstr "Контакты"
 
-#: templates/shop/includes/shop_footer.html:251
-#: templates/shop/includes/shop_public_site_header.html:35
-msgid "Instagram"
-msgstr "Инстаграм"
-
-#: templates/shop/includes/shop_footer.html:257
-msgid "TenRivals Shop. All rights reserved."
+#: templates/shop/includes/shop_footer.html:261
+#, fuzzy
+#| msgid "TenRivals Shop. All rights reserved."
+msgid "Tennis Rivals Shop. All rights reserved."
 msgstr "Магазин Tennis Rivals. Все права защищены."
 
-#: templates/shop/includes/shop_footer.html:258
+#: templates/shop/includes/shop_footer.html:262
 msgid "Legal and policies"
 msgstr "Законодательство и политика"
 
@@ -1461,30 +2427,10 @@ msgstr "Законодательство и политика"
 msgid "Blog"
 msgstr "Блог"
 
-#: templates/shop/includes/shop_footer_ctas.html:7
-#: templates/shop/includes/shop_public_site_header.html:56
-#: templates/shop/includes/shop_public_site_header.html:97
-#: templates/shop/includes/stock_catalog_nav.html:166
-#: templates/shop/legal/sitemap.html:34
-msgid "Order for me"
-msgstr "Персональный заказ"
-
 #: templates/shop/includes/shop_footer_explore.html:4
 #: templates/shop/legal/sitemap.html:31
 msgid "Shop home"
 msgstr "Магазин дома"
-
-#: templates/shop/includes/shop_footer_explore.html:5
-#: templates/shop/includes/stock_catalog_nav.html:5
-#: templates/shop/index.html:592 templates/shop/legal/sitemap.html:46
-msgid "Rackets"
-msgstr "Ракетки"
-
-#: templates/shop/includes/shop_footer_explore.html:6
-#: templates/shop/includes/stock_catalog_nav.html:72
-#: templates/shop/index.html:593
-msgid "Shoes"
-msgstr "Обувь"
 
 #: templates/shop/includes/shop_footer_explore.html:7
 msgid "Apparel"
@@ -1495,14 +2441,7 @@ msgstr "Одежда"
 msgid "Bags & covers"
 msgstr "Сумки и чехлы"
 
-#: templates/shop/includes/shop_footer_explore.html:9
-#: templates/shop/includes/stock_catalog_nav.html:101
-#: templates/shop/index.html:596 templates/shop/legal/sitemap.html:54
-msgid "Balls"
-msgstr "Мячи"
-
 #: templates/shop/includes/shop_footer_explore.html:10
-#| msgid "Accessories"
 msgid "Accessories & equipment"
 msgstr "Аксессуары и оборудование"
 
@@ -1572,11 +2511,6 @@ msgstr "Выберите язык"
 msgid "Staff"
 msgstr "Персонал"
 
-#: templates/shop/includes/shop_public_site_header.html:14
-#: templates/shop/includes/shop_public_site_header.html:83
-msgid "Tbilisi"
-msgstr "Тбилиси"
-
 #: templates/shop/includes/shop_public_site_header.html:24
 msgid "Home"
 msgstr "Дом"
@@ -1592,6 +2526,10 @@ msgstr "Действия над заголовком"
 #: templates/shop/includes/shop_public_site_header.html:34
 msgid "Social links"
 msgstr "Ссылки на социальные сети"
+
+#: templates/shop/includes/shop_public_site_header.html:35
+msgid "Instagram"
+msgstr "Инстаграм"
 
 #: templates/shop/includes/shop_public_site_header.html:54
 #: templates/shop/legal/sitemap.html:99
@@ -1625,7 +2563,6 @@ msgid "Close menu"
 msgstr "Закрыть меню"
 
 #: templates/shop/includes/shop_public_site_header.html:85
-#| msgid "Language menu"
 msgid "Language"
 msgstr "Язык"
 
@@ -1646,14 +2583,12 @@ msgid "All"
 msgstr "Все"
 
 #: templates/shop/includes/stock_catalog_nav.html:10
-#| msgid "Rackets"
 msgid "All rackets"
 msgstr "Все ракетки"
 
 #: templates/shop/includes/stock_catalog_nav.html:13
 #: templates/shop/includes/stock_catalog_nav.html:32
 #: templates/shop/includes/stock_catalog_nav.html:109
-#| msgid "Our Brands"
 msgid "Brands"
 msgstr "Бренды"
 
@@ -1661,7 +2596,6 @@ msgstr "Бренды"
 #: templates/shop/includes/stock_catalog_nav.html:36
 #: templates/shop/includes/stock_catalog_nav.html:113
 #: templates/shop/includes/stock_catalog_nav.html:135
-#| msgid "Shop %(brand)s in stock"
 msgid "No brands in stock"
 msgstr "Нет брендов на складе"
 
@@ -1672,11 +2606,6 @@ msgstr "Сумки и чехлы"
 #: templates/shop/includes/stock_catalog_nav.html:29
 msgid "All bags & covers"
 msgstr "Все сумки и чехлы"
-
-#: templates/shop/includes/stock_catalog_nav.html:43
-#: templates/shop/index.html:595
-msgid "Clothing"
-msgstr "Одежда"
 
 #: templates/shop/includes/stock_catalog_nav.html:48
 #: templates/shop/legal/sitemap.html:48
@@ -1695,7 +2624,6 @@ msgstr "Детская одежда"
 
 #: templates/shop/includes/stock_catalog_nav.html:53
 #: templates/shop/includes/stock_catalog_nav.html:82
-#| msgid "All brands"
 msgid "Men's brands"
 msgstr "Мужские бренды"
 
@@ -1730,15 +2658,8 @@ msgid "Junior shoes"
 msgstr "Детская обувь"
 
 #: templates/shop/includes/stock_catalog_nav.html:106
-#| msgid "All brands"
 msgid "All balls"
 msgstr "Все мячи"
-
-#: templates/shop/includes/stock_catalog_nav.html:120
-#: templates/shop/includes/stock_catalog_nav.html:125
-#: templates/shop/index.html:597 templates/shop/legal/sitemap.html:56
-msgid "Accessories"
-msgstr "Аксессуары"
 
 #: templates/shop/includes/stock_catalog_nav.html:124
 msgid "Browse"
@@ -1755,7 +2676,6 @@ msgid "Grips"
 msgstr "Намотки"
 
 #: templates/shop/includes/stock_catalog_nav.html:131
-#| msgid "Accessories"
 msgid "Accessory brands"
 msgstr "Бренды аксессуаров"
 
@@ -1764,398 +2684,55 @@ msgid "Dampener brands"
 msgstr "Марки демпферов"
 
 #: templates/shop/includes/stock_catalog_nav.html:147
-#| msgid "All brands"
 msgid "String brands"
 msgstr "Струнные бренды"
 
 #: templates/shop/includes/stock_catalog_nav.html:155
-#| msgid "All brands"
 msgid "Grip brands"
 msgstr "Марки намоток"
 
-#: templates/shop/index.html:538
-msgid "Promo banner"
-msgstr "Промо-баннер"
-
-#: templates/shop/index.html:556
-msgid "Hero image — add slides in Staff → Shop home"
-msgstr "Главное фото баннера — добавьте слайды в Staff → главная магазина"
-
-#: templates/shop/index.html:575
-msgid "Previous hero slide"
-msgstr "Предыдущий слайд баннера"
-
-#: templates/shop/index.html:578
-msgid "Next hero slide"
-msgstr "Следующий слайд баннера"
-
-#: templates/shop/index.html:586
-msgid "Free delivery in Tbilisi"
-msgstr "Бесплатная доставка по Тбилиси"
-
-#: templates/shop/index.html:586
-msgid "Pre-order from US & EU with official customs clearance"
-msgstr "Предзаказ из США и ЕС с официальным таможенным оформлением"
-
-#: templates/shop/index.html:591
-msgid "Shop categories"
-msgstr "Категории магазина"
-
-#: templates/shop/index.html:594
-msgid "Bags"
-msgstr "Сумки"
-
-#: templates/shop/index.html:605
-msgid "Featured Products"
-msgstr "Избранные товары"
-
-#: templates/shop/index.html:605 templates/shop/index.html:652
-#: templates/shop/index.html:669 templates/shop/index.html:705
-msgid "View all"
-msgstr "Смотреть все"
+#: templates/shop/index.html:581
+msgid "GET A GRIP"
+msgstr "Возьми хват"
 
 #: templates/shop/index.html:612
-msgid "Featured products carousel controls"
-msgstr "Управление блоком избранных товаров"
+#| msgid "Shop categories"
+msgid "Shop by category"
+msgstr "По категориям"
 
 #: templates/shop/index.html:613
-msgid "Scroll featured products left"
-msgstr "Прокрутить избранные влево"
+msgid "The same shelf, split the way you actually look for gear."
+msgstr "Та же полка, разложенная так, как вы ищете экипировку."
 
-#: templates/shop/index.html:615
-msgid "Scroll featured products right"
-msgstr "Прокрутить избранные вправо"
-
-#: templates/shop/index.html:637
-msgid "Promo banner controls"
-msgstr "Управление промо-баннером"
-
-#: templates/shop/index.html:638
-msgid "Previous promo banner"
-msgstr "Предыдущий промо-баннер"
-
-#: templates/shop/index.html:639
-msgid "Promo banner pagination"
-msgstr "Нумерация промо-баннеров"
-
-#: templates/shop/index.html:641
-msgid "Go to banner"
-msgstr "Баннер"
-
-#: templates/shop/index.html:644
-msgid "Next promo banner"
-msgstr "Следующий промо-баннер"
-
-#: templates/shop/index.html:652
-msgid "New Arrivals"
-msgstr "Новинки"
-
-#: templates/shop/index.html:659
-msgid "New arrivals carousel controls"
-msgstr "Управление блоком новинок"
-
-#: templates/shop/index.html:660
-msgid "Scroll new arrivals left"
-msgstr "Прокрутить новинки влево"
-
-#: templates/shop/index.html:662
-msgid "Scroll new arrivals right"
-msgstr "Прокрутить новинки вправо"
-
-#: templates/shop/index.html:669
-msgid "Featured Stories"
-msgstr "Истории"
-
-#: templates/shop/index.html:680
-msgid "Ten Rivals"
-msgstr "Ten Rivals"
-
-#: templates/shop/index.html:691
-msgid "Featured stories carousel controls"
-msgstr "Управление блоком историй"
-
-#: templates/shop/index.html:692
-msgid "Scroll stories left"
-msgstr "Прокрутить истории влево"
-
-#: templates/shop/index.html:694
-msgid "Scroll stories right"
-msgstr "Прокрутить истории вправо"
-
-#: templates/shop/index.html:705
-msgid "Our Brands"
-msgstr "Наши бренды"
-
-#: templates/shop/index.html:706
-msgid "Featured tennis brands"
-msgstr "Подборка теннисных брендов"
-
-#: templates/shop/index.html:711 templates/shop/index.html:718
-#, python-format
-#| msgid "Shop %(brand)s in stock"
-msgid "Shop %%(brand)s in stock"
-msgstr "%(brand)s — в наличии"
-
-#: templates/shop/index.html:728
-msgid "About Tennis Rivals"
-msgstr "О Tennis Rivals"
-
-#: templates/shop/index.html:731
-msgid "Your Premium Tennis Destination<br>in Tbilisi, Georgia"
-msgstr "Ваш премиальный теннисный магазин<br>в Тбилиси, Грузия"
-
-#: templates/shop/index.html:732
-msgid "Expertly curated gear for the dedicated player"
-msgstr "Честный отбор экипировки для игроков, которые играют всерьёз"
-
-#: templates/shop/index.html:733
-msgid "Store highlights"
-msgstr "О магазине кратко"
-
-#: templates/shop/index.html:734
-msgid "Player-first curation"
-msgstr "Отбор с позиции игрока"
-
-#: templates/shop/index.html:735
-msgid "Official fiscal receipts"
-msgstr "Официальные фискальные чеки"
-
-#: templates/shop/index.html:736
-msgid "Expert fitting support"
-msgstr "Помощь с подбором и примеркой"
-
-#: templates/shop/index.html:737
-msgid "Fast delivery in Tbilisi"
-msgstr "Быстрая доставка по Тбилиси"
-
-#: templates/shop/index.html:740
+#: templates/shop/index.html:621
 msgid ""
-"At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We"
-" are a community-driven project founded by players, for players. Whether you"
-" are stepping onto the clay courts of Mziuri or training at Raketo, we "
-"understand that the right equipment is the foundation of your growth. Our "
-"mission is to provide the Georgian tennis community with access to the "
-"world's most advanced tennis technology, backed by radical transparency and "
-"expert advice."
-msgstr ""
-"Tennis Rivals — это больше, чем интернет-магазин в Тбилиси. Проект игроков "
-"для игроков: мы сами на корте, знаем, как важна правильная экипировка и "
-"рост. Наша цель — дать теннисному сообществу Грузии доступ к самым "
-"современным технологиям с прозрачностью по ценам и честными консультациями."
+"Frames we would actually play, from a first racket to a tournament setup."
+msgstr "Ракетки, которыми мы сами играли бы: от первой до турнирной."
 
-#: templates/shop/index.html:743
-msgid "Why choose Tennis Rivals for your gear?"
-msgstr "Почему стоит выбрать нас"
+#: templates/shop/index.html:628
+msgid "Clay and hard-court pairs. If you are between sizes, we bring two."
+msgstr "Пары для грунта и харда. Если сомневаетесь в размере, привезём две."
 
-#: templates/shop/index.html:745
-msgid ""
-"<strong>Curated professional selection:</strong> We do not just stock every "
-"racket on the market. We act as a filter, offering a hand-picked selection "
-"of high-performance gear from industry leaders like Wilson, Solinco, Prince,"
-" and Toroline. From the legendary Wilson Blade v9 to the spin-friendly "
-"Solinco Whiteout, every item in our store has been tested on local courts to"
-" ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and "
-"beyond."
-msgstr ""
-"<strong>Селекция профессионального уровня:</strong> Мы не заливаем все "
-"ракетки подряд. Фильтруем ассортимент Wilson, Solinco, Prince, Toroline и "
-"других топ-брендов: от Wilson Blade v9 до Solinco Whiteout — то, что реально"
-" имеет смысл на ваших кортах, для игроков от NTRP 2.5 и выше."
+#: templates/shop/index.html:635
+msgid "Court bags that carry a frame, shoes, and the small things."
+msgstr "Сумки на корт: ракетка, обувь и мелочи."
 
-#: templates/shop/index.html:746
-msgid ""
-"<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is "
-"the soul of tennis. That is why we offer specialized tennis footwear "
-"designed for both hard and clay courts. Our size guides and personal "
-"consultations help you find the perfect fit to prevent injury and maximize "
-"your lateral speed."
-msgstr ""
-"<strong>Обувь и одежда под грунт и хард:</strong> Передвижение — основа "
-"тенниса. Специализированная корточная обувь для грунта и хардов, подбор "
-"размера по гиду и советам, чтобы снизить риск травмы и сохранить скорость по"
-" корту."
+#: templates/shop/index.html:642
+msgid "Apparel for the session, not the sideline."
+msgstr "Одежда для сессии, не для трибуны."
 
-#: templates/shop/index.html:747
-msgid ""
-"<strong>Official and transparent service:</strong> We are proud to be a "
-"fully legal business in Georgia. When you buy a tennis racket in Tbilisi "
-"from us, you receive an official fiscal receipt. We stand against grey "
-"imports, ensuring that every product is authentic and covered by our fair-"
-"play return policy."
-msgstr ""
-"<strong>Официально и прозрачно:</strong> Работаем «в белую» по Грузии. За "
-"каждую ракетку в Тбилиси — официальный фискальный чек. Без серых импортов; "
-"подлинность и честное право возврата."
+#: templates/shop/index.html:649
+msgid "Match balls and practice balls, ready in Tbilisi."
+msgstr "Мячи для матча и тренировки, уже в Тбилиси."
 
-#: templates/shop/index.html:748
-msgid ""
-"<strong>Global pre-orders, local delivery:</strong> Cannot find a specific "
-"grip size or a limited-edition frame in Tbilisi? Our global pre-order "
-"service connects you to the best warehouses in the US and Europe. We handle "
-"the logistics, customs, and paperwork, delivering your dream gear directly "
-"to your door with free delivery in Tbilisi."
-msgstr ""
-"<strong>Предзаказ из США и Европы:</strong> Нет нужного grip size или "
-"лимитки у нас в наличии? Заказываем на проверенных складах США и ЕС — берём "
-"таможню и документы на себя и привезём домой по Тбилиси с нашей обычной "
-"доставкой."
-
-#: templates/shop/index.html:752
-msgid "Join the Rivals community"
-msgstr "Сообщество Rivals"
-
-#: templates/shop/index.html:754
-msgid ""
-"Tennis in Georgia is growing, and we are here to support that momentum. "
-"Beyond being a store, we provide expert insights into tennis stringing, "
-"racket customization, and gear maintenance. We believe that professional-"
-"grade equipment should not be a luxury — it should be a tool for your next "
-"victory."
-msgstr ""
-"Теннис в Грузии растёт — мы хотим поддерживать этот темп. Это не только "
-"магазин: подсказываем по натяжке, модификациям ракеток и уходу за "
-"экипировкой. Струны и рамки уровня pro не должны быть «роскошью» — это "
-"инструмент для вашей следующей победы."
-
-#: templates/shop/index.html:757
-msgid ""
-"Explore our collection today and see why Tennis Rivals is the preferred "
-"choice for players who take their game seriously. From high-quality strings "
-"to the latest racket innovations, we help you find the line for your growth."
-msgstr ""
-"Загляните в каталог: Tennis Rivals выбирают те, кто относится к игре "
-"серьёзно. От струн до новейших ракеток — поможем найти баланс под ваш рост и"
-" стиль."
-
-#: templates/shop/index.html:762
-msgid "Frequently asked questions"
-msgstr "Частые вопросы"
-
-#: templates/shop/index.html:765
-msgid "Do you offer free delivery in Tbilisi?"
-msgstr "Есть ли бесплатная доставка по Тбилиси?"
-
-#: templates/shop/index.html:767
-msgid ""
-"Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether "
-"it is a high-end racket or just a single pack of overgrips, we will bring it"
-" to your door. For other cities in Georgia, contact us and we will provide a"
-" quick courier quote before you checkout."
-msgstr ""
-"Да: для заказов из наличия доставка по Тбилиси бесплатно (0₾) — и для "
-"дорогой ракетки, и для пачки овергрипов. В другие города Грузии — напишите, "
-"рассчитаем курьера до оплаты."
-
-#: templates/shop/index.html:771
-msgid "Which brands do you carry?"
-msgstr "Какие бренды у вас есть?"
+#: templates/shop/index.html:656
+msgid "Grips, dampeners, and the rest of the setup."
+msgstr "Грипы, демпферы и всё, что дособирает сетап."
 
 #: templates/shop/index.html:773
-msgid ""
-"We offer a curated selection of world leaders like Wilson, HEAD, and "
-"Babolat, alongside “hidden gems” favored by pro players, such as Solinco, "
-"Prince, and Toroline. From rackets and shoes to strings and accessories — if"
-" it is on our shelves, it is because we trust its performance."
-msgstr ""
-"У нас — честный микс лидеров Wilson, HEAD, Babolat и «глубинных» брендов "
-"вроде Solinco, Prince, Toroline, которыми пользуются про-игроки. Ракетки, "
-"обувь, струны, аксессуары: если висит у нас на полке, значит, верим в этот "
-"материал."
-
-#: templates/shop/index.html:773
-msgid "All brands"
-msgstr "Все бренды"
-
-#: templates/shop/index.html:773
-msgid "Use the category strip above to browse."
-msgstr "Категории — в разноцветной полоске над блоком ниже."
-
-#: templates/shop/index.html:777
-msgid "Are the products original? Do I get a receipt?"
-msgstr "Товары оригинальные? Есть чек?"
-
-#: templates/shop/index.html:779
-msgid ""
-"Absolutely. We operate fully “in the white.” Every item in our stock is "
-"sourced directly from official distributors or trusted global retailers. "
-"Every purchase includes an official fiscal receipt (RS.ge), which serves as "
-"your guarantee of authenticity and quality."
-msgstr ""
-"Да, работаем полностью «в белую». Поставки у официальных дистрибьюторов и "
-"проверенных магазинов. На покупку — официальный фискальный чек (RS.ge) как "
-"доказательство подлинности и качества."
-
-#: templates/shop/index.html:783
-msgid "Can you help me choose a racket if I am a beginner?"
-msgstr "Поможете подобрать ракетку новичку?"
-
-#: templates/shop/index.html:785
-msgid ""
-"That is exactly what we are here for. We do not just “sell boxes” — we "
-"consult. As players ourselves, we analyze your NTRP level, play style, and "
-"goals to recommend a racket that will help you grow. Message us for a "
-"personalized gear audit."
-msgstr ""
-"Именно за этим мы и здесь. Не просто отправляем «коробки» — разбираем ваш "
-"NTRP, стиль и цели под рекомендацию рамки под рост. Напишите — сделаем "
-"персональный мини-подбор."
-
-#: templates/shop/index.html:789
-msgid "How does the global pre-order service work?"
-msgstr "Как работает международный предзаказ?"
-
-#: templates/shop/index.html:791
-msgid ""
-"If you need something that is not in our local stock (like a rare grip size "
-"or a specific brand from the US or EU), send us a link. We will provide an "
-"official quote including shipping and customs. We handle the paperwork and "
-"logistics, and you pay locally upon delivery."
-msgstr ""
-"Если нужного grip size или бренда нет в локальном каталоге (США или ЕУ) — "
-"пришлите ссылку: делаем официальный расчёт с доставкой и пошлиной; документы"
-" и логистику тянем мы, платите уже при получении в Грузии."
-
-#: templates/shop/index.html:795
-msgid "What happens if the shoes or clothes do not fit?"
-msgstr "А если обувь или одежда не подошла по размеру?"
-
-#: templates/shop/index.html:797
-msgid ""
-"We offer a “two-size delivery” service. If you are unsure about your size, "
-"tell us and we will bring two adjacent sizes for you to try on at delivery. "
-"You only pay for what fits perfectly."
-msgstr ""
-"У нас есть доставка «двух соседних размеров»: если сомневаетесь — привезём "
-"два соседних номера померять при курьере. Оплачиваете только то, что село "
-"идеально."
-
-#: templates/shop/index.html:801
-msgid "Do you have a physical store where I can see the gear?"
-msgstr "Есть ли офлайн-магазин, где можно посмотреть товар?"
-
-#: templates/shop/index.html:803
-msgid ""
-"We are an online-first shop to keep our prices fair and our delivery fast. "
-"However, we are deeply involved in the Tbilisi tennis scene. You can often "
-"find us at City Sport or Mziuri. If you want to see a specific racket before"
-" buying, we can arrange a meeting at a court near you."
-msgstr ""
-"Мы в первую очередь онлайн — чтобы цены и доставка оставались честными. Но "
-"мы в теннисной жизни Тбилиси: часто на City Sport и Mziuri. Нужно «пощупать»"
-" конкретную ракетку — договоримся о встрече на корте рядом с вами."
-
-#: templates/shop/index.html:807
-msgid "Do you provide stringing services?"
-msgstr "Натягиваете струны сами?"
-
-#: templates/shop/index.html:809
-msgid ""
-"While we specialize in high-performance strings like Toroline and Solinco, "
-"we can also recommend the best stringing professionals in Tbilisi and help "
-"you choose the right tension for your racket and game style."
-msgstr ""
-"Сами специализируемся на струнах уровня Toroline и Solinco; плюс подскажем "
-"проверенных стрингеров в Тбилиси и натяжку под вашу ракетку и стиль."
+#| msgid "Collections"
+msgid "View collection"
+msgstr "Смотреть подборку"
 
 #: templates/shop/legal/accessibility.html:3
 msgid "Accessibility | Tenrivals"
@@ -2261,7 +2838,6 @@ msgstr ""
 " находящимся в Грузии."
 
 #: templates/shop/legal/company.html:14
-#| msgid "Player-first curation"
 msgid "Registration"
 msgstr "Регистрация"
 
@@ -2580,7 +3156,6 @@ msgstr ""
 "weight:600\">Контакты</a>, чтобы мы могли ответить быстрее."
 
 #: templates/shop/legal/dmca.html:32
-#| msgid "Featured tennis brands"
 msgid "Our content & brands"
 msgstr "Наш контент и бренды"
 
@@ -2919,7 +3494,6 @@ msgid "Shop"
 msgstr "Магазин"
 
 #: templates/shop/legal/sitemap.html:33
-#| msgid "All brands"
 msgid "All our brands"
 msgstr "Все наши бренды"
 
@@ -3288,3 +3862,6 @@ msgid ""
 msgstr ""
 "Последнее обновление: апрель 2026 г. Вопросы: <a href=\"%(u_contacts)s\" "
 "style=\"color:var(--accent);font-weight:600\">Контакты</a>."
+
+#~ msgid "Promo banner pagination"
+#~ msgstr "Нумерация промо-баннеров"

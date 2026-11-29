@@ -568,6 +568,36 @@ class HomeHeroSlide(models.Model):
         return saved
 
 
+class HomeCategoryCard(models.Model):
+    """Optional staff photo for one shop-home category tile. Empty uses the built-in photo."""
+
+    code = models.CharField(max_length=32, unique=True)
+    image = models.ImageField(upload_to='shop/home_categories/', blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Home category card'
+        verbose_name_plural = 'Home category cards'
+
+    def __str__(self):
+        return self.code
+
+    def save(self, *args, **kwargs):
+        from shop.image_uploads import assign_optimized_imagefield, imagefield_changed
+
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'image' not in update_fields:
+            return super().save(*args, **kwargs)
+        prev = HomeCategoryCard.objects.filter(pk=self.pk).first() if self.pk else None
+        if self.image and imagefield_changed(prev, self, 'image'):
+            assign_optimized_imagefield(self.image, max_width=1600, max_height=900)
+        saved = super().save(*args, **kwargs)
+        from shop.responsive_images import schedule_saved_images
+
+        schedule_saved_images(self, ('image',))
+        return saved
+
+
 class HomePromoBanner(models.Model):
     """Wide clickable banner carousel placed between featured products and new arrivals."""
 

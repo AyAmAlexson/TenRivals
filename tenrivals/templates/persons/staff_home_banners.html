@@ -193,6 +193,30 @@
 </div>
 
 <div class="card" style="margin-bottom:28px">
+  <h2 class="card-title">Category photos</h2>
+  <p class="page-note" style="margin-top:-6px">Six tiles under the hero, one row. Upload replaces the built-in photo. Recommended size: 1200x700 px.</p>
+  {% for slot in home_category_slots %}
+  <div class="hero-slide-row">
+    {% if slot.card and slot.card.image %}
+    <a href="{{ slot.card.image.url }}" target="_blank" rel="noopener"><img class="hero-slide-thumb" src="{{ slot.card.image.url }}" alt=""></a>
+    {% else %}
+    <span class="muted">Default</span>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" action="{% url 'administration:staff_home_banners' %}" class="form-grid" style="max-width:100%">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="update_home_category">
+      <input type="hidden" name="category_code" value="{{ slot.code }}">
+      <div class="form-group" style="margin:0">
+        <label for="id_cat_{{ slot.code }}">{{ slot.label }}</label>
+        <input id="id_cat_{{ slot.code }}" name="category_image" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" required>
+      </div>
+      <button type="submit" class="btn btn--sm">Replace photo</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-bottom:28px">
   <h2 class="card-title">Mid-page promo banners (max {{ max_promo_banners }})</h2>
   <p class="page-note" style="margin-top:-6px">Wide low-height carousel between Featured Products and New Arrivals. Raster: 1600x420 px. SVG allowed for sharp text. (Collection banners: 1600x560 px.)</p>
 

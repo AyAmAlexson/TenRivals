@@ -605,56 +605,27 @@
     </div>
   </section>
 
-  <section class="tr-values" id="categories" aria-labelledby="categories-title">
+  <section class="tr-values tr-values--stock" id="categories" aria-labelledby="categories-title">
     <div class="tr-wrap">
+      <p class="tr-announce">{% trans "Free delivery in Tbilisi" %} &nbsp;|&nbsp; {% trans "Pre-order from US & EU with official customs clearance" %}</p>
       <div class="tr-section-head">
         <p class="tr-kicker">{% trans "In stock" %}</p>
         <h2 id="categories-title">{% trans "Shop by category" %}</h2>
         <p class="tr-lead">{% trans "The same shelf, split the way you actually look for gear." %}</p>
       </div>
       <div class="tr-values__grid tr-values__grid--stock">
-        <a class="tr-value" href="{% shop_url 'shop:stock' %}?type=RACKET">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 21h6"/></svg>
-          </div>
-          <h3>{% trans "Rackets" %}</h3>
-          <p>{% trans "Frames we would actually play, from a first racket to a tournament setup." %}</p>
+        {% for card in home_category_cards %}
+        <a class="tr-cat" href="{{ card.url }}">
+          {% if card.image %}
+            {% image_rendition card.image 640 as pic %}
+            {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 42vw, 220px" alt=card.label loading="lazy" %}
+          {% else %}
+            <img src="{% static card.fallback %}" alt="{{ card.label }}" loading="lazy" decoding="async">
+          {% endif %}
+          <span class="tr-cat__shade" aria-hidden="true"></span>
+          <h3>{{ card.label }}</h3>
         </a>
-        <a class="tr-value" href="{% shop_url 'shop:stock' %}?type=M_SHOES">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 15c2-4 5-6 9-6h2l5 2c1 .4 2 1.4 2 2.6V16H3v-1z"/><path d="M4 16v2h16v-2"/></svg>
-          </div>
-          <h3>{% trans "Shoes" %}</h3>
-          <p>{% trans "Clay and hard-court pairs. If you are between sizes, we bring two." %}</p>
-        </a>
-        <a class="tr-value" href="{% shop_url 'shop:stock' %}?type=BAGS">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          </div>
-          <h3>{% trans "Bags" %}</h3>
-          <p>{% trans "Court bags that carry a frame, shoes, and the small things." %}</p>
-        </a>
-        <a class="tr-value" href="{% shop_url 'shop:stock' %}?type=M_APP">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4l-2 4h12l-2-4H8z"/><path d="M6 8l-1 12h14L18 8"/></svg>
-          </div>
-          <h3>{% trans "Clothing" %}</h3>
-          <p>{% trans "Apparel for the session, not the sideline." %}</p>
-        </a>
-        <a class="tr-value" href="{% shop_url 'shop:stock_catalog_type' 'balls' %}">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><path d="M5.5 10.5c3 1.2 6.2 1.2 9.2 0M8 18c1.4-2 3-3 4-3s2.6 1 4 3"/></svg>
-          </div>
-          <h3>{% trans "Balls" %}</h3>
-          <p>{% trans "Match balls and practice balls, ready in Tbilisi." %}</p>
-        </a>
-        <a class="tr-value" href="{% shop_url 'shop:stock' %}?type=ACC_GEAR">
-          <div class="tr-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h8v4H8z"/><path d="M7 11c-2 1-3 3-3 5h16c0-2-1-4-3-5"/><path d="M12 15v4"/></svg>
-          </div>
-          <h3>{% trans "Accessories" %}</h3>
-          <p>{% trans "Grips, dampeners, and the rest of the setup." %}</p>
-        </a>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -737,6 +708,22 @@
             <button type="button" class="carousel-controls__arrow" data-rail-prev aria-label="{% trans 'Scroll featured products left' %}">←</button>
             <div class="carousel-controls__dots" data-rail-dots></div>
             <button type="button" class="carousel-controls__arrow" data-rail-next aria-label="{% trans 'Scroll featured products right' %}">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>{% trans "New Arrivals" %}</h2><a href="{% shop_url 'shop:stock' %}">{% trans "View all" %} &rarr;</a></div>
+        <div class="product-rail-wrap" data-product-rail>
+          <div class="product-rail"><div class="product-rail__track">
+            {% for p in new_arrivals %}
+            <div class="product-rail__cell">{% include 'shop/includes/product_tile.html' with p=p browse_mode='home' tile_fetch=forloop.counter0 %}</div>
+            {% endfor %}
+          </div></div>
+          <div class="carousel-controls carousel-controls--blue" aria-label="{% trans 'New arrivals carousel controls' %}">
+            <button type="button" class="carousel-controls__arrow" data-rail-prev aria-label="{% trans 'Scroll new arrivals left' %}">←</button>
+            <div class="carousel-controls__dots" data-rail-dots></div>
+            <button type="button" class="carousel-controls__arrow" data-rail-next aria-label="{% trans 'Scroll new arrivals right' %}">→</button>
           </div>
         </div>
       </section>
@@ -863,25 +850,72 @@
     </div>
   </section>
 
-  <section class="tr-faq" aria-label="{% trans 'Before you order' %}">
+  <section class="tr-essay" aria-label="{% trans 'About Tennis Rivals' %}">
     <div class="tr-wrap">
-      <p class="tr-kicker">{% trans "Before you order" %}</p>
+      <p class="tr-kicker">{% trans "About Tennis Rivals" %}</p>
+      <h2>{% blocktranslate trimmed %}Your Premium Tennis Destination<br>in Tbilisi, Georgia{% endblocktranslate %}</h2>
+      <p class="tr-essay__lead">{% trans "Expertly curated gear for the dedicated player" %}</p>
+      <div class="tr-essay__chips" aria-label="{% trans 'Store highlights' %}">
+        <span class="tr-essay__chip">{% trans "Player-first curation" %}</span>
+        <span class="tr-essay__chip">{% trans "Official fiscal receipts" %}</span>
+        <span class="tr-essay__chip">{% trans "Expert fitting support" %}</span>
+        <span class="tr-essay__chip">{% trans "Fast delivery in Tbilisi" %}</span>
+      </div>
+      <p>
+        {% blocktranslate trimmed %}At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We are a community-driven project founded by players, for players. Whether you are stepping onto the clay courts of Mziuri or training at Raketo, we understand that the right equipment is the foundation of your growth. Our mission is to provide the Georgian tennis community with access to the world's most advanced tennis technology, backed by radical transparency and expert advice.{% endblocktranslate %}
+      </p>
+      <h3>{% trans "Why choose Tennis Rivals for your gear?" %}</h3>
+      <ul class="tr-essay__list">
+        <li>{% blocktranslate trimmed %}<strong>Curated professional selection:</strong> We do not just stock every racket on the market. We act as a filter, offering a hand-picked selection of high-performance gear from industry leaders like Wilson, Solinco, Prince, and Toroline. From the legendary Wilson Blade v9 to the spin-friendly Solinco Whiteout, every item in our store has been tested on local courts to ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and beyond.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is the soul of tennis. That is why we offer specialized tennis footwear designed for both hard and clay courts. Our size guides and personal consultations help you find the perfect fit to prevent injury and maximize your lateral speed.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>Official and transparent service:</strong> We are proud to be a fully legal business in Georgia. When you buy a tennis racket in Tbilisi from us, you receive an official fiscal receipt. We stand against grey imports, ensuring that every product is authentic and covered by our fair-play return policy.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, delivering your dream gear directly to your door with free delivery in Tbilisi.{% endblocktranslate %}</li>
+      </ul>
+      <h3>{% trans "Join the Rivals community" %}</h3>
+      <p class="tr-essay__closing">
+        {% blocktranslate trimmed %}Tennis in Georgia is growing, and we are here to support that momentum. Beyond being a store, we provide expert insights into tennis stringing, racket customization, and gear maintenance. We believe that professional-grade equipment should not be a luxury — it should be a tool for your next victory.{% endblocktranslate %}
+      </p>
+      <p class="tr-essay__closing">
+        {% blocktranslate trimmed %}Explore our collection today and see why Tennis Rivals is the preferred choice for players who take their game seriously. From high-quality strings to the latest racket innovations, we help you find the line for your growth.{% endblocktranslate %}
+      </p>
+    </div>
+  </section>
+
+  <section class="tr-faq" aria-labelledby="shop-home-faq-title">
+    <div class="tr-wrap">
+      <p id="shop-home-faq-title" class="tr-kicker">{% trans "Frequently asked questions" %}</p>
       <div class="tr-faq__list">
         <details>
-          <summary>{% trans "Do I get a real receipt?" %}</summary>
-          <p>{% trans "Yes. Purchases include an official fiscal receipt. That is the guarantee of authenticity, not a story about a friend of a friend." %}</p>
+          <summary>{% trans "Do you offer free delivery in Tbilisi?" %}</summary>
+          <p>{% blocktranslate trimmed %}Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether it is a high-end racket or just a single pack of overgrips, we will bring it to your door. For other cities in Georgia, contact us and we will provide a quick courier quote before you checkout.{% endblocktranslate %}</p>
         </details>
         <details>
-          <summary>{% trans "Is delivery in Tbilisi really free?" %}</summary>
-          <p>{% trans "In-stock orders are delivered free inside Tbilisi, including a single pack of overgrips. For other cities in Georgia, we quote a courier before you pay." %}</p>
+          <summary>{% trans "Which brands do you carry?" %}</summary>
+          <p>{% blocktranslate trimmed %}We offer a curated selection of world leaders like Wilson, HEAD, and Babolat, alongside “hidden gems” favored by pro players, such as Solinco, Prince, and Toroline. From rackets and shoes to strings and accessories — if it is on our shelves, it is because we trust its performance.{% endblocktranslate %} <a href="{% shop_url 'shop:brands' %}">{% trans "All brands" %}</a>. {% trans "Use the category strip above to browse." %}</p>
         </details>
         <details>
-          <summary>{% trans "What if the shoes do not fit?" %}</summary>
-          <p>{% trans "Ask for two adjacent sizes. We bring both, you try them at the door, and you pay for the pair that fits." %}</p>
+          <summary>{% trans "Are the products original? Do I get a receipt?" %}</summary>
+          <p>{% blocktranslate trimmed %}Absolutely. We operate fully “in the white.” Every item in our stock is sourced directly from official distributors or trusted global retailers. Every purchase includes an official fiscal receipt (RS.ge), which serves as your guarantee of authenticity and quality.{% endblocktranslate %}</p>
         </details>
         <details>
-          <summary>{% trans "Can you help me choose if I am still new?" %}</summary>
-          <p>{% trans "That is the job. Tell us your level and how you want the ball to come off the strings. We recommend a setup, not a box." %}</p>
+          <summary>{% trans "Can you help me choose a racket if I am a beginner?" %}</summary>
+          <p>{% blocktranslate trimmed %}That is exactly what we are here for. We do not just “sell boxes” — we consult. As players ourselves, we analyze your NTRP level, play style, and goals to recommend a racket that will help you grow. Message us for a personalized gear audit.{% endblocktranslate %}</p>
+        </details>
+        <details>
+          <summary>{% trans "How does the global pre-order service work?" %}</summary>
+          <p>{% blocktranslate trimmed %}If you need something that is not in our local stock (like a rare grip size or a specific brand from the US or EU), send us a link. We will provide an official quote including shipping and customs. We handle the paperwork and logistics, and you pay locally upon delivery.{% endblocktranslate %}</p>
+        </details>
+        <details>
+          <summary>{% trans "What happens if the shoes or clothes do not fit?" %}</summary>
+          <p>{% blocktranslate trimmed %}We offer a “two-size delivery” service. If you are unsure about your size, tell us and we will bring two adjacent sizes for you to try on at delivery. You only pay for what fits perfectly.{% endblocktranslate %}</p>
+        </details>
+        <details>
+          <summary>{% trans "Do you have a physical store where I can see the gear?" %}</summary>
+          <p>{% blocktranslate trimmed %}We are an online-first shop to keep our prices fair and our delivery fast. However, we are deeply involved in the Tbilisi tennis scene. You can often find us at City Sport or Mziuri. If you want to see a specific racket before buying, we can arrange a meeting at a court near you.{% endblocktranslate %}</p>
+        </details>
+        <details>
+          <summary>{% trans "Do you provide stringing services?" %}</summary>
+          <p>{% blocktranslate trimmed %}While we specialize in high-performance strings like Toroline and Solinco, we can also recommend the best stringing professionals in Tbilisi and help you choose the right tension for your racket and game style.{% endblocktranslate %}</p>
         </details>
       </div>
     </div>
