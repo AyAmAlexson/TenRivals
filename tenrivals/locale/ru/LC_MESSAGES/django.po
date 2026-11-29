@@ -2693,7 +2693,7 @@ msgstr "Марки намоток"
 
 #: templates/shop/index.html:581
 msgid "GET A GRIP"
-msgstr "Возьми хват"
+msgstr "Все в твоих руках"
 
 #: templates/shop/index.html:612
 #| msgid "Shop categories"

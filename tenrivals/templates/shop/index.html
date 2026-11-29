@@ -505,6 +505,7 @@
       }
     }
     @media(max-width:640px){
+      .container{padding-left:24px; padding-right:24px}
       .footer-top{grid-template-columns:1fr}
       .hero-nav{width:38px; height:38px}
       .product-rail__cell:not(.story-rail__cell){flex-basis:58vw; min-width:58vw}
@@ -850,34 +851,82 @@
     </div>
   </section>
 
-  <section class="tr-essay" aria-label="{% trans 'About Tennis Rivals' %}">
+  <section class="tr-about" aria-labelledby="about-title">
     <div class="tr-wrap">
-      <p class="tr-kicker">{% trans "About Tennis Rivals" %}</p>
-      <h2>{% blocktranslate trimmed %}Your Premium Tennis Destination<br>in Tbilisi, Georgia{% endblocktranslate %}</h2>
-      <p class="tr-essay__lead">{% trans "Expertly curated gear for the dedicated player" %}</p>
-      <div class="tr-essay__chips" aria-label="{% trans 'Store highlights' %}">
-        <span class="tr-essay__chip">{% trans "Player-first curation" %}</span>
-        <span class="tr-essay__chip">{% trans "Official fiscal receipts" %}</span>
-        <span class="tr-essay__chip">{% trans "Expert fitting support" %}</span>
-        <span class="tr-essay__chip">{% trans "Fast delivery in Tbilisi" %}</span>
+      <div class="tr-about__intro">
+        <div>
+          <p class="tr-kicker">{% trans "About Tennis Rivals" %}</p>
+          <h2 id="about-title">{% blocktranslate trimmed %}Your Premium Tennis Destination<br>in Tbilisi, Georgia{% endblocktranslate %}</h2>
+          <p class="tr-lead">{% trans "Expertly curated gear for the dedicated player" %}</p>
+        </div>
+        <div class="tr-about__mission">
+          <p>
+            {% blocktranslate trimmed %}At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We are a community-driven project founded by players, for players. Whether you are stepping onto the clay courts of Mziuri or training at Raketo, we understand that the right equipment is the foundation of your growth. Our mission is to provide the Georgian tennis community with access to the world's most advanced tennis technology, backed by radical transparency and expert advice.{% endblocktranslate %}
+          </p>
+          <ul class="tr-about__marks" aria-label="{% trans 'Store highlights' %}">
+            <li>{% trans "Player-first curation" %}</li>
+            <li>{% trans "Official fiscal receipts" %}</li>
+            <li>{% trans "Expert fitting support" %}</li>
+            <li>{% trans "Fast delivery in Tbilisi" %}</li>
+          </ul>
+        </div>
       </div>
-      <p>
-        {% blocktranslate trimmed %}At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We are a community-driven project founded by players, for players. Whether you are stepping onto the clay courts of Mziuri or training at Raketo, we understand that the right equipment is the foundation of your growth. Our mission is to provide the Georgian tennis community with access to the world's most advanced tennis technology, backed by radical transparency and expert advice.{% endblocktranslate %}
-      </p>
-      <h3>{% trans "Why choose Tennis Rivals for your gear?" %}</h3>
-      <ul class="tr-essay__list">
-        <li>{% blocktranslate trimmed %}<strong>Curated professional selection:</strong> We do not just stock every racket on the market. We act as a filter, offering a hand-picked selection of high-performance gear from industry leaders like Wilson, Solinco, Prince, and Toroline. From the legendary Wilson Blade v9 to the spin-friendly Solinco Whiteout, every item in our store has been tested on local courts to ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and beyond.{% endblocktranslate %}</li>
-        <li>{% blocktranslate trimmed %}<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is the soul of tennis. That is why we offer specialized tennis footwear designed for both hard and clay courts. Our size guides and personal consultations help you find the perfect fit to prevent injury and maximize your lateral speed.{% endblocktranslate %}</li>
-        <li>{% blocktranslate trimmed %}<strong>Official and transparent service:</strong> We are proud to be a fully legal business in Georgia. When you buy a tennis racket in Tbilisi from us, you receive an official fiscal receipt. We stand against grey imports, ensuring that every product is authentic and covered by our fair-play return policy.{% endblocktranslate %}</li>
-        <li>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, delivering your dream gear directly to your door with free delivery in Tbilisi.{% endblocktranslate %}</li>
-      </ul>
-      <h3>{% trans "Join the Rivals community" %}</h3>
-      <p class="tr-essay__closing">
-        {% blocktranslate trimmed %}Tennis in Georgia is growing, and we are here to support that momentum. Beyond being a store, we provide expert insights into tennis stringing, racket customization, and gear maintenance. We believe that professional-grade equipment should not be a luxury — it should be a tool for your next victory.{% endblocktranslate %}
-      </p>
-      <p class="tr-essay__closing">
-        {% blocktranslate trimmed %}Explore our collection today and see why Tennis Rivals is the preferred choice for players who take their game seriously. From high-quality strings to the latest racket innovations, we help you find the line for your growth.{% endblocktranslate %}
-      </p>
+
+      <h3 class="tr-about__why">{% trans "Why choose Tennis Rivals for your gear?" %}</h3>
+      <div class="tr-about__grid">
+        <article class="tr-about__card">
+          <div class="tr-about__media">
+            <img src="{% static 'assets/img/story/story-strings.jpg' %}" alt="{% trans 'Two balls resting in a string bed' %}">
+          </div>
+          <div class="tr-about__body">
+            <span class="tr-about__index">01</span>
+            <p>{% blocktranslate trimmed %}<strong>Curated professional selection:</strong> We do not just stock every racket on the market. We act as a filter, offering a hand-picked selection of high-performance gear from industry leaders like Wilson, Solinco, Prince, and Toroline. From the legendary Wilson Blade v9 to the spin-friendly Solinco Whiteout, every item in our store has been tested on local courts to ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and beyond.{% endblocktranslate %}</p>
+          </div>
+        </article>
+        <article class="tr-about__card">
+          <div class="tr-about__media">
+            <img src="{% static 'assets/img/home-cats/clothing.jpg' %}" alt="">
+          </div>
+          <div class="tr-about__body">
+            <span class="tr-about__index">02</span>
+            <p>{% blocktranslate trimmed %}<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is the soul of tennis. That is why we offer specialized tennis footwear designed for both hard and clay courts. Our size guides and personal consultations help you find the perfect fit to prevent injury and maximize your lateral speed.{% endblocktranslate %}</p>
+          </div>
+        </article>
+        <article class="tr-about__card">
+          <div class="tr-about__media">
+            <img src="{% static 'assets/img/story/story-grip.jpg' %}" alt="{% trans 'A fresh overgrip going on a racket handle' %}">
+          </div>
+          <div class="tr-about__body">
+            <span class="tr-about__index">03</span>
+            <p>{% blocktranslate trimmed %}<strong>Official and transparent service:</strong> We are proud to be a fully legal business in Georgia. When you buy a tennis racket in Tbilisi from us, you receive an official fiscal receipt. We stand against grey imports, ensuring that every product is authentic and covered by our fair-play return policy.{% endblocktranslate %}</p>
+          </div>
+        </article>
+        <article class="tr-about__card">
+          <div class="tr-about__media">
+            <img src="{% static 'assets/img/home-cats/bags.jpg' %}" alt="">
+          </div>
+          <div class="tr-about__body">
+            <span class="tr-about__index">04</span>
+            <p>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, delivering your dream gear directly to your door with free delivery in Tbilisi.{% endblocktranslate %}</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tr-about__join">
+        <div class="tr-about__join-copy">
+          <h3>{% trans "Join the Rivals community" %}</h3>
+          <p>
+            {% blocktranslate trimmed %}Tennis in Georgia is growing, and we are here to support that momentum. Beyond being a store, we provide expert insights into tennis stringing, racket customization, and gear maintenance. We believe that professional-grade equipment should not be a luxury — it should be a tool for your next victory.{% endblocktranslate %}
+          </p>
+          <p>
+            {% blocktranslate trimmed %}Explore our collection today and see why Tennis Rivals is the preferred choice for players who take their game seriously. From high-quality strings to the latest racket innovations, we help you find the line for your growth.{% endblocktranslate %}
+          </p>
+        </div>
+        <div class="tr-skew tr-about__skew">
+          <div class="tr-skew__block" aria-hidden="true"></div>
+          <img class="tr-skew__photo" src="{% static 'assets/img/story/story-court.jpg' %}" alt="{% trans 'Clay court line and a tennis ball' %}">
+        </div>
+      </div>
     </div>
   </section>
 
