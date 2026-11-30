@@ -203,6 +203,7 @@ def _catalog_listing_subject(
     racket_brand: str,
     shoe_brand: str,
     surface_active: str,
+    catalog_brand: str = '',
 ) -> tuple[str, str, str]:
     """Return (subject, brand_txt, surf_txt) for catalog title/H1 and meta description."""
     category = _catalog_category_label(type_code)
@@ -212,6 +213,8 @@ def _catalog_listing_subject(
         brand_txt = racket_brand.strip()
     elif type_code in SHOE_TYPES and shoe_brand and shoe_brand != 'all':
         brand_txt = shoe_brand.strip()
+    elif (catalog_brand or '').strip():
+        brand_txt = catalog_brand.strip()
 
     surf_txt = ''
     if type_code in SHOE_TYPES and surface_active and surface_active != 'all':
@@ -331,12 +334,13 @@ def catalog_seo_texts(
     surface_active: str,
     gender_filter: str,
     product_count: int,
+    catalog_brand: str = '',
 ) -> dict[str, str]:
     """Unique title, H1, meta description for catalog listing."""
     mode_phrase = (
         'Preorder from the EU & USA to Georgia'
         if browse_mode == 'preorder'
-        else 'Buy in Tbilisi with free city delivery'
+        else 'Buy in Tbilisi, delivery free from 30 GEL'
     )
 
     subject, brand_txt, surf_txt = _catalog_listing_subject(
@@ -344,23 +348,33 @@ def catalog_seo_texts(
         racket_brand=racket_brand,
         shoe_brand=shoe_brand,
         surface_active=surface_active,
+        catalog_brand=catalog_brand,
     )
     title = _catalog_listing_title(browse_mode, subject)
     h1 = _catalog_listing_h1(browse_mode, subject)
 
-    desc_bits = [
-        f'{SITE_NAME} online tennis store in {CITY_COUNTRY}.',
-        mode_phrase + '.',
-    ]
-    if brand_txt:
-        desc_bits.append(f'Brands: {brand_txt}.')
-    if surf_txt:
-        desc_bits.append(f'Surface: {surf_txt}.')
-    desc_bits.append(
-        'Wilson, HEAD, Babolat, Prince & more: rackets, shoes, strings, and apparel.'
-        if browse_mode == 'stock'
-        else 'Rackets, shoes, strings, bags; indicative prices until you confirm your order.'
-    )
+    if (catalog_brand or '').strip() and brand_txt:
+        desc_bits = [
+            f'Shop {brand_txt} tennis equipment in stock in {CITY_COUNTRY} at {SITE_NAME}.',
+            mode_phrase + '.',
+        ]
+        if surf_txt:
+            desc_bits.append(f'Surface: {surf_txt}.')
+        desc_bits.append(f'{product_count} {brand_txt} products in this catalog.')
+    else:
+        desc_bits = [
+            f'{SITE_NAME} online tennis store in {CITY_COUNTRY}.',
+            mode_phrase + '.',
+        ]
+        if brand_txt:
+            desc_bits.append(f'Brands: {brand_txt}.')
+        if surf_txt:
+            desc_bits.append(f'Surface: {surf_txt}.')
+        desc_bits.append(
+            'Wilson, HEAD, Babolat, Prince & more: rackets, shoes, strings, and apparel.'
+            if browse_mode == 'stock'
+            else 'Rackets, shoes, strings, bags; indicative prices until you confirm your order.'
+        )
     desc = ' '.join(desc_bits)
     if len(desc) > 320:
         desc = desc[:317] + '…'
@@ -626,7 +640,7 @@ def pdp_meta_description(product, *, pdp_mode: str, stock_qty: int) -> str:
     if product.short_description:
         bits.append(str(product.short_description)[:120])
     if pdp_mode == 'stock' and stock_qty > 0:
-        bits.append('In stock with free delivery in Tbilisi; shipping across Georgia.')
+        bits.append('In stock in Tbilisi. Delivery is free from 30 GEL and 10 GEL below that; shipping across Georgia.')
     elif pdp_mode == 'stock':
         bits.append('Contact us for availability, sizes, and pickup in Tbilisi.')
     else:
@@ -705,7 +719,7 @@ def site_organization_json_ld(request) -> dict:
         '@context': 'https://schema.org',
         '@type': 'Store',
         'name': f'{SITE_NAME} Tennis Shop',
-        'description': f'Online tennis equipment store in Tbilisi, Georgia. In-stock catalog, preorder from EU/USA, free delivery in Tbilisi.',
+        'description': f'Online tennis equipment store in Tbilisi, Georgia. In-stock catalog, preorder from EU/USA. Tbilisi delivery is free from 30 GEL and 10 GEL below that.',
         'url': store_url,
         'telephone': '+995591288967',
         'email': 'andy.rivals@tenrivals.com',

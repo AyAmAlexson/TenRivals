@@ -1,16 +1,17 @@
 {% extends 'shop/info/layout.html' %}
-{% block title %}Delivery | Tenrivals{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Delivery" %} | Tenrivals{% endblock %}
 {% block info_main %}
 <header class="info-hero">
-  <h1 class="info-hero__h1">From Our Courts to Your Door · Always Free in Tbilisi</h1>
-  <p class="info-hero__lead">At Tennis Rivals, we don&rsquo;t believe in &ldquo;shipping fees&rdquo; for the local community. We are players first, and we know that when you need a new set of strings or a fresh grip, you need it now, not after calculating extra costs.</p>
+  <h1 class="info-hero__h1">{% trans "Tbilisi delivery is free from 30 GEL" %}</h1>
+  <p class="info-hero__lead">{% trans "Orders of 30 GEL and more are delivered free inside Tbilisi. Orders under 30 GEL are delivered for 10 GEL. Outside the city we quote a courier before you pay." %}</p>
 </header>
 
 <div class="info-section">
   <div class="info-card">
-    <p class="info-card__title">The Tbilisi 0₾ Guarantee</p>
+    <p class="info-card__title">{% trans "Tbilisi delivery" %}</p>
     <div class="info-prose">
-      <p>We offer <strong>free delivery</strong> on every single order within Tbilisi city limits. Whether you&rsquo;re investing in a new Wilson Blade v9 or just grabbing a single pack of overgrips for your match tonight, the delivery is on us.</p>
+      <p>{% blocktranslate trimmed %}Delivery inside Tbilisi is <strong>free from 30 GEL</strong>. An order under 30 GEL, a racket or a pack of overgrips, is delivered for <strong>10 GEL</strong>.{% endblocktranslate %}</p>
     </div>
     <ul class="info-ul">
       <li><strong>Delivery speed:</strong> Orders placed before 14:00 are typically delivered the same or next business day.</li>
@@ -25,7 +26,7 @@
   <p class="info-prose">We want to support the growth of tennis across all of Georgia. For orders outside the capital (Batumi, Kutaisi, Rustavi, and more):</p>
   <ul class="info-ul" style="margin-top:12px">
     <li><strong>Courier service:</strong> We use reliable local partners to ensure safe transit.</li>
-    <li><strong>Cost:</strong> Calculated at checkout based on weight and distance.</li>
+    <li>{% blocktranslate trimmed %}<strong>Cost:</strong> We quote the courier before you pay. Tbilisi rates do not apply outside the city.{% endblocktranslate %}</li>
     <li><strong>Tracking:</strong> You will receive a tracking number as soon as your package leaves our hands.</li>
   </ul>
 </div>

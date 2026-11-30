@@ -588,7 +588,7 @@
         <div class="tr-chips" aria-label="{% trans 'Store highlights' %}">
           <span class="tr-chip">{% trans "Player-first" %}</span>
           <span class="tr-chip">{% trans "Official receipt" %}</span>
-          <span class="tr-chip">{% trans "Free in Tbilisi" %}</span>
+          <span class="tr-chip">{% trans "Free delivery from 30 GEL" %}</span>
           <span class="tr-chip">{% trans "US and EU preorder" %}</span>
         </div>
       </div>
@@ -608,7 +608,7 @@
 
   <section class="tr-values tr-values--stock" id="categories" aria-labelledby="categories-title">
     <div class="tr-wrap">
-      <p class="tr-announce">{% trans "Free delivery in Tbilisi" %} &nbsp;|&nbsp; {% trans "Pre-order from US & EU with official customs clearance" %}</p>
+      <p class="tr-announce">{% trans "Free Tbilisi delivery from 30 GEL" %} &nbsp;|&nbsp; {% trans "Pre-order from US & EU with official customs clearance" %}</p>
       <div class="tr-section-head">
         <p class="tr-kicker">{% trans "In stock" %}</p>
         <h2 id="categories-title">{% trans "Shop by category" %}</h2>
@@ -677,14 +677,14 @@
           <ul class="brands-marquee__sequence">
             {% for row in featured_stock_brands %}
             <li>
-              <a class="brand-logo-link" style="--brand-optical-scale: {{ row.logo_optical_scale|default:1|unlocalize }}" href="{% shop_url 'shop:stock' %}?cbrand={{ row.stock_brand|urlencode }}" title="{% blocktranslate with brand=row.label %}Shop {{ brand }} in stock{% endblocktranslate %}">
+              <a class="brand-logo-link" style="--brand-optical-scale: {{ row.logo_optical_scale|default:1|unlocalize }}" href="{% shop_url 'shop:brand_catalog' row.stock_brand|slugify %}" title="{% blocktranslate with brand=row.label %}Shop {{ brand }} in stock{% endblocktranslate %}">
                 <img src="{% static row.logo %}" alt="{{ row.label }}" width="280" height="64" loading="lazy" decoding="async">
               </a>
             </li>
             {% endfor %}
             {% for row in featured_stock_brands %}
             <li aria-hidden="true">
-              <a class="brand-logo-link" style="--brand-optical-scale: {{ row.logo_optical_scale|default:1|unlocalize }}" href="{% shop_url 'shop:stock' %}?cbrand={{ row.stock_brand|urlencode }}" tabindex="-1" title="{% blocktranslate with brand=row.label %}Shop {{ brand }} in stock{% endblocktranslate %}">
+              <a class="brand-logo-link" style="--brand-optical-scale: {{ row.logo_optical_scale|default:1|unlocalize }}" href="{% shop_url 'shop:brand_catalog' row.stock_brand|slugify %}" tabindex="-1" title="{% blocktranslate with brand=row.label %}Shop {{ brand }} in stock{% endblocktranslate %}">
                 <img src="{% static row.logo %}" alt="" width="280" height="64" loading="lazy" decoding="async">
               </a>
             </li>
@@ -867,7 +867,7 @@
             <li>{% trans "Player-first curation" %}</li>
             <li>{% trans "Official fiscal receipts" %}</li>
             <li>{% trans "Expert fitting support" %}</li>
-            <li>{% trans "Fast delivery in Tbilisi" %}</li>
+            <li>{% trans "Free delivery from 30 GEL" %}</li>
           </ul>
         </div>
       </div>
@@ -907,7 +907,7 @@
           </div>
           <div class="tr-about__body">
             <span class="tr-about__index">04</span>
-            <p>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, delivering your dream gear directly to your door with free delivery in Tbilisi.{% endblocktranslate %}</p>
+            <p>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, and bring it to your door in Tbilisi. Delivery there is free from 30₾, and 10₾ on smaller orders.{% endblocktranslate %}</p>
           </div>
         </article>
       </div>
@@ -935,8 +935,8 @@
       <p id="shop-home-faq-title" class="tr-kicker">{% trans "Frequently asked questions" %}</p>
       <div class="tr-faq__list">
         <details>
-          <summary>{% trans "Do you offer free delivery in Tbilisi?" %}</summary>
-          <p>{% blocktranslate trimmed %}Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether it is a high-end racket or just a single pack of overgrips, we will bring it to your door. For other cities in Georgia, contact us and we will provide a quick courier quote before you checkout.{% endblocktranslate %}</p>
+          <summary>{% trans "How much is delivery in Tbilisi?" %}</summary>
+          <p>{% blocktranslate trimmed %}Delivery inside Tbilisi is free on orders of 30₾ and above. Orders under 30₾ are delivered for 10₾. For other cities in Georgia, contact us and we will provide a quick courier quote before you checkout.{% endblocktranslate %}</p>
         </details>
         <details>
           <summary>{% trans "Which brands do you carry?" %}</summary>

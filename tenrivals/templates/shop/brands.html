@@ -62,13 +62,13 @@
 {% block info_main %}
 <header class="info-hero brands-all-hero">
   <h1 class="info-hero__h1">All our brands</h1>
-  <p class="info-hero__lead">Tap a logo to open in-stock gear filtered by that brand.</p>
+  <p class="info-hero__lead">Tap a logo to open that brand's in-stock catalog.</p>
 </header>
 
 <div class="info-section" aria-label="Brand logos">
   <div class="brands-all-grid">
     {% for row in featured_stock_brands %}
-    <a class="brands-all-tile" href="{% shop_url 'shop:stock' %}?cbrand={{ row.stock_brand|urlencode }}">
+    <a class="brands-all-tile" href="{% shop_url 'shop:brand_catalog' row.stock_brand|slugify %}">
       <span class="brands-all-tile__mark" style="--brand-optical-scale: {{ row.logo_optical_scale|default:1|unlocalize }}">
         <img class="brands-all-tile__img" src="{% static row.logo %}" alt="{{ row.label }}" width="260" height="84" loading="lazy" decoding="async">
       </span>

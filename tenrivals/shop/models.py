@@ -448,7 +448,7 @@ class HomeHeroContent(models.Model):
     subtext = models.TextField(
         blank=True,
         default=(
-            'Curated tennis equipment from top brands. Free delivery in Tbilisi. '
+            'Curated tennis equipment from top brands. Free Tbilisi delivery from 30 GEL. '
             'Pre-order from US & EU with official customs clearance.'
         ),
     )

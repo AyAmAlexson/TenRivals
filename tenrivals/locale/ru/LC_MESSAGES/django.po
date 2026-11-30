@@ -107,8 +107,8 @@ msgid "Could not update your stats. Please try again or contact support."
 msgstr ""
 
 #: shop/home_preview.py:72
-msgid "Free delivery in Tbilisi"
-msgstr "Бесплатная доставка по Тбилиси"
+msgid "Free Tbilisi delivery from 30 GEL"
+msgstr "Бесплатная доставка по Тбилиси от 30 лари"
 
 #: shop/home_preview.py:74
 msgid "Pre-order from US & EU with official customs clearance"
@@ -853,13 +853,14 @@ msgstr "Tenrivals | Теннисные ракетки, обувь и струн�
 #: shop/views.py:389
 msgid ""
 "Buy tennis equipment in Tbilisi, Georgia: in-stock Wilson, HEAD, Babolat, "
-"Prince; preorder from the EU and USA with official import. Free delivery in "
-"Tbilisi, shipping across Georgia. Tenrivals online store."
+"Prince; preorder from the EU and USA with official import. Free Tbilisi "
+"delivery from 30 GEL, 10 GEL below that, shipping across Georgia. Tenrivals "
+"online store."
 msgstr ""
 "Покупайте теннисную экипировку в Тбилиси (Грузия): в наличии Wilson, HEAD, "
 "Babolat, Prince; предзаказ из ЕС и США с официальным оформлением импорта. "
-"Бесплатная доставка по Тбилиси, отправка по Грузии. Интернет‑магазин "
-"Tenrivals."
+"Бесплатная доставка по Тбилиси от 30 лари, до 30 лари — 10 лари, отправка по"
+" Грузии. Интернет‑магазин Tenrivals."
 
 #: templates/account/email/email_change_confirmation_message.txt:2
 #, python-format
@@ -1609,10 +1610,11 @@ msgstr "Tennis Rivals | Кто мы"
 #: templates/shop/company_story.html:11
 msgid ""
 "A player-run tennis shop in Tbilisi. Curated gear, official receipts, free "
-"city delivery, and preorders from the US and EU."
+"Tbilisi delivery from 30 GEL, and preorders from the US and EU."
 msgstr ""
 "Теннисный магазин в Тбилиси, который ведут игроки. Отобранная экипировка, "
-"официальные чеки, бесплатная доставка по городу и предзаказ из США и ЕС."
+"официальные чеки, бесплатная доставка по Тбилиси от 30 лари и предзаказ из "
+"США и ЕС."
 
 #: templates/shop/company_story.html:41
 msgid "Clay court line and a tennis ball"
@@ -1664,8 +1666,8 @@ msgstr "Официальный чек"
 
 #: templates/shop/company_story.html:55 templates/shop/index.html:590
 #| msgid "Free delivery in Tbilisi"
-msgid "Free in Tbilisi"
-msgstr "Бесплатно в Тбилиси"
+msgid "Free delivery from 30 GEL"
+msgstr "Бесплатная доставка от 30 лари"
 
 #: templates/shop/company_story.html:56 templates/shop/index.html:591
 msgid "US and EU preorder"
@@ -1730,11 +1732,11 @@ msgstr "Честно у двери"
 
 #: templates/shop/company_story.html:108
 msgid ""
-"In-stock orders are delivered free inside Tbilisi. Unsure of a shoe size? We"
-" bring two. You pay for the one that fits."
+"Tbilisi delivery is free from 30₾, and 10₾ below that. Unsure of a shoe "
+"size? We bring two. You pay for the one that fits."
 msgstr ""
-"Заказы из наличия доставляем бесплатно по Тбилиси. Не уверены в размере "
-"обуви? Привезём две пары. Платите за ту, что села."
+"По Тбилиси доставка бесплатна от 30₾, до 30₾ она стоит 10₾. Не уверены в "
+"размере обуви? Привезём две пары. Платите за ту, что села."
 
 #: templates/shop/company_story.html:118 templates/shop/index.html:666
 msgid "Hands wrapping a fresh overgrip"
@@ -2171,13 +2173,13 @@ msgid ""
 "<strong>Global pre-orders, local delivery:</strong> Cannot find a specific "
 "grip size or a limited-edition frame in Tbilisi? Our global pre-order "
 "service connects you to the best warehouses in the US and Europe. We handle "
-"the logistics, customs, and paperwork, delivering your dream gear directly "
-"to your door with free delivery in Tbilisi."
+"the logistics, customs, and paperwork, and bring it to your door in Tbilisi."
+" Delivery there is free from 30₾, and 10₾ on smaller orders."
 msgstr ""
 "<strong>Предзаказ из США и Европы:</strong> Нет нужного grip size или "
 "лимитки у нас в наличии? Заказываем на проверенных складах США и ЕС — берём "
-"таможню и документы на себя и привезём домой по Тбилиси с нашей обычной "
-"доставкой."
+"таможню и документы на себя и привезём в Тбилиси. Доставка по городу "
+"бесплатна от 30₾, до 30₾ она стоит 10₾."
 
 #: templates/shop/includes/home_about_block.html:26
 msgid "Join the Rivals community"
@@ -2211,19 +2213,18 @@ msgid "Frequently asked questions"
 msgstr "Частые вопросы"
 
 #: templates/shop/includes/home_about_block.html:39
-msgid "Do you offer free delivery in Tbilisi?"
-msgstr "Есть ли бесплатная доставка по Тбилиси?"
+msgid "How much is delivery in Tbilisi?"
+msgstr "Сколько стоит доставка по Тбилиси?"
 
 #: templates/shop/includes/home_about_block.html:41
 msgid ""
-"Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether "
-"it is a high-end racket or just a single pack of overgrips, we will bring it"
-" to your door. For other cities in Georgia, contact us and we will provide a"
-" quick courier quote before you checkout."
+"Delivery inside Tbilisi is free on orders of 30₾ and above. Orders under 30₾"
+" are delivered for 10₾. For other cities in Georgia, contact us and we will "
+"provide a quick courier quote before you checkout."
 msgstr ""
-"Да: для заказов из наличия доставка по Тбилиси бесплатно (0₾) — и для "
-"дорогой ракетки, и для пачки овергрипов. В другие города Грузии — напишите, "
-"рассчитаем курьера до оплаты."
+"Доставка по Тбилиси бесплатна для заказов от 30₾. Заказы до 30₾ доставляем "
+"за 10₾. В другие города Грузии напишите нам, и мы назовём стоимость курьера "
+"до оплаты."
 
 #: templates/shop/includes/home_about_block.html:45
 msgid "Which brands do you carry?"
@@ -3862,6 +3863,56 @@ msgid ""
 msgstr ""
 "Последнее обновление: апрель 2026 г. Вопросы: <a href=\"%(u_contacts)s\" "
 "style=\"color:var(--accent);font-weight:600\">Контакты</a>."
+
+msgid "Tbilisi delivery is free from 30 GEL"
+msgstr "Доставка по Тбилиси бесплатна от 30 лари"
+
+msgid ""
+"Orders of 30 GEL and more are delivered free inside Tbilisi. Orders under 30"
+" GEL are delivered for 10 GEL. Outside the city we quote a courier before "
+"you pay."
+msgstr ""
+"Заказы от 30 лари доставляем по Тбилиси бесплатно. Заказы до 30 лари "
+"доставляем за 10 лари. За городом стоимость курьера называем до оплаты."
+
+msgid "Tbilisi delivery"
+msgstr "Доставка по Тбилиси"
+
+msgid ""
+"Delivery inside Tbilisi is <strong>free from 30 GEL</strong>. An order under"
+" 30 GEL, a racket or a pack of overgrips, is delivered for <strong>10 "
+"GEL</strong>."
+msgstr ""
+"Доставка по Тбилиси <strong>бесплатна от 30 лари</strong>. Заказ до 30 лари,"
+" ракетка или пачка овергрипов, доставляется за <strong>10 лари</strong>."
+
+msgid ""
+"<strong>Cost:</strong> We quote the courier before you pay. Tbilisi rates do"
+" not apply outside the city."
+msgstr ""
+"<strong>Стоимость:</strong> Курьера называем до оплаты. Тариф Тбилиси за "
+"городом не действует."
+
+msgid ""
+"Tenrivals is a tennis equipment shop in Tbilisi, Georgia. Delivery in the "
+"city is free from 30 GEL and 10 GEL below that. We arrange couriers across "
+"the country, and run preorders from the EU and USA with official customs "
+"clearance."
+msgstr ""
+"Tenrivals — магазин теннисной экипировки в Тбилиси, Грузия. Доставка по "
+"городу бесплатна от 30 лари, до 30 лари она стоит 10 лари. Возим курьером по"
+" стране и делаем предзаказ из ЕС и США с официальным таможенным оформлением."
+
+msgid ""
+"<strong>In-stock</strong> orders are packed in Tbilisi. Delivery in the city"
+" is <strong>free from 30 GEL</strong>. Orders under 30 GEL are <strong>10 "
+"GEL</strong>. For Batumi, Kutaisi, and other regions we use trusted "
+"couriers. Ask us for timing and cost before you confirm."
+msgstr ""
+"Заказы <strong>из наличия</strong> собираем в Тбилиси. Доставка по городу "
+"<strong>бесплатна от 30 лари</strong>. Заказы до 30 лари стоят <strong>10 "
+"лари</strong>. В Батуми, Кутаиси и другие регионы возим проверенным "
+"курьером. Срок и стоимость назовём до подтверждения."
 
 #~ msgid "Promo banner pagination"
 #~ msgstr "Нумерация промо-баннеров"

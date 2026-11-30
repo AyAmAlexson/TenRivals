@@ -3,7 +3,9 @@
 from django.contrib.sitemaps import Sitemap
 from django.db import DatabaseError
 
+from .catalog_utils import distinct_brand_names, stock_catalog_storefront_queryset
 from .models import BlogPost, Product, ProductCollection
+from .seo_catalog import brand_to_slug
 from .site_locale import DEFAULT_SHOP_SITE_LOCALE, shop_reverse
 
 
@@ -88,6 +90,24 @@ class BlogPostSitemap(Sitemap):
 
     def lastmod(self, obj):
         return obj.updated_at
+
+
+class BrandCatalogSitemap(Sitemap):
+    changefreq = 'weekly'
+    priority = 0.75
+
+    def items(self):
+        try:
+            return distinct_brand_names(stock_catalog_storefront_queryset())
+        except DatabaseError:
+            return []
+
+    def location(self, brand_name):
+        return shop_reverse(
+            'shop:brand_catalog',
+            brand_slug=brand_to_slug(brand_name),
+            site_locale=DEFAULT_SHOP_SITE_LOCALE,
+        )
 
 
 class ProductCollectionSitemap(Sitemap):

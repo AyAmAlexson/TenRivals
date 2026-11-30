@@ -8,7 +8,7 @@
   <title>{% trans "Tennis Rivals | Who we are" %}</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta name="description" content="{% trans 'A player-run tennis shop in Tbilisi. Curated gear, official receipts, free city delivery, and preorders from the US and EU.' %}">
+  <meta name="description" content="{% trans 'A player-run tennis shop in Tbilisi. Curated gear, official receipts, free Tbilisi delivery from 30 GEL, and preorders from the US and EU.' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
         <div class="tr-chips" aria-label="{% trans 'Store highlights' %}">
           <span class="tr-chip">{% trans "Player-first" %}</span>
           <span class="tr-chip">{% trans "Official receipt" %}</span>
-          <span class="tr-chip">{% trans "Free in Tbilisi" %}</span>
+          <span class="tr-chip">{% trans "Free delivery from 30 GEL" %}</span>
           <span class="tr-chip">{% trans "US and EU preorder" %}</span>
         </div>
       </div>
@@ -105,7 +105,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h13l3 4v5H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
           </div>
           <h3>{% trans "Fair at the door" %}</h3>
-          <p>{% trans "In-stock orders are delivered free inside Tbilisi. Unsure of a shoe size? We bring two. You pay for the one that fits." %}</p>
+          <p>{% trans "Tbilisi delivery is free from 30₾, and 10₾ below that. Unsure of a shoe size? We bring two. You pay for the one that fits." %}</p>
         </article>
       </div>
     </div>
@@ -153,7 +153,7 @@
       <p class="tr-brands__label">{% trans "On the shelf now" %}</p>
       <div class="tr-brands__logos">
         {% for brand in featured_stock_brands %}
-        <a href="{% shop_url 'shop:stock' %}?cbrand={{ brand.stock_brand|urlencode }}" title="{{ brand.label }}">
+        <a href="{% shop_url 'shop:brand_catalog' brand.stock_brand|slugify %}" title="{{ brand.label }}">
           <img src="{% static brand.logo %}" alt="{{ brand.label }}">
         </a>
         {% endfor %}
@@ -273,8 +273,8 @@
           <p>{% trans "Yes. Purchases include an official fiscal receipt. That is the guarantee of authenticity, not a story about a friend of a friend." %}</p>
         </details>
         <details>
-          <summary>{% trans "Is delivery in Tbilisi really free?" %}</summary>
-          <p>{% trans "In-stock orders are delivered free inside Tbilisi, including a single pack of overgrips. For other cities in Georgia, we quote a courier before you pay." %}</p>
+          <summary>{% trans "How much is delivery in Tbilisi?" %}</summary>
+          <p>{% trans "Delivery inside Tbilisi is free on orders of 30₾ and above. Orders under 30₾ are delivered for 10₾. For other cities in Georgia, contact us and we will provide a quick courier quote before you checkout." %}</p>
         </details>
         <details>
           <summary>{% trans "What if the shoes do not fit?" %}</summary>

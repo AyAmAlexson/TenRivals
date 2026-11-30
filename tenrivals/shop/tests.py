@@ -692,6 +692,57 @@ class CatalogSeoTextsTests(TestCase):
             'Tennis Equipment • Preorder • Tbilisi, Georgia',
         )
 
+    def test_stock_brand_catalog_title_names_the_brand(self):
+        seo = self._seo('stock', None, catalog_brand='Wilson', product_count=6)
+        self.assertEqual(
+            seo['seo_page_title'],
+            'Wilson Tennis Equipment | To Buy in Tbilisi | Tennis Rivals',
+        )
+        self.assertIn('Wilson', seo['seo_meta_description'])
+        self.assertNotIn('Babolat', seo['seo_meta_description'])
+
+
+class BrandCatalogPageTests(TestCase):
+    def setUp(self):
+        product = Product.objects.create(
+            type=ProductType.ACCESSORIES,
+            name='Wilson Grip Test',
+            brand='Wilson',
+            initial_price=Decimal('12.00'),
+            in_stock=True,
+        )
+        ProductListing.objects.create(
+            product=product,
+            channel=ProductListingChannel.STOCK,
+            quantity=2,
+        )
+
+    def test_brand_page_lists_that_brand_and_has_unique_seo(self):
+        response = self.client.get('/ge_en/shop/brands/wilson/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Wilson Grip Test')
+        self.assertContains(response, 'Wilson Tennis Equipment | To Buy in Tbilisi | Tennis Rivals')
+        self.assertContains(response, 'Shop by brand')
+        self.assertContains(response, 'rel="canonical" href="https://tenrivals.com/ge_en/shop/brands/wilson/"')
+        self.assertNotContains(response, 'catalog-brand-row')
+
+    def test_stock_cbrand_redirects_to_brand_page(self):
+        self.assertRedirects(
+            self.client.get('/ge_en/shop/stock/?cbrand=Wilson'),
+            '/ge_en/shop/brands/wilson/',
+            status_code=301,
+        )
+
+    def test_unknown_brand_is_404(self):
+        response = self.client.get('/ge_en/shop/brands/not-a-real-brand/')
+        self.assertEqual(response.status_code, 404)
+
+    def test_stock_filters_have_no_logo_row(self):
+        response = self.client.get('/ge_en/shop/stock/')
+        self.assertContains(response, 'Shop by brand')
+        self.assertContains(response, 'href="/ge_en/shop/brands/wilson/"')
+        self.assertNotContains(response, 'catalog-brand-row')
+
 
 class LegacySalesImportHelpersTests(TestCase):
     def test_guess_product_type_samples(self):

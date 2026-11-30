@@ -69,7 +69,7 @@ def build_home_preview_payload(request) -> dict:
             'sticker': staticfiles_storage.url('assets/img/tr-sticker.png'),
         },
         'announce': (
-            _('Free delivery in Tbilisi')
+            _('Free Tbilisi delivery from 30 GEL')
             + ' \u00a0|\u00a0 '
             + _('Pre-order from US & EU with official customs clearance')
         ),
@@ -240,12 +240,18 @@ def _stories(loc) -> dict:
 
 
 def _brands(loc, stock_url) -> dict:
+    from .seo_catalog import brand_to_slug
+
     items = []
     for row in FEATURED_STOCK_BRANDS:
         label = row['label']
         items.append(
             {
-                'href': f'{stock_url}?{urlencode({"cbrand": row["stock_brand"]})}',
+                'href': shop_reverse(
+                    'shop:brand_catalog',
+                    brand_slug=brand_to_slug(row['stock_brand']),
+                    site_locale=loc,
+                ),
                 'title': _('Shop %(brand)s in stock') % {'brand': label},
                 'src': staticfiles_storage.url(row['logo']),
                 'alt': label,

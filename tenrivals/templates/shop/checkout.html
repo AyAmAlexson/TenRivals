@@ -172,6 +172,7 @@
         <section class="card">
           <h2>3. Delivery</h2>
           <p style="font-size:14px">{{ delivery_note }}</p>
+          <p class="hint" style="margin-top:8px">In Tbilisi, delivery is free from 30 GEL. Orders under 30 GEL are 10 GEL.</p>
         </section>
 
         <section class="card">
@@ -211,6 +212,7 @@
         {% if checkout_promo_discount > 0 %}
         <div class="summary-line"><span>Promo{% if checkout_cart_promo_code %} ({{ checkout_cart_promo_code }}){% endif %}</span><span>−{{ checkout_promo_discount }} ₾</span></div>
         {% endif %}
+        <div class="summary-line"><span>Delivery</span><span>{% if checkout_contact.delivery_city != 'TBILISI' %}Quoted separately{% elif checkout_delivery_is_free %}Free{% else %}{{ checkout_delivery_fee }} ₾{% endif %}</span></div>
         <div class="summary-line summary-line--grand"><span>Total</span><span>{{ checkout_total }} ₾</span></div>
       </aside>
     </div>

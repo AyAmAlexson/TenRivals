@@ -58,6 +58,7 @@ urlpatterns = [
     ),
     path('preorder/<slug:type_slug>/', _v(views.preorder), name='preorder_catalog_type'),
     path('brands/', _v(views.brands), name='brands'),
+    path('brands/<slug:brand_slug>/', _v(views.brand_catalog), name='brand_catalog'),
     path('partners/', _v(partner_deck.partner_deck), name='partners'),
     path('order-for-me/', _v(views.order_for_me_create), name='order_for_me'),
     path('collections/<slug:slug>/', _v(views.collection_detail), name='collection_detail'),

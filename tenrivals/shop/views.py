@@ -46,7 +46,6 @@ from .catalog_utils import (
     annotate_preorder_listing_quantity,
     annotate_stock_listing_quantity,
     annotate_stock_shelf_priority,
-    brand_logo_lookup,
     distinct_brand_names,
     distinct_brands_for_type,
     filter_products_by_listing_channel,
@@ -106,6 +105,7 @@ from .sales_order_utils import (
     line_amounts,
     product_unit_gross_price,
 )
+from .delivery_fees import checkout_delivery
 from .promo_codes import evaluate_promo_for_cart_rows, normalize_promo_code
 from .email_links import absolute_url_for_email
 
@@ -449,8 +449,9 @@ def index(request):
             ),
             'seo_meta_description': _(
                 'Buy tennis equipment in Tbilisi, Georgia: in-stock Wilson, HEAD, Babolat, '
-                'Prince; preorder from the EU and USA with official import. Free delivery '
-                'in Tbilisi, shipping across Georgia. Tenrivals online store.'
+                'Prince; preorder from the EU and USA with official import. Free Tbilisi '
+                'delivery from 30 GEL, 10 GEL below that, shipping across Georgia. '
+                'Tenrivals online store.'
             ),
             'seo_canonical_url': absolute_public_shop_url(request, home_path),
             'schema_org_json': json.dumps(site_organization_json_ld(request)),
@@ -594,6 +595,8 @@ def _catalog_browse_context(
     path_type_slug: str | None = None,
     path_brand_slug: str | None = None,
     path_surface_slug: str | None = None,
+    locked_catalog_brand: str | None = None,
+    brand_catalog_slug: str | None = None,
 ):
     if browse_mode not in ('preorder', 'stock'):
         raise ValueError(browse_mode)
@@ -650,7 +653,7 @@ def _catalog_browse_context(
     racket_weight = request.GET.get('w', 'all')
     racket_head = request.GET.get('head', 'all')
     racket_pattern = request.GET.get('pat', 'all')
-    catalog_brand = (request.GET.get('cbrand') or '').strip()
+    catalog_brand = (locked_catalog_brand or request.GET.get('cbrand') or '').strip()
     shoe_size = (request.GET.get('ssize') or '').strip()
 
     categories = Category.objects.all().order_by('name')
@@ -778,20 +781,25 @@ def _catalog_browse_context(
     shoe_size_chips: list[dict[str, object]] = []
     shoe_size_all_href = ''
     if browse_mode == 'stock':
-        logos = brand_logo_lookup()
-        active_fold = catalog_brand.casefold()
-        for name in distinct_brand_names(products):
-            row = logos.get(name.casefold())
+        active_name = catalog_brand
+        if not active_name and racket_brand not in ('', 'all'):
+            active_name = racket_brand
+        if not active_name and shoe_brand not in ('', 'all'):
+            active_name = shoe_brand
+        active_fold = active_name.casefold()
+        for name in distinct_brand_names(stock_catalog_storefront_queryset()):
             stock_brand_chips.append(
                 {
                     'label': name,
-                    'logo': row['logo'] if row else '',
-                    'logo_optical_scale': (row or {}).get('logo_optical_scale', 1),
-                    'href': _catalog_href(cbrand=name),
+                    'href': shop_reverse(
+                        'shop:brand_catalog',
+                        brand_slug=brand_to_slug(name),
+                        site_locale=site_loc,
+                    ),
                     'is_active': bool(active_fold) and active_fold == name.casefold(),
                 }
             )
-        stock_brand_all_href = _catalog_href(cbrand=None)
+        stock_brand_all_href = shop_reverse('shop:stock', site_locale=site_loc)
 
     if show_shoe_filters and shoe_brand != 'all':
         products = products.filter(brand=shoe_brand)
@@ -867,16 +875,58 @@ def _catalog_browse_context(
         surface_active=surface_filter,
         gender_filter=gender_filter,
         product_count=product_count,
+        catalog_brand=catalog_brand,
     )
-    canonical_rel = catalog_canonical_path(
-        browse_mode,
-        type_slug=active_type_slug,
-        brand_slug=brand_slug_canon,
-        surface_slug=surface_slug_canon,
-        site_locale=site_loc,
-    )
+    if brand_catalog_slug:
+        brand_path = shop_reverse(
+            'shop:brand_catalog',
+            brand_slug=brand_catalog_slug,
+            site_locale=site_loc,
+        )
+        if not type_code and not category_slug:
+            canonical_rel = brand_path
+        elif type_code == ProductType.RACKET or type_code in SEO_SHOE_TYPES:
+            canonical_rel = catalog_canonical_path(
+                browse_mode,
+                type_slug=active_type_slug,
+                brand_slug=brand_catalog_slug,
+                surface_slug=surface_slug_canon,
+                site_locale=site_loc,
+            )
+        elif type_code:
+            canonical_rel = f'{brand_path}?type={quote(type_code)}'
+        else:
+            canonical_rel = brand_path
+    else:
+        canonical_rel = catalog_canonical_path(
+            browse_mode,
+            type_slug=active_type_slug,
+            brand_slug=brand_slug_canon,
+            surface_slug=surface_slug_canon,
+            site_locale=site_loc,
+        )
     seo_canonical_url = absolute_public_shop_url(request, canonical_rel)
     schema_org_json = json.dumps(site_organization_json_ld(request))
+    brand_schema_json = ''
+    seo_brand_lead = ''
+    if brand_catalog_slug:
+        brand_schema_json = json.dumps(
+            {
+                '@context': 'https://schema.org',
+                '@type': 'CollectionPage',
+                'name': seo_texts['seo_page_h1'],
+                'description': seo_texts['seo_meta_description'],
+                'url': seo_canonical_url,
+            }
+        )
+        if not type_code and not category_slug:
+            seo_brand_lead = (
+                f'{catalog_brand} tennis gear in stock in Tbilisi. '
+                'Free delivery from 30 GEL, 10 GEL on smaller orders.'
+            )
+    brand_nav_slug = brand_catalog_slug or (
+        brand_to_slug(catalog_brand) if catalog_brand else ''
+    )
     slug_for_type = {str(v): sk for sk, v in TYPE_SLUG_TO_CODE.items()}
 
     shoe_surface_tabs: list[dict[str, object]] = []
@@ -974,6 +1024,9 @@ def _catalog_browse_context(
         'storefront_collections': storefront_collections,
         'seo_canonical_url': seo_canonical_url,
         'schema_org_json': schema_org_json,
+        'brand_schema_json': brand_schema_json,
+        'seo_brand_lead': seo_brand_lead,
+        'brand_nav_slug': brand_nav_slug,
         'slug_for_type': slug_for_type,
         'shoe_surface_tabs': shoe_surface_tabs,
         'shoe_brand_tabs': shoe_brand_tabs,
@@ -1132,7 +1185,70 @@ def collection_detail(request, slug):
     )
 
 
+def _matched_stock_brand(raw: str) -> str | None:
+    """Exact Product.brand for a slug or name, including featured brands with no stock yet."""
+    from .seo_catalog import match_brand_from_slug
+
+    cleaned = (raw or '').strip()
+    if not cleaned:
+        return None
+    names = distinct_brand_names(stock_catalog_storefront_queryset())
+    featured = [row['stock_brand'] for row in FEATURED_STOCK_BRANDS]
+    matched = match_brand_from_slug(cleaned, names) or match_brand_from_slug(cleaned, featured)
+    if matched:
+        return matched
+    want = cleaned.casefold()
+    for name in [*names, *featured]:
+        if name.casefold() == want:
+            return name
+    return None
+
+
+def brand_catalog(request, brand_slug):
+    """SEO catalog of one brand: unique URL, title, and in-stock product grid."""
+    from .seo_catalog import brand_to_slug
+
+    matched = _matched_stock_brand(brand_slug)
+    if not matched:
+        raise Http404
+    canon = brand_to_slug(matched)
+    site_loc = getattr(request, 'site_locale', None)
+    if brand_slug != canon or request.GET.get('cbrand'):
+        query = request.GET.copy()
+        query.pop('cbrand', None)
+        url = shop_reverse('shop:brand_catalog', brand_slug=canon, site_locale=site_loc)
+        encoded = query.urlencode()
+        if encoded:
+            url = f'{url}?{encoded}'
+        return redirect(url, permanent=True)
+    return render(
+        request,
+        'shop/catalog_browse.html',
+        _catalog_browse_context(
+            request,
+            'stock',
+            locked_catalog_brand=matched,
+            brand_catalog_slug=canon,
+        ),
+    )
+
+
 def stock(request, type_slug=None, brand_slug=None, surface_slug=None):
+    if not type_slug and not brand_slug and not surface_slug:
+        cbrand = (request.GET.get('cbrand') or '').strip()
+        if cbrand and set(request.GET.keys()) <= {'cbrand'}:
+            from .seo_catalog import brand_to_slug
+
+            matched = _matched_stock_brand(cbrand)
+            if matched:
+                return redirect(
+                    shop_reverse(
+                        'shop:brand_catalog',
+                        brand_slug=brand_to_slug(matched),
+                        site_locale=getattr(request, 'site_locale', None),
+                    ),
+                    permanent=True,
+                )
     return render(
         request,
         'shop/catalog_browse.html',
@@ -1495,7 +1611,7 @@ def shop_info_page(request, page_key: str):
         )
         context['seo_meta_description'] = (
             'Pay on delivery with card or cash in GEL, bank transfer for clubs, '
-            'free delivery in Tbilisi on in-stock items, shipping across Georgia. '
+            'Tbilisi delivery free from 30 GEL (10 GEL below that), shipping across Georgia. '
             'Preorder from the EU/USA with official import | Tenrivals.'
         )
         context['schema_org_json'] = json.dumps(site_organization_json_ld(request))
@@ -2154,14 +2270,12 @@ def checkout(request):
         contact['phone'] = initial_contact['phone']
         contact['email'] = initial_contact['email']
 
-    delivery_note = (
-        'Free delivery in Tbilisi within 48 hours.'
-        if contact['delivery_city'] == 'TBILISI'
-        else 'Delivery cost for other cities is calculated separately.'
-    )
     promo_ev = _promo_eval_for_request(request, rows)
     discount = promo_ev.discount_gross if promo_ev.ok else Decimal('0.00')
     total = (subtotal - discount).quantize(Decimal('0.01'))
+    delivery_fee, delivery_note, total_with_delivery = checkout_delivery(
+        total, contact['delivery_city']
+    )
 
     if request.method == 'POST' and request.POST.get('action') == 'submit_order':
         errors = _validate_checkout_contact(contact, is_authenticated=request.user.is_authenticated)
@@ -2180,6 +2294,9 @@ def checkout(request):
                 return _shop_redirect(request, 'shop:checkout')
             discount = ev_submit.discount_gross if ev_submit.ok else Decimal('0.00')
             total = (subtotal - discount).quantize(Decimal('0.01'))
+            delivery_fee, delivery_note, total_with_delivery = checkout_delivery(
+                total, contact['delivery_city']
+            )
             delivery_address = _compose_delivery_address(contact)
             payment_label = _checkout_payment_label(contact['payment_method'])
             is_guest = not request.user.is_authenticated
@@ -2303,7 +2420,7 @@ def checkout(request):
                             gross_total=Decimal('0.00'),
                             vat_total=Decimal('0.00'),
                             net_total=Decimal('0.00'),
-                            delivery_gross=Decimal('0.00'),
+                            delivery_gross=delivery_fee,
                             payment_method=payment_label,
                             status=SalesOrder.Status.SUBMITTED,
                             notes=(
@@ -2356,16 +2473,21 @@ def checkout(request):
                         final_gross = (gross_sum - promo_d).quantize(Decimal('0.01'))
                         if final_gross < Decimal('0'):
                             final_gross = Decimal('0.00')
+                        delivery_fee, delivery_note, final_gross = checkout_delivery(
+                            final_gross, contact['delivery_city']
+                        )
                         net_o, vat_o = gross_split_vat_net(final_gross)
                         order.promo_discount_gross = promo_d
                         order.promo_code_label = (
                             normalize_promo_code(cart_code) if cart_code and ev_submit.ok else ''
                         )
+                        order.delivery_gross = delivery_fee
                         order.gross_total = final_gross
                         order.vat_total = vat_o
                         order.net_total = net_o
                         order.save(
                             update_fields=[
+                                'delivery_gross',
                                 'gross_total',
                                 'vat_total',
                                 'net_total',
@@ -2444,7 +2566,10 @@ def checkout(request):
         {
             'checkout_rows': rows,
             'checkout_subtotal': subtotal,
-            'checkout_total': total,
+            'checkout_goods_total': total,
+            'checkout_delivery_fee': delivery_fee,
+            'checkout_delivery_is_free': delivery_fee == 0 and contact['delivery_city'] == 'TBILISI',
+            'checkout_total': total_with_delivery,
             'checkout_contact': contact,
             'show_auth_gate': show_auth_gate,
             'delivery_note': delivery_note,
@@ -2491,7 +2616,7 @@ _GUIDE_PAGES = {
         'title': 'Clay-court tennis shoes Tbilisi | What to buy | Tenrivals',
         'meta': (
             'Herringbone outsoles, durability on Georgian clay courts, and brands (HEAD, Wilson, '
-            'Babolat). Buy in Tbilisi with free city delivery or preorder from the EU via Tenrivals.'
+            'Babolat). Buy in Tbilisi with delivery free from 30 GEL, or preorder from the EU via Tenrivals.'
         ),
     },
 }

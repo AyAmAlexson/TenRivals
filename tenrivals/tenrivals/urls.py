@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 from shop.sitemaps import (
     BlogPostSitemap,
+    BrandCatalogSitemap,
     ProductCollectionSitemap,
     ProductSitemap,
     ShopStaticSitemap,
@@ -23,6 +24,7 @@ _SHOP_SITEMAPS = {
     'products': ProductSitemap,
     'blog': BlogPostSitemap,
     'collections': ProductCollectionSitemap,
+    'brands': BrandCatalogSitemap,
 }
 
 # Shop storefront under /<locale>/shop/..., legacy /shop → redirect, language switcher endpoint.

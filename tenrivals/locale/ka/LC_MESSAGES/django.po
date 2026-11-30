@@ -107,8 +107,8 @@ msgid "Could not update your stats. Please try again or contact support."
 msgstr ""
 
 #: shop/home_preview.py:72
-msgid "Free delivery in Tbilisi"
-msgstr "უფასო მიწოდება თბილისში"
+msgid "Free Tbilisi delivery from 30 GEL"
+msgstr "უფასო მიწოდება თბილისში 30 ლარიდან"
 
 #: shop/home_preview.py:74
 msgid "Pre-order from US & EU with official customs clearance"
@@ -854,13 +854,14 @@ msgstr ""
 #: shop/views.py:389
 msgid ""
 "Buy tennis equipment in Tbilisi, Georgia: in-stock Wilson, HEAD, Babolat, "
-"Prince; preorder from the EU and USA with official import. Free delivery in "
-"Tbilisi, shipping across Georgia. Tenrivals online store."
+"Prince; preorder from the EU and USA with official import. Free Tbilisi "
+"delivery from 30 GEL, 10 GEL below that, shipping across Georgia. Tenrivals "
+"online store."
 msgstr ""
-"შეიძინეთ ტენისის აღჭურვილობა თბილისში (საქართველო): საწყობში Wilson, HEAD, "
-"Babolat, Prince; წინასწარი შეკვეთა ევროპიდან და აშშ-დან ოფიციალური საბაჟო "
-"გადაწყვეტით. უფასო მიწოდება თბილისში, გზავნა საქართველოში. Tenrivals-ის "
-"ონლაინ მაღაზია."
+"შეიძინეთ სატენისო აღჭურვილობა თბილისში: მარაგში Wilson, HEAD, Babolat, "
+"Prince; წინასწარი შეკვეთა ევროკავშირიდან და აშშ-დან ოფიციალური იმპორტით. "
+"თბილისში მიწოდება უფასოა 30 ლარიდან, 30 ლარამდე 10 ლარი, გაგზავნა "
+"საქართველოში. Tenrivals."
 
 #: templates/account/email/email_change_confirmation_message.txt:2
 #, python-format
@@ -1610,11 +1611,11 @@ msgstr "Tennis Rivals | ვინ ვართ"
 #: templates/shop/company_story.html:11
 msgid ""
 "A player-run tennis shop in Tbilisi. Curated gear, official receipts, free "
-"city delivery, and preorders from the US and EU."
+"Tbilisi delivery from 30 GEL, and preorders from the US and EU."
 msgstr ""
-"ტენისის მაღაზია თბილისში, რომელსაც მოთამაშეები მართავენ. შერჩეული ეკიპირება,"
-" ოფიციალური ქვითრები, უფასო მიწოდება ქალაქში და წინასწარი შეკვეთა აშშ-დან და"
-" ევროკავშირიდან."
+"სატენისო მაღაზია თბილისში, რომელსაც მოთამაშეები მართავენ. შერჩეული "
+"აღჭურვილობა, ოფიციალური ჩეკები, უფასო მიწოდება თბილისში 30 ლარიდან და "
+"წინასწარი შეკვეთა აშშ-დან და ევროკავშირიდან."
 
 #: templates/shop/company_story.html:41
 msgid "Clay court line and a tennis ball"
@@ -1666,8 +1667,8 @@ msgstr "ოფიციალური ქვითარი"
 
 #: templates/shop/company_story.html:55 templates/shop/index.html:590
 #| msgid "Free delivery in Tbilisi"
-msgid "Free in Tbilisi"
-msgstr "უფასოდ თბილისში"
+msgid "Free delivery from 30 GEL"
+msgstr "უფასო მიწოდება 30 ლარიდან"
 
 #: templates/shop/company_story.html:56 templates/shop/index.html:591
 msgid "US and EU preorder"
@@ -1733,10 +1734,10 @@ msgstr "პატიოსნად კართან"
 
 #: templates/shop/company_story.html:108
 msgid ""
-"In-stock orders are delivered free inside Tbilisi. Unsure of a shoe size? We"
-" bring two. You pay for the one that fits."
+"Tbilisi delivery is free from 30₾, and 10₾ below that. Unsure of a shoe "
+"size? We bring two. You pay for the one that fits."
 msgstr ""
-"მარაგში არსებულ შეკვეთებს თბილისში უფასოდ მივიტანთ. ზომაში არ ხართ "
+"თბილისში მიწოდება უფასოა 30₾-იდან, 30₾-მდე 10₾ ღირს. ზომაში არ ხართ "
 "დარწმუნებული? ორ წყვილს მოგიტანთ. იხდით იმას, რომელიც მოგერგოთ."
 
 #: templates/shop/company_story.html:118 templates/shop/index.html:666
@@ -2176,13 +2177,13 @@ msgid ""
 "<strong>Global pre-orders, local delivery:</strong> Cannot find a specific "
 "grip size or a limited-edition frame in Tbilisi? Our global pre-order "
 "service connects you to the best warehouses in the US and Europe. We handle "
-"the logistics, customs, and paperwork, delivering your dream gear directly "
-"to your door with free delivery in Tbilisi."
+"the logistics, customs, and paperwork, and bring it to your door in Tbilisi."
+" Delivery there is free from 30₾, and 10₾ on smaller orders."
 msgstr ""
-"<strong>გლობალური წინასწარი შეკვეთა:</strong> გაუჩინარდა სწორი grip size ან "
-"ლიმიტირებული რაკეტა თბილისში? ვალაგებთ წინასწარ შეკვეთას აშშ-ისა და ევროპის "
-"შემოწმებული საწყობებიდან — საბაჟოსა და დოკუმენტებს ვიღებთ ჩვენ, მიწოდება "
-"თბილისში იგივე წესით."
+"<strong>წინასწარი შეკვეთა აშშ-დან და ევროპიდან:</strong> ვერ პოულობთ საჭირო "
+"გრიპს ან ლიმიტირებულ ჩარჩოს თბილისში? ვუკავშირდებით აშშ-ისა და ევროპის "
+"საწყობებს, ვაგვარებთ ლოჯისტიკას, განბაჟებას და დოკუმენტებს და მოგიტანთ "
+"თბილისში. მიწოდება უფასოა 30₾-იდან, უფრო პატარა შეკვეთაზე 10₾."
 
 #: templates/shop/includes/home_about_block.html:26
 msgid "Join the Rivals community"
@@ -2215,19 +2216,17 @@ msgid "Frequently asked questions"
 msgstr "ხშირი კითხვები"
 
 #: templates/shop/includes/home_about_block.html:39
-msgid "Do you offer free delivery in Tbilisi?"
-msgstr "თბილისში უფასო მიწოდება გაქვთ?"
+msgid "How much is delivery in Tbilisi?"
+msgstr "რა ღირს მიწოდება თბილისში?"
 
 #: templates/shop/includes/home_about_block.html:41
 msgid ""
-"Yes, any in-stock order includes free delivery within Tbilisi (0₾). Whether "
-"it is a high-end racket or just a single pack of overgrips, we will bring it"
-" to your door. For other cities in Georgia, contact us and we will provide a"
-" quick courier quote before you checkout."
+"Delivery inside Tbilisi is free on orders of 30₾ and above. Orders under 30₾"
+" are delivered for 10₾. For other cities in Georgia, contact us and we will "
+"provide a quick courier quote before you checkout."
 msgstr ""
-"დიახ: საწყობში არსებულ ნივთზე თბილისის ფარგლებში მიწოდება უფასოა (0₾) — "
-"ძვირი რაკეტაც და ერთი პაჩკა ოვერგრიპიც. საქართველოს სხვა ქალაქებში "
-"დაგვიკავშირდით — გამოგიგზავნით სწრაფ ფასს გადახდამდე."
+"თბილისში მიწოდება უფასოა 30₾-იდან. 30₾-მდე შეკვეთას ვაწვდით 10₾-ად. "
+"საქართველოს სხვა ქალაქებში მოგვწერეთ, და კურიერის ფასს გადახდამდე გეტყვით."
 
 #: templates/shop/includes/home_about_block.html:45
 msgid "Which brands do you carry?"
@@ -3854,6 +3853,56 @@ msgid ""
 msgstr ""
 "ბოლო განახლება: 2026 წლის აპრილი. კითხვები: <a href=\"%(u_contacts)s\" "
 "style=\"color:var(--accent);font-weight:600\">კონტაქტები</a>."
+
+msgid "Tbilisi delivery is free from 30 GEL"
+msgstr "თბილისში მიწოდება უფასოა 30 ლარიდან"
+
+msgid ""
+"Orders of 30 GEL and more are delivered free inside Tbilisi. Orders under 30"
+" GEL are delivered for 10 GEL. Outside the city we quote a courier before "
+"you pay."
+msgstr ""
+"30 ლარიდან შეკვეთას თბილისში უფასოდ ვაწვდით. 30 ლარამდე შეკვეთის მიწოდება 10"
+" ლარი ღირს. ქალაქგარეთ კურიერის ფასს გადახდამდე გეუბნებით."
+
+msgid "Tbilisi delivery"
+msgstr "მიწოდება თბილისში"
+
+msgid ""
+"Delivery inside Tbilisi is <strong>free from 30 GEL</strong>. An order under"
+" 30 GEL, a racket or a pack of overgrips, is delivered for <strong>10 "
+"GEL</strong>."
+msgstr ""
+"თბილისში მიწოდება <strong>უფასოა 30 ლარიდან</strong>. 30 ლარამდე შეკვეთა, "
+"ჩოგანი თუ ოვერგრიპების პაკეტი, მოგაქვთ <strong>10 ლარად</strong>."
+
+msgid ""
+"<strong>Cost:</strong> We quote the courier before you pay. Tbilisi rates do"
+" not apply outside the city."
+msgstr ""
+"<strong>ღირებულება:</strong> კურიერის ფასს გადახდამდე გეუბნებით. თბილისის "
+"ტარიფი ქალაქგარეთ არ მოქმედებს."
+
+msgid ""
+"Tenrivals is a tennis equipment shop in Tbilisi, Georgia. Delivery in the "
+"city is free from 30 GEL and 10 GEL below that. We arrange couriers across "
+"the country, and run preorders from the EU and USA with official customs "
+"clearance."
+msgstr ""
+"Tenrivals სატენისო მაღაზიაა თბილისში, საქართველოში. ქალაქში მიწოდება უფასოა "
+"30 ლარიდან, 30 ლარამდე 10 ლარი ღირს. კურიერს ვაგზავნით ქვეყნის მასშტაბით და "
+"წინასწარ შეკვეთას ვაკეთებთ ევროკავშირიდან და აშშ-დან ოფიციალური განბაჟებით."
+
+msgid ""
+"<strong>In-stock</strong> orders are packed in Tbilisi. Delivery in the city"
+" is <strong>free from 30 GEL</strong>. Orders under 30 GEL are <strong>10 "
+"GEL</strong>. For Batumi, Kutaisi, and other regions we use trusted "
+"couriers. Ask us for timing and cost before you confirm."
+msgstr ""
+"<strong>მარაგში არსებულ</strong> შეკვეთას თბილისში ვაგროვებთ. ქალაქში "
+"მიწოდება <strong>უფასოა 30 ლარიდან</strong>. 30 ლარამდე შეკვეთა <strong>10 "
+"ლარია</strong>. ბათუმში, ქუთაისსა და სხვა რეგიონებში სანდო კურიერს ვიყენებთ."
+" ვადას და ფასს დადასტურებამდე გეტყვით."
 
 #~ msgid "Promo banner pagination"
 #~ msgstr "პრომო ბანერის გვერდები"
