@@ -105,8 +105,8 @@
   padding-top:64px;
   padding-bottom:88px;
 }
-.tr-hero--home{display:block}
-.tr-hero--home .tr-hero__grid{grid-template-columns:minmax(0, 720px)}
+.tr-hero--home{display:flex; align-items:center}
+.tr-hero--home .tr-hero__grid{grid-template-columns:minmax(0, 720px); width:100%}
 .tr-hero__slides{position:absolute; inset:0; z-index:0}
 .tr-hero__slide{
   position:absolute;
