@@ -35,6 +35,16 @@
   .staff-listings .muted{color:var(--muted)}
   .staff-listings .price-stack{display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.25}
   .staff-listings .price-struck{color:var(--muted);text-decoration:line-through;font-size:11px}
+  .staff-listings .line-item__mark--photo{
+    width:48px;height:48px;padding:3px;overflow:hidden;
+    background:#fff;border:1px solid var(--line);color:inherit;
+  }
+  .staff-listings .line-item__mark--photo img{
+    width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+  }
+  @media(max-width:760px){
+    .staff-listings .line-item__facts{margin-left:64px}
+  }
   .staff-listings .roi{font-weight:700;cursor:help}
   .staff-listings .roi--ok{color:#15803d}
   .staff-listings .roi--low{color:#b45309}
@@ -140,7 +150,14 @@
       {% for row in listings %}
       <article class="line-item">
         <label class="line-item__check"><input type="checkbox" class="listing-select" value="{{ row.pk }}" aria-label="Select listing {{ row.pk }}"></label>
-        <div class="line-item__mark" aria-hidden="true">{{ row.product.get_type_display|slice:":1" }}</div>
+        <div class="line-item__mark{% if row.product.main_image %} line-item__mark--photo{% endif %}" aria-hidden="true">
+          {% if row.product.main_image %}
+          {% image_rendition row.product.main_image 160 as pic %}
+          {% include 'shop/includes/responsive_img.html' with sizes="48px" alt="" loading="lazy" %}
+          {% else %}
+          {{ row.product.get_type_display|slice:":1" }}
+          {% endif %}
+        </div>
         <div class="line-item__main">
           <div class="line-item__title">{% if row.product.brand %}{{ row.product.brand }} · {% endif %}{{ row.product.name }}</div>
           <div class="line-item__meta">
