@@ -42,6 +42,16 @@
   .staff-listings .line-item__mark--photo img{
     width:100%;height:100%;object-fit:contain;object-position:center;display:block;
   }
+  .staff-listings .line-split{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 22px;background:#f3f4f6;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .staff-listings .line-split::before,
+  .staff-listings .line-split::after{
+    content:"";flex:1;height:1px;background:var(--line);
+  }
   @media(max-width:760px){
     .staff-listings .line-item__facts{margin-left:64px}
   }
@@ -148,6 +158,11 @@
     </nav>
     <div class="line-list">
       {% for row in listings %}
+      {% if listing_channel == 'STOCK' and sort == 'qty' and row.quantity == 0 %}
+      {% ifchanged row.quantity %}
+      <div class="line-split" role="separator">Out of stock</div>
+      {% endifchanged %}
+      {% endif %}
       <article class="line-item">
         <label class="line-item__check"><input type="checkbox" class="listing-select" value="{{ row.pk }}" aria-label="Select listing {{ row.pk }}"></label>
         <div class="line-item__mark{% if row.product.main_image %} line-item__mark--photo{% endif %}" aria-hidden="true">
