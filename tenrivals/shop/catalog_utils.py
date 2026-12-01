@@ -76,6 +76,13 @@ FEATURED_STOCK_BRANDS: list[FeaturedStockBrand] = [
         # Stacked mark plus wordmark; keep it close to the wide wordmarks in the row
         'logo_optical_scale': 1.05,
     },
+    {
+        'stock_brand': 'New Balance',
+        'logo': 'assets/img/brand-logos/new-balance.png',
+        'label': 'New Balance',
+        # Stacked mark plus wordmark, same treatment as Diadem
+        'logo_optical_scale': 1.05,
+    },
 ]
 
 
