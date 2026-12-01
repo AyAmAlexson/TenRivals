@@ -579,7 +579,7 @@
     <div class="tr-wrap tr-hero__grid">
       <div>
         <p class="tr-kicker">{% trans "Tennis Rivals · Tbilisi" %}</p>
-        <h1>{% trans "GET A GRIP" %}</h1>
+        <h1>{% if hero_text.headline %}{{ hero_text.headline|linebreaksbr }}{% else %}{% trans "GET A GRIP" %}{% endif %}</h1>
         <p class="tr-lead">{% trans "A shop built by players, for the next point. We edit the shelf, prove the gear is real, and put it on the court in Tbilisi." %}</p>
         <div class="tr-actions">
           <a class="tr-btn" href="{% shop_url 'shop:stock' %}">{% trans "Shop in stock" %}</a>

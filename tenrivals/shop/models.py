@@ -442,7 +442,7 @@ class HomeHeroContent(models.Model):
     """Singleton (pk=1): headline, subcopy, CTA + secondary link overlaid on the home hero carousel."""
 
     headline = models.TextField(
-        default='The Line for Your Growth',
+        default='Get a grip',
         help_text=_('Use a line break for a second line, e.g. before “Your Growth”.'),
     )
     subtext = models.TextField(

@@ -31,7 +31,7 @@
 
 <div class="card" style="margin-bottom:28px">
   <h2 class="card-title">Hero — headline & text by language</h2>
-  <p class="page-note" style="margin-top:-6px">English is the default storefront copy. Russian and Georgian override <code>ge_ru</code> and <code>ge_ka</code> when filled; leave blank to fall back to English. URLs are optional per language.</p>
+  <p class="page-note" style="margin-top:-6px">The headline is the large title on the shop home hero. The storefront shows it in capitals. English is the default. Russian and Georgian override <code>ge_ru</code> and <code>ge_ka</code> when filled; leave blank to fall back to English. URLs are optional per language.</p>
   <form method="post" action="{% url 'administration:staff_home_banners' %}">
     {% csrf_token %}
     <input type="hidden" name="action" value="save_hero_content">
