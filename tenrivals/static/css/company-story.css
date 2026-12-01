@@ -3,10 +3,10 @@
    in the Tennis Rivals palette. */
 
 .tr-story{
-  --paper:#e9eef4;
+  --paper:#e9eaec;
   --ink:#1a1a1a;
   --muted:#5c6570;
-  --line:#d4dee7;
+  --line:#d9dadc;
   --accent:#B20009;
   --accent-dark:#8E0007;
   color:var(--ink);
@@ -452,7 +452,15 @@
 .tr-fact{
   border:1px solid var(--line);
   padding:14px 14px 16px;
-  background:#e7eef4;
+  background:#e6e7e9;
+  transform:translateY(0);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+}
+.tr-fact:hover{
+  transform:translateY(-4px);
+  border-color:#c8c9cc;
+  background:#f3f4f5;
+  box-shadow:0 14px 28px rgba(24,26,30,.08);
 }
 .tr-fact b{
   display:block;
