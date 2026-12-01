@@ -41,7 +41,7 @@
 
 <div class="info-section">
   <h2 class="info-h2">{% trans "Catalog (in stock)" %}</h2>
-  <p class="info-prose" style="margin-bottom:12px">{% trans "Main product types — same entries as the shop navigation." %}</p>
+  <p class="info-prose" style="margin-bottom:12px">{% trans "Main product types. Same entries as the shop navigation." %}</p>
   <ul class="info-ul">
     <li><a href="{% shop_url 'shop:stock_catalog_type' 'rackets' %}" style="color:var(--accent);font-weight:600">{% trans "Rackets" %}</a></li>
     <li><a href="{% shop_url 'shop:stock_catalog_type' 'bags' %}" style="color:var(--accent);font-weight:600">{% trans "Bags & covers" %}</a></li>
@@ -102,7 +102,7 @@
     <li><a href="{% url 'account_signup' %}" style="color:var(--accent);font-weight:600">{% trans "Create account" %}</a></li>
     <li><a href="{% url 'persons:account_details' %}" style="color:var(--accent);font-weight:600">{% trans "Account details" %}</a></li>
     <li><a href="{% url 'persons:shop_order_history' %}" style="color:var(--accent);font-weight:600">{% trans "Order history" %}</a></li>
-    <li><a href="{% url 'persons:order_for_me_history' %}" style="color:var(--accent);font-weight:600">{% trans "Order for me — requests" %}</a></li>
+    <li><a href="{% url 'persons:order_for_me_history' %}" style="color:var(--accent);font-weight:600">{% trans "Order for me requests" %}</a></li>
   </ul>
 </div>
 {% endblock %}

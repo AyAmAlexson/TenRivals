@@ -17,10 +17,10 @@
 <div class="info-section">
   <h2 class="info-h2">{% trans "Types we use" %}</h2>
   <ul class="info-ul" style="margin-top:10px">
-    <li>{% blocktranslate trimmed %}<strong>Strictly necessary:</strong> Required for the site to work — e.g. session, security (CSRF), cart or checkout state, cookie consent choice. These are usually exempt from consent under typical interpretations because they are essential to provide the service you request.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>Strictly necessary:</strong> Required for the site to work, for example session, security (CSRF), cart or checkout state, cookie consent choice. These are usually exempt from consent under typical interpretations because they are essential to provide the service you request.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed %}<strong>Functional:</strong> Remember preferences (e.g. language, display options). We only use these if you enable them or if they are low-impact and aligned with our privacy notice.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed %}<strong>Analytics & performance:</strong> Help us understand traffic and errors (e.g. page views, anonymised usage). Non-essential analytics are used only after <strong>opt-in</strong> through any cookie notice or preference tools we publish, as required by applicable rules.{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Payment & checkout:</strong> Strictly necessary cookies may support cart and checkout steps. <strong>Online card payment on our site is not enabled yet;</strong> if we add it later, our payment provider may set additional cookies or storage during that flow — those would be governed by the provider’s policy.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>Payment & checkout:</strong> Strictly necessary cookies may support cart and checkout steps. <strong>Online card payment on our site is not enabled yet;</strong> if we add it later, our payment provider may set additional cookies or storage during that flow. Those would be governed by the provider’s policy.{% endblocktranslate %}</li>
   </ul>
 </div>
 
@@ -41,8 +41,8 @@
 
 {% if LANGUAGE_CODE == 'en' %}
 <div class="info-card" style="margin-top:28px">
-  <p class="info-card__title">{% trans "Georgian — short summary" %}</p>
-  <p class="info-prose">{% blocktranslate trimmed %}We use cookies for the site to work (session, security, cart, payment), and — with your consent — for analytics. You can manage cookies in your browser settings. Details are in English above; email us if you have questions.{% endblocktranslate %}</p>
+  <p class="info-card__title">{% trans "Georgian, short summary" %}</p>
+  <p class="info-prose">{% blocktranslate trimmed %}We use cookies for the site to work (session, security, cart, payment) and, with your consent, for analytics. You can manage cookies in your browser settings. Details are in English above; email us if you have questions.{% endblocktranslate %}</p>
 </div>
 {% endif %}
 

@@ -35,7 +35,7 @@
       <h1>{% trans "Verify Your Email Address" %}</h1>
       <div class="subtitle">Tenrivals account</div>
       {% url 'account_email' as email_url %}
-      <p>{% blocktrans %}This page requires a verified email. We have sent you a link — please check your inbox and spam folder.{% endblocktrans %}</p>
+      <p>{% blocktrans %}This page requires a verified email. We have sent you a link. Please check your inbox and spam folder.{% endblocktrans %}</p>
       <p>{% blocktrans %}You can still <a href="{{ email_url }}">change your email address</a>.{% endblocktrans %}</p>
       <p><a href="{% shop_url 'shop:index' %}">{% trans "Back to shop" %}</a></p>
     </div>

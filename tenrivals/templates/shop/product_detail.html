@@ -55,7 +55,7 @@
     .btn--outline{background:transparent; color:var(--accent); border:1px solid var(--accent)}
     .btn--outline:hover{background:var(--accent); color:#fff}
     .btn--lg{padding:14px 32px; font-size:16px}
-    /* Saira bold (800) only with caps — primary CTA */
+    /* Saira bold (800) only with caps - primary CTA */
     .btn--cta-telegram{font-weight:800; text-transform:uppercase; letter-spacing:.1em; font-size:13px}
 
     /* Breadcrumb */
@@ -64,7 +64,7 @@
     .breadcrumb a:hover{color:var(--accent)}
     .breadcrumb span{margin:0 6px; color:#d1d5db}
 
-    /* Product layout: 2×2 — row1 gallery | buy; row2 description | specs — 2/3 + 1/3 columns */
+    /* Product layout: 2×2 - row1 gallery | buy; row2 description | specs - 2/3 + 1/3 columns */
     .pdp-grid{
       display:grid;
       grid-template-columns:minmax(0,2fr) minmax(0,1fr);
@@ -84,7 +84,7 @@
     }
     .pdp-gallery{flex:1; display:flex; flex-direction:column; align-items:center; gap:12px; min-height:100%; width:100%}
     .pdp-main-img--zoomable{cursor:zoom-in}
-    /* Gallery main + thumbs — ~84% width: between full bleed and the previous tight crop */
+    /* Gallery main + thumbs - ~84% width: between full bleed and the previous tight crop */
     .pdp-main-img{
       flex:0 1 auto;
       width:100%;
@@ -107,7 +107,7 @@
     .pdp-thumb.active{border-color:var(--accent)}
     .pdp-thumb:hover{border-color:var(--ink)}
 
-    /* Buy column (title, price, cart) — spacer fills height to match gallery column */
+    /* Buy column (title, price, cart) - spacer fills height to match gallery column */
     .pdp-buy{display:flex; flex-direction:column; min-height:100%}
     .pdp-buy-spacer{flex:1 1 auto; min-height:0}
     .pdp-brand{font-family:'Saira Condensed', 'Saira', sans-serif; font-size:17px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px}
@@ -370,12 +370,12 @@
         {% if user.is_staff %}
         <p style="margin-bottom:10px"><a href="{% shop_url 'shop:product_edit' product.pk %}" class="btn btn--outline" style="padding:8px 16px;font-size:13px">Edit product</a></p>
         {% endif %}
-        <div class="pdp-brand">{{ product.brand|default:"—" }}</div>
+        <div class="pdp-brand">{{ product.brand|default:"-" }}</div>
         <h1 class="pdp-title">{{ product.name }}</h1>
         <div class="pdp-color">
           {% if product.color %}<div>{{ product.color }}</div>{% endif %}
           {% if product.short_description %}<div>{{ product.short_description }}</div>{% endif %}
-          {% if not product.color and not product.short_description %}<div>—</div>{% endif %}
+          {% if not product.color and not product.short_description %}<div>-</div>{% endif %}
         </div>
 
         {% if pdp_mode == 'stock' %}
@@ -516,7 +516,7 @@
         <div class="pdp-shipping">
           Free Tbilisi delivery from 30 GEL. Under 30 GEL, delivery is 10 GEL.<br>
           {% if pdp_mode == 'preorder' %}
-          Pre-order from US &amp; EU with official customs clearance — contact us for details.
+          Pre-order from US &amp; EU with official customs clearance. Contact us for details.
           {% else %}
           Items listed here are in our Tbilisi catalog; ask us on Telegram for sizes and exact pickup time.
           {% endif %}
@@ -543,18 +543,18 @@
         <div class="pdp-specs" aria-labelledby="pdp-specs-title">
           <h2 class="pdp-specs-title" id="pdp-specs-title">Specifications</h2>
           <table class="specs-table">
-            <tr><td>SKU</td><td>{{ product.sku|default:"—" }}</td></tr>
+            <tr><td>SKU</td><td>{{ product.sku|default:"-" }}</td></tr>
             <tr><td>Type</td><td>{{ product.get_type_display }}</td></tr>
             {% if product.category %}<tr><td>Category</td><td>{{ product.category.name }}</td></tr>{% endif %}
             {% if product.type == 'RACKET' %}
               {% with r=product.racket %}
               {% if r %}
-            <tr><td>Weight</td><td>{% if r.weight_grams %}{{ r.weight_grams }} g{% if r.is_strung %} (strung){% else %} (unstrung){% endif %}{% else %}—{% endif %}</td></tr>
-            <tr><td>Head size</td><td>{% if r.head_size_sq_in %}{{ r.head_size_sq_in }} in²{% else %}—{% endif %}</td></tr>
-            <tr><td>String pattern</td><td>{{ r.string_pattern|default:"—" }}</td></tr>
-            <tr><td>Length</td><td>{% if r.length_in %}{{ r.length_in }} in{% else %}—{% endif %}</td></tr>
-            <tr><td>Balance</td><td>{% if r.balance_mm %}{{ r.balance_mm }} mm{% else %}—{% endif %}</td></tr>
-            <tr><td>Swingweight</td><td>{% if r.swingweight %}{{ r.swingweight }}{% else %}—{% endif %}</td></tr>
+            <tr><td>Weight</td><td>{% if r.weight_grams %}{{ r.weight_grams }} g{% if r.is_strung %} (strung){% else %} (unstrung){% endif %}{% else %}-{% endif %}</td></tr>
+            <tr><td>Head size</td><td>{% if r.head_size_sq_in %}{{ r.head_size_sq_in }} in²{% else %}-{% endif %}</td></tr>
+            <tr><td>String pattern</td><td>{{ r.string_pattern|default:"-" }}</td></tr>
+            <tr><td>Length</td><td>{% if r.length_in %}{{ r.length_in }} in{% else %}-{% endif %}</td></tr>
+            <tr><td>Balance</td><td>{% if r.balance_mm %}{{ r.balance_mm }} mm{% else %}-{% endif %}</td></tr>
+            <tr><td>Swingweight</td><td>{% if r.swingweight %}{{ r.swingweight }}{% else %}-{% endif %}</td></tr>
               {% endif %}
               {% endwith %}
             {% elif product.type == 'M_SHOES' or product.type == 'W_SHOES' or product.type == 'J_SHOES' %}
@@ -562,35 +562,35 @@
               {% if s %}
             <tr><td>Surface</td><td>{{ s.get_surface_display }}</td></tr>
             <tr><td>Gender</td><td>{{ s.get_gender_display }}</td></tr>
-            <tr><td>Width</td><td>{{ s.width|default:"—" }}</td></tr>
+            <tr><td>Width</td><td>{{ s.width|default:"-" }}</td></tr>
               {% endif %}
               {% endwith %}
             {% elif product.type == 'BALLS' %}
               {% with b=product.balls %}
               {% if b %}
-            <tr><td>Balls per can</td><td>{% if b.balls_per_can %}{{ b.balls_per_can }}{% else %}—{% endif %}</td></tr>
+            <tr><td>Balls per can</td><td>{% if b.balls_per_can %}{{ b.balls_per_can }}{% else %}-{% endif %}</td></tr>
             <tr><td>Court surface</td><td>{{ b.get_surface_display }}</td></tr>
               {% endif %}
               {% endwith %}
             {% elif product.type == 'BAGS' %}
               {% with g=product.bag %}
               {% if g %}
-            <tr><td>Racket capacity</td><td>{% if g.capacity_rackets %}{{ g.capacity_rackets }}{% else %}—{% endif %}</td></tr>
+            <tr><td>Racket capacity</td><td>{% if g.capacity_rackets %}{{ g.capacity_rackets }}{% else %}-{% endif %}</td></tr>
               {% endif %}
               {% endwith %}
             {% elif product.type == 'STRINGS' %}
               {% with st=product.string %}
               {% if st %}
-            <tr><td>Gauge (stock)</td><td>{% if product.staff_listing_size_summary %}{{ product.staff_listing_size_summary }}{% elif st.gauge_mm %}{{ st.gauge_mm }} mm{% else %}—{% endif %}</td></tr>
-            <tr><td>Material</td><td>{{ st.material|default:"—" }}</td></tr>
-            <tr><td>Length</td><td>{% if st.length_m %}{{ st.length_m }} m{% else %}—{% endif %}</td></tr>
+            <tr><td>Gauge (stock)</td><td>{% if product.staff_listing_size_summary %}{{ product.staff_listing_size_summary }}{% elif st.gauge_mm %}{{ st.gauge_mm }} mm{% else %}-{% endif %}</td></tr>
+            <tr><td>Material</td><td>{{ st.material|default:"-" }}</td></tr>
+            <tr><td>Length</td><td>{% if st.length_m %}{{ st.length_m }} m{% else %}-{% endif %}</td></tr>
               {% endif %}
               {% endwith %}
             {% elif product.type == 'M_APP' or product.type == 'W_APP' or product.type == 'J_APP' %}
               {% with a=product.apparel %}
               {% if a %}
             <tr><td>Gender</td><td>{{ a.get_gender_display }}</td></tr>
-            <tr><td>Material</td><td>{{ a.material|default:"—" }}</td></tr>
+            <tr><td>Material</td><td>{{ a.material|default:"-" }}</td></tr>
               {% endif %}
               {% endwith %}
             {% endif %}
@@ -618,16 +618,16 @@
     <section class="pdp-geo" aria-labelledby="pdp-geo-heading">
       <h2 id="pdp-geo-heading">Quick facts (Tbilisi, Georgia)</h2>
       <dl>
-        <dt>Brand</dt><dd>{{ product.brand|default:"—" }}</dd>
+        <dt>Brand</dt><dd>{{ product.brand|default:"-" }}</dd>
         <dt>Model</dt><dd>{{ product.name }}</dd>
         <dt>Where to buy</dt>
         <dd>
           {% if pdp_mode == 'stock' and stock_listing_qty > 0 %}
           {{ product.brand }} {{ product.name }} is available in our Tenrivals online shop with delivery in Tbilisi and across Georgia.
           {% elif pdp_mode == 'stock' %}
-          Ask us on Telegram about {{ product.name }} in Tbilisi — we can source it or suggest alternatives.
+          Ask us on Telegram about {{ product.name }} in Tbilisi. We can source it or suggest alternatives.
           {% else %}
-          Yes — Tenrivals offers preorder of {{ product.brand }} {{ product.name }} from Europe to Georgia with official customs clearance.
+          Yes. Tenrivals offers preorder of {{ product.brand }} {{ product.name }} from Europe to Georgia with official customs clearance.
           {% endif %}
         </dd>
       </dl>
@@ -637,8 +637,8 @@
       Need sizing or a custom quote? Message us on
       <a href="https://wa.me/995591288967" target="_blank" rel="noopener">WhatsApp</a>
       or
-      <a href="https://www.instagram.com/tennis_rivals_shop/" target="_blank" rel="noopener">Instagram</a>
-      — we help players in Tbilisi pick gear every day.
+      <a href="https://www.instagram.com/tennis_rivals_shop/" target="_blank" rel="noopener">Instagram</a>.
+      We help players in Tbilisi pick gear every day.
     </p>
 
     <div id="pdp-cart-modal" class="pdp-modal" hidden>
@@ -882,7 +882,7 @@
               const a = data.added || {};
               const parts = [];
               if (a.title) parts.push(a.title);
-              if (a.variant && a.variant !== '—') parts.push(variantLabelWord + ': ' + a.variant);
+              if (a.variant && a.variant !== '\u2014' && a.variant !== '-') parts.push(variantLabelWord + ': ' + a.variant);
               if (a.qty) parts.push('Qty: ' + a.qty);
               if (a.line_total) parts.push('Line: ' + a.line_total + ' ₾');
               modalText.textContent = parts.join(' · ');
