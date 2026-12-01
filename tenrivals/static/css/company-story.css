@@ -3,10 +3,10 @@
    in the Tennis Rivals palette. */
 
 .tr-story{
-  --paper:#f6f1ea;
+  --paper:#e9eef4;
   --ink:#1a1a1a;
   --muted:#5c6570;
-  --line:#e4ddd3;
+  --line:#d4dee7;
   --accent:#B20009;
   --accent-dark:#8E0007;
   color:var(--ink);
@@ -272,7 +272,7 @@
   background:#fff;
   border:1px solid var(--line);
   padding:28px 28px 22px;
-  box-shadow:0 16px 40px rgba(40,24,12,.05);
+  box-shadow:0 16px 40px rgba(22,36,52,.06);
 }
 .tr-about__mission p{margin:0 0 18px; color:var(--muted); font-size:16px; line-height:1.65}
 .tr-about__marks{
@@ -320,7 +320,7 @@
 }
 .tr-about__card:hover{
   transform:translateY(-4px);
-  box-shadow:0 18px 36px rgba(40,24,12,.08);
+  box-shadow:0 18px 36px rgba(22,36,52,.08);
 }
 .tr-about__media{position:relative; height:210px; overflow:hidden}
 .tr-about__media img{
@@ -452,9 +452,7 @@
 .tr-fact{
   border:1px solid var(--line);
   padding:14px 14px 16px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.4)),
-    url("../assets/img/card_bg_tan.svg") center/cover;
+  background:#e7eef4;
 }
 .tr-fact b{
   display:block;
@@ -511,7 +509,7 @@
   border:1px solid var(--line);
   margin-bottom:22px;
   min-height:320px;
-  box-shadow:0 16px 40px rgba(40,24,12,.05);
+  box-shadow:0 16px 40px rgba(22,36,52,.06);
 }
 .tr-split--flip .tr-split__media{order:2}
 .tr-split--text{grid-template-columns:1fr}

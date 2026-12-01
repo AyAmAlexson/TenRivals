@@ -551,7 +551,7 @@
   {% include 'shop/includes/shop_public_site_header.html' %}
 
   <main>
-  <div class="tr-story">
+  <div class="tr-story tr-story--home">
   <section class="tr-hero tr-hero--home" id="shop-hero" data-hero-carousel data-interval="7000">
     <div class="tr-hero__slides">
       {% for slide in hero_slides %}
@@ -601,7 +601,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
     {% endif %}
-    <div class="tr-wave" style="color:#f6f1ea" aria-hidden="true">
+    <div class="tr-wave" style="color:#e9eef4" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.54 17.34" preserveAspectRatio="none" fill="currentColor"><path d="M144.54,17.34H0V0H144.54ZM0,0S32.36,17.34,72.27,17.34,144.54,0,144.54,0"></path></svg>
     </div>
   </section>
@@ -732,7 +732,7 @@
   </div>
 
   {% if home_collections %}
-  <div class="tr-story">
+  <div class="tr-story tr-story--home">
   <section class="tr-why" id="why" aria-labelledby="why-title">
     <div class="tr-wrap">
       <div class="tr-section-head">
@@ -805,7 +805,7 @@
   </div>
   {% endif %}
 
-  <div class="tr-story">
+  <div class="tr-story tr-story--home">
   <section class="tr-quote" aria-label="{% trans 'What we believe' %}">
     <img class="tr-quote__photo" src="{% static 'assets/img/illustrations/ball_on_court_3.png' %}" alt="">
     <div class="tr-quote__scrim" aria-hidden="true"></div>
