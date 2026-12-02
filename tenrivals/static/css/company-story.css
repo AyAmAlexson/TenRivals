@@ -324,10 +324,14 @@
 }
 .tr-about__media{position:relative; height:210px; overflow:hidden}
 .tr-about__media img{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
+  object-position:center center;
   transform:scale(1.04);
+  transform-origin:center center;
   transition:transform .55s ease;
 }
 .tr-about__card:hover img{transform:scale(1.1)}
@@ -508,6 +512,30 @@
 }
 .tr-brands__logos a:hover{opacity:1}
 .tr-brands__logos img{height:28px; width:auto; max-width:108px; object-fit:contain}
+
+/* Diamond on the seam before Why buy. Zero height, so it is not its own section. */
+.tr-seam{
+  position:relative;
+  height:0;
+  z-index:5;
+  pointer-events:none;
+}
+.tr-seam img{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:min(400px, 52vw);
+  height:auto;
+  transform:translate(-50%, -50%);
+  display:block;
+}
+.tr-brands:has(+ .tr-seam){
+  padding-bottom:210px;
+  border-bottom:none;
+}
+.shop-home-main:has(+ .tr-seam){padding-bottom:180px}
+.tr-seam + .tr-why,
+.tr-seam + .tr-story--home .tr-why{padding-top:220px}
 
 /* Why */
 .tr-why{position:relative; background:var(--paper); padding:80px 0 36px}
@@ -711,6 +739,11 @@
   .tr-steps__grid{grid-template-columns:1fr}
   .tr-about__skew{margin-left:0; max-width:360px}
   .tr-about__media{height:180px}
+  .tr-seam img{width:min(240px, 62vw)}
+  .tr-brands:has(+ .tr-seam){padding-bottom:140px}
+  .shop-home-main:has(+ .tr-seam){padding-bottom:120px}
+  .tr-seam + .tr-why,
+  .tr-seam + .tr-story--home .tr-why{padding-top:150px}
   .tr-split__body{padding:24px 20px}
   .tr-actions .tr-btn{width:100%}
   .tr-close__mark{left:12px; bottom:12px}
