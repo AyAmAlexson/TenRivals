@@ -608,7 +608,6 @@
 
   <section class="tr-values tr-values--stock" id="categories" aria-labelledby="categories-title">
     <div class="tr-wrap">
-      <p class="tr-announce">{% trans "Free Tbilisi delivery from 30 GEL" %} &nbsp;|&nbsp; {% trans "Pre-order from US & EU with official customs clearance" %}</p>
       <div class="tr-section-head">
         <p class="tr-kicker">{% trans "In stock" %}</p>
         <h2 id="categories-title">{% trans "Shop by category" %}</h2>
@@ -624,8 +623,10 @@
             <img src="{% static card.fallback %}" alt="" loading="lazy" decoding="async">
           {% endif %}
           <span class="tr-flexi__shade" aria-hidden="true"></span>
-          <span class="tr-flexi__index" aria-hidden="true">{{ forloop.counter }}</span>
-          <span class="tr-flexi__bar" aria-hidden="true">{{ card.label }}</span>
+          <span class="tr-flexi__spine" aria-hidden="true">
+            <span class="tr-flexi__spine-num">{{ forloop.counter }}</span>
+            <span class="tr-flexi__spine-label">{{ card.label }}</span>
+          </span>
           <span class="tr-flexi__copy">
             <h3>{{ card.label }}</h3>
             {% if card.lead %}<p>{{ card.lead }}</p>{% endif %}
@@ -854,6 +855,9 @@
           <p>{% trans "Two sizes when you need them, and a receipt either way." %}</p>
         </article>
       </div>
+    </div>
+    <div class="tr-wave" style="color:#fff" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.54 17.34" preserveAspectRatio="none" fill="currentColor"><path d="M0,0S32.36,17.34,72.27,17.34,144.54,0,144.54,0Z"></path></svg>
     </div>
   </section>
 
