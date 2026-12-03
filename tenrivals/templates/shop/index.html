@@ -612,19 +612,25 @@
       <div class="tr-section-head">
         <p class="tr-kicker">{% trans "In stock" %}</p>
         <h2 id="categories-title">{% trans "Shop by category" %}</h2>
-        <p class="tr-lead">{% trans "The same shelf, split the way you actually look for gear." %}</p>
+        <p class="tr-lead">{% trans "Find the gear you look for by category on the shelf." %}</p>
       </div>
-      <div class="tr-values__grid tr-values__grid--stock">
+      <div class="tr-flexi" data-flexi-cards>
         {% for card in home_category_cards %}
-        <a class="tr-cat" href="{{ card.url }}">
+        <a class="tr-flexi__card{% if forloop.first %} is-open{% endif %}" href="{{ card.url }}" data-flexi-card aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
           {% if card.image %}
-            {% image_rendition card.image 640 as pic %}
-            {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 42vw, 220px" alt=card.label loading="lazy" %}
+            {% image_rendition card.image 1200 as pic %}
+            {% include 'shop/includes/responsive_img.html' with sizes="(max-width:720px) 100vw, 72vw" alt="" loading="lazy" %}
           {% else %}
-            <img src="{% static card.fallback %}" alt="{{ card.label }}" loading="lazy" decoding="async">
+            <img src="{% static card.fallback %}" alt="" loading="lazy" decoding="async">
           {% endif %}
-          <span class="tr-cat__shade" aria-hidden="true"></span>
-          <h3>{{ card.label }}</h3>
+          <span class="tr-flexi__shade" aria-hidden="true"></span>
+          <span class="tr-flexi__index" aria-hidden="true">{{ forloop.counter }}</span>
+          <span class="tr-flexi__bar" aria-hidden="true">{{ card.label }}</span>
+          <span class="tr-flexi__copy">
+            <h3>{{ card.label }}</h3>
+            {% if card.lead %}<p>{{ card.lead }}</p>{% endif %}
+            <span class="tr-flexi__cta">{% trans "Shop now" %}</span>
+          </span>
         </a>
         {% endfor %}
       </div>
@@ -1130,6 +1136,60 @@
       syncControlsVisibility();
       activePage = setRailActive(track, dots, 0, false);
     });
+    (function(){
+      var root = document.querySelector('[data-flexi-cards]');
+      if(!root) return;
+      var cards = Array.prototype.slice.call(root.querySelectorAll('[data-flexi-card]'));
+      if(!cards.length) return;
+      var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      var stackQuery = window.matchMedia('(max-width: 720px)');
+      function columnsFor(openIndex){
+        return cards.map(function(_, index){
+          return index === openIndex ? 'minmax(0, 9fr)' : 'minmax(52px, 0.85fr)';
+        }).join(' ');
+      }
+      function openCard(card){
+        var openIndex = Math.max(0, cards.indexOf(card));
+        cards.forEach(function(item, index){
+          var on = index === openIndex;
+          item.classList.toggle('is-open', on);
+          item.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+        if(!stackQuery.matches) root.style.gridTemplateColumns = columnsFor(openIndex);
+      }
+      cards.forEach(function(card){
+        card.addEventListener('mouseenter', function(){
+          if(finePointer.matches) openCard(card);
+        });
+        card.addEventListener('focus', function(){ openCard(card); });
+        card.addEventListener('click', function(event){
+          if(!finePointer.matches && !card.classList.contains('is-open')){
+            event.preventDefault();
+            openCard(card);
+          }
+        });
+      });
+      root.addEventListener('keydown', function(event){
+        var key = event.key;
+        if(key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown' && key !== 'ArrowUp') return;
+        var index = cards.indexOf(document.activeElement);
+        if(index < 0) return;
+        event.preventDefault();
+        var delta = (key === 'ArrowRight' || key === 'ArrowDown') ? 1 : -1;
+        cards[(index + delta + cards.length) % cards.length].focus();
+      });
+      function syncLayout(){
+        if(stackQuery.matches){
+          root.style.gridTemplateColumns = '';
+          return;
+        }
+        var open = null;
+        cards.forEach(function(card){ if(card.classList.contains('is-open')) open = card; });
+        openCard(open || cards[0]);
+      }
+      if(stackQuery.addEventListener) stackQuery.addEventListener('change', syncLayout);
+      syncLayout();
+    })();
     document.querySelectorAll('[data-promo-carousel]').forEach(function(carousel){
       var slides = carousel.querySelectorAll('[data-promo-slide]');
       var dots = carousel.querySelectorAll('[data-promo-dot]');

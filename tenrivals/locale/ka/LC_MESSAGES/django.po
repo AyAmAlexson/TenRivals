@@ -2718,8 +2718,8 @@ msgid "Shop by category"
 msgstr "კატეგორიების მიხედვით"
 
 #: templates/shop/index.html:613
-msgid "The same shelf, split the way you actually look for gear."
-msgstr "იგივე თარო, დაყოფილი ისე, როგორც ეკიპირებას ეძებთ."
+msgid "Find the gear you look for by category on the shelf."
+msgstr "იპოვეთ თაროზე საჭირო ეკიპირება კატეგორიის მიხედვით."
 
 #: templates/shop/index.html:621
 msgid ""
@@ -3916,6 +3916,27 @@ msgstr ""
 "მიწოდება <strong>უფასოა 30 ლარიდან</strong>. 30 ლარამდე შეკვეთა <strong>10 "
 "ლარია</strong>. ბათუმში, ქუთაისსა და სხვა რეგიონებში სანდო კურიერს ვიყენებთ."
 " ვადას და ფასს დადასტურებამდე გეტყვით."
+
+msgid "Frames we string and play."
+msgstr "ჩოგნები, რომლებსაც ვკრავთ და ვთამაშობთ."
+
+msgid "Clay, hard court, and a full season."
+msgstr "გრუნტი, ჰარდი და მთელი სეზონი."
+
+msgid "Built for a real session."
+msgstr "ნამდვილი ვარჯიშისთვის."
+
+msgid "Shirts, shorts, and match-day layers."
+msgstr "მაისურები, შორტები და ფენები მატჩისთვის."
+
+msgid "Practice, match, and machine cans."
+msgstr "ვარჯიშის, მატჩის და ქვემეხის ბურთები."
+
+msgid "Grips and the small things that change feel."
+msgstr "გრიპები და წვრილმანები, რომლებიც შეგრძნებას ცვლის."
+
+msgid "Shop now"
+msgstr "ნახვა"
 
 #~ msgid "Promo banner pagination"
 #~ msgstr "პრომო ბანერის გვერდები"

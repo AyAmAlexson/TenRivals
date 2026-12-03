@@ -375,6 +375,7 @@ def _home_category_cards(site_locale):
         cards.append({
             'code': spec['code'],
             'label': _(spec['label']),
+            'lead': _(spec['lead']),
             'fallback': spec['fallback'],
             'url': url,
             'image': row.image if row and row.image else None,

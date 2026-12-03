@@ -2716,8 +2716,8 @@ msgid "Shop by category"
 msgstr "По категориям"
 
 #: templates/shop/index.html:613
-msgid "The same shelf, split the way you actually look for gear."
-msgstr "Та же полка, разложенная так, как вы ищете экипировку."
+msgid "Find the gear you look for by category on the shelf."
+msgstr "Найдите нужную экипировку на полке по категории."
 
 #: templates/shop/index.html:621
 msgid ""
@@ -3927,6 +3927,27 @@ msgstr ""
 "<strong>бесплатна от 30 лари</strong>. Заказы до 30 лари стоят <strong>10 "
 "лари</strong>. В Батуми, Кутаиси и другие регионы возим проверенным "
 "курьером. Срок и стоимость назовём до подтверждения."
+
+msgid "Frames we string and play."
+msgstr "Рамы, которые мы натягиваем и которыми играем."
+
+msgid "Clay, hard court, and a full season."
+msgstr "Грунт, хард и целый сезон."
+
+msgid "Built for a real session."
+msgstr "Под настоящую тренировку."
+
+msgid "Shirts, shorts, and match-day layers."
+msgstr "Футболки, шорты и слои на матч."
+
+msgid "Practice, match, and machine cans."
+msgstr "Тренировка, матч и пушка."
+
+msgid "Grips and the small things that change feel."
+msgstr "Грипы и мелочи, которые меняют ощущение."
+
+msgid "Shop now"
+msgstr "Смотреть"
 
 #~ msgid "Promo banner pagination"
 #~ msgstr "Нумерация промо-баннеров"
