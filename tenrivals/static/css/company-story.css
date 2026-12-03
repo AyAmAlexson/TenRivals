@@ -435,7 +435,7 @@
   object-fit:cover;
   object-position:center center;
 }
-.tr-about__card--bl .tr-about__photo{object-position:center bottom}
+.tr-about__card--br .tr-about__photo{object-position:center bottom}
 .tr-about__body{
   position:relative;
   z-index:1;
