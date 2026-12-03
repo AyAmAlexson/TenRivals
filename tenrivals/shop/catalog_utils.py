@@ -235,6 +235,30 @@ def shoe_size_sort_key(label: str) -> tuple:
     return (1, 0.0, (label or '').casefold())
 
 
+def shoe_size_is_in_stock(raw, label: str) -> bool:
+    """True when this size is actually available.
+
+    Dict values are quantities. A key left at 0 after a sale is not in stock.
+    A legacy JSON list has no quantities, so a listed label counts as in stock.
+    """
+    wanted = (label or '').strip()
+    if not wanted or raw is None:
+        return False
+    if isinstance(raw, dict):
+        for key, qty in raw.items():
+            if str(key).strip() != wanted:
+                continue
+            try:
+                if int(qty or 0) > 0:
+                    return True
+            except (TypeError, ValueError):
+                continue
+        return False
+    if isinstance(raw, list):
+        return any(str(item).strip() == wanted for item in raw)
+    return False
+
+
 def positive_shoe_size_labels(raw_sizes) -> list[str]:
     """In-stock size labels from a Shoe.sizes JSON list or {label: qty} dict."""
     found: set[str] = set()
@@ -242,7 +266,11 @@ def positive_shoe_size_labels(raw_sizes) -> list[str]:
         if isinstance(raw, dict):
             for key, qty in raw.items():
                 label = str(key).strip()
-                if label and int(qty or 0) > 0:
+                try:
+                    qty_n = int(qty or 0)
+                except (TypeError, ValueError):
+                    qty_n = 0
+                if label and qty_n > 0:
                     found.add(label)
         elif isinstance(raw, list):
             for key in raw:
@@ -250,5 +278,22 @@ def positive_shoe_size_labels(raw_sizes) -> list[str]:
                 if label:
                     found.add(label)
     return sorted(found, key=shoe_size_sort_key)
+
+
+def filter_products_by_shoe_size(qs, label: str):
+    """Keep shoes that have this size in stock.
+
+    ``JSONField.has_key`` matches a size key even when its quantity is 0, so a
+    sold-out size still showed up in the catalog filter.
+    """
+    wanted = (label or '').strip()
+    if not wanted:
+        return qs
+    matching_ids = [
+        pk
+        for pk, raw in qs.values_list('pk', 'shoe__sizes')
+        if shoe_size_is_in_stock(raw, wanted)
+    ]
+    return qs.filter(pk__in=matching_ids)
 
 

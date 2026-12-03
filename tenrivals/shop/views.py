@@ -49,6 +49,7 @@ from .catalog_utils import (
     distinct_brand_names,
     distinct_brands_for_type,
     filter_products_by_listing_channel,
+    filter_products_by_shoe_size,
     order_products_by_effective_price,
     positive_shoe_size_labels,
     shoe_size_sort_key,
@@ -826,7 +827,7 @@ def _catalog_browse_context(
                 }
             )
         if shoe_size:
-            products = products.filter(shoe__sizes__has_key=shoe_size)
+            products = filter_products_by_shoe_size(products, shoe_size)
 
     products = order_products_by_effective_price(products)
     if browse_mode == 'stock':

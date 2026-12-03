@@ -1697,11 +1697,12 @@ msgstr "ჯერ მოთამაშეები"
 
 #: templates/shop/company_story.html:87
 msgid ""
-"We play the same courts you do: Mziuri, Raketo, City Sport. Advice comes "
-"from a session, not from a script."
+"We play the same courts you do: hard courts at Mziuri and clay at City "
+"Sport. Plenty of us met in the Raketo app. Advice comes from a session, not "
+"from a script."
 msgstr ""
-"ვთამაშობთ იმავე კორტებზე: მზიური, Raketo, City Sport. რჩევა სესიიდან მოდის, "
-"არა სცენარიდან."
+"ვთამაშობთ იქ, სადაც თქვენ: მზიურის ჰარდზე და City Sport-ის გრუნტზე. ბევრი "
+"ჩვენგანი Raketo-ს აპში შეხვდა. რჩევა სესიიდან მოდის, არა სცენარიდან."
 
 #: templates/shop/company_story.html:93
 msgid "A filter, not a warehouse"
@@ -1857,12 +1858,12 @@ msgstr "უკვე შერჩეულია ამ ქალაქისთ
 
 #: templates/shop/company_story.html:179
 msgid ""
-"We do not list every frame on the market. From a Wilson Blade to a spin "
-"frame like the Solinco Whiteout, the gear here is picked for players from "
-"NTRP 2.5 upward, on the courts we actually use."
+"We do not list every frame on the market. From a Wilson Blade to the super-"
+"multifunctional Head Speed, the gear here is picked for amateur players and "
+"beyond, on the courts we actually use."
 msgstr ""
-"ბაზარზე ყველა ჩარჩოს არ ვდებთ. Wilson Blade-დან Solinco Whiteout-ისნაირ "
-"ბრუნიან ჩარჩომდე: აქ ისაა, რაც NTRP 2.5-იდან მოთამაშეებს უხდება, კორტებზე, "
+"ბაზარზე ყველა ჩარჩოს არ ვდებთ. Wilson Blade-დან უნივერსალურ Head Speed-მდე: "
+"აქ ისაა, რაც სამოყვარულო დონიდან და ზემოთ მოთამაშეებს უხდება, კორტებზე, "
 "სადაც თვითონ ვთამაშობთ."
 
 #: templates/shop/company_story.html:180
@@ -2089,8 +2090,8 @@ msgid "About Tennis Rivals"
 msgstr "Tennis Rivals-ის შესახებ"
 
 #: templates/shop/includes/home_about_block.html:5
-msgid "Your Premium Tennis Destination<br>in Tbilisi, Georgia"
-msgstr "თქვენი პრემიუმ ტენისის მიმართულება<br>თბილისში, საქართველოში"
+msgid "A player-run tennis shop<br>in Tbilisi"
+msgstr "მოთამაშეების ტენისის მაღაზია<br>თბილისში"
 
 #: templates/shop/includes/home_about_block.html:6
 msgid "Expertly curated gear for the dedicated player"
@@ -2116,36 +2117,42 @@ msgstr "სწრაფი მიწოდება თბილისში"
 msgid ""
 "At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We"
 " are a community-driven project founded by players, for players. Whether you"
-" are stepping onto the clay courts of Mziuri or training at Raketo, we "
+" are stepping onto the hard courts of Mziuri or the clay of City Sport, or "
+"you found a tennis buddy in the Raketo app, we "
 "understand that the right equipment is the foundation of your growth. Our "
 "mission is to provide the Georgian tennis community with access to the "
 "world's most advanced tennis technology, backed by radical transparency and "
 "expert advice."
 msgstr ""
-"Tennis Rivals, საქართველოში უბრალოდ ინტერნეტ-მაღაზიაზე მეტია. პროექტია "
-"მოთამაშეების მიერ მოთამაშეებისთვის; ვხედავთ, როგორ ზრდის სწორი აღჭურვილობა "
-"თამაშს, მზიარიდან რაკეტომანამდე. ვცდილობთ, ქართულ ტენისის საზოგადოებას "
-"მივაწოდოთ უწყვეტი ტექნოლოგიური ტენდენციები ღია ფასებით და პრაქტიკული "
-"რჩევებით."
+"Tennis Rivals თბილისში უბრალოდ ინტერნეტ-მაღაზიაზე მეტია. პროექტია "
+"მოთამაშეების მიერ, მოთამაშეებისთვის. ხართ თუ მზიურის ჰარდზე, City Sport-ის "
+"გრუნტზე, ან Raketo-ს აპში იპოვეთ პარტნიორი, ვიცით, რომ სწორი აღჭურვილობა "
+"თამაშის საფუძველია. მიზანია, ქართულ ტენისის საზოგადოებას მივაწოდოთ "
+"თანამედროვე ტექნოლოგია, გამჭვირვალე ფასებით და პრაქტიკული რჩევით."
 
 #: templates/shop/includes/home_about_block.html:17
 msgid "Why choose Tennis Rivals for your gear?"
 msgstr "რატომ ჩვენ?"
 
+msgid "Get ready for your next session"
+msgstr "მოემზადეთ შემდეგი ვარჯიშისთვის"
+
+msgid "Shop now!"
+msgstr "მაღაზიაში!"
+
 #: templates/shop/includes/home_about_block.html:19
 msgid ""
 "<strong>Curated professional selection:</strong> We do not just stock every "
 "racket on the market. We act as a filter, offering a hand-picked selection "
-"of high-performance gear from industry leaders like Wilson, Solinco, Prince,"
-" and Toroline. From the legendary Wilson Blade v9 to the spin-friendly "
-"Solinco Whiteout, every item in our store has been tested on local courts to"
-" ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and "
-"beyond."
+"of high-performance gear from industry leaders like Wilson, Head, Yonex, and "
+"Prince. From the legendary Wilson Blade to the super-multifunctional Head "
+"Speed, every item in our store has been tested on local courts to ensure it "
+"meets the needs of amateur players and beyond."
 msgstr ""
 "<strong>პროფესიონალური შერჩევა:</strong> ყველა რაკეტას არ ვაწყდებით. "
-"ვფილტრავთ Wilson, Solinco, Prince, Toroline და სხვა ტოპბრენდებს. Wilson "
-"Blade v9-დან Solinco Whiteout-მდე, რაც რეალურად ბადებს ლოკალურ კორტებზე, "
-"NTRP 2.5-ის ფარგლებიდან ზემოთ."
+"ვფილტრავთ Wilson, Head, Yonex და Prince. Wilson Blade-დან უნივერსალურ Head "
+"Speed-მდე, რაც რეალურად ბადებს ლოკალურ კორტებზე, სამოყვარულო დონიდან და "
+"ზემოთ."
 
 #: templates/shop/includes/home_about_block.html:20
 msgid ""
@@ -2408,6 +2415,12 @@ msgstr "დახმარება"
 #: templates/shop/includes/shop_info_nav_links.html:9
 msgid "Partnership"
 msgstr ""
+
+msgid "For Partners"
+msgstr "პარტნიორებისთვის"
+
+msgid "Our Presentation"
+msgstr "ჩვენი პრეზენტაცია"
 
 #: templates/shop/includes/shop_footer.html:251
 #: templates/shop/includes/shop_info_nav_links.html:7

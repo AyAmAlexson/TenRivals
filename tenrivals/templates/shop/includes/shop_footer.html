@@ -244,7 +244,8 @@
           {% include 'shop/includes/shop_info_nav_links.html' with omit_partnership=1 %}
         </div>
         <div>
-          <h4><a href="{% shop_url 'shop:partners' %}">{% trans "Partnership" %}</a></h4>
+          <h4>{% trans "For Partners" %}</h4>
+          <a href="{% shop_url 'shop:partners' %}">{% trans "Our Presentation" %}</a>
         </div>
       </div>
       <div class="footer-col-contacts">

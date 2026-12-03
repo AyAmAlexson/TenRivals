@@ -11,16 +11,21 @@ from persons.forms import AccountUpdateForm
 
 from shop.catalog_utils import (
     annotate_preorder_listing_quantity,
+    filter_products_by_shoe_size,
+    shoe_size_is_in_stock,
     stock_catalog_in_stock_queryset,
     stock_catalog_storefront_queryset,
 )
 from shop.models import (
+    CourtSurface,
     Customer,
+    Gender,
     Product,
     ProductListing,
     ProductListingChannel,
     ProductType,
     SalesOrder,
+    Shoe,
 )
 from shop.attribution import (
     DEFAULT_ORGANIC_SOURCE,
@@ -547,6 +552,121 @@ class StockCatalogInStockQuerysetTests(TestCase):
         self.assertNotIn(zero.pk, storefront)
         self.assertIn(vitrine.pk, storefront)
         self.assertIn(positive.pk, storefront)
+
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class ShoeSizeFilterTests(TestCase):
+    def _shoe(self, *, name, shoe_type, sizes, qty, in_stock=True):
+        shoe = Shoe.objects.create(
+            type=shoe_type,
+            name=name,
+            brand='New Balance',
+            initial_price=Decimal('200.00'),
+            gender=Gender.WOMEN if shoe_type == ProductType.WOMENS_SHOES else Gender.MEN,
+            surface=CourtSurface.ALL_COURT,
+            sizes=sizes,
+            in_stock=in_stock,
+        )
+        ProductListing.objects.create(
+            product=shoe,
+            channel=ProductListingChannel.STOCK,
+            quantity=qty,
+        )
+        return shoe
+
+    def test_zero_quantity_key_is_not_in_stock(self):
+        self.assertFalse(shoe_size_is_in_stock({'US 8': 1, 'US 9': 0}, 'US 9'))
+        self.assertTrue(shoe_size_is_in_stock({'US 8': 1, 'US 9': 0}, 'US 8'))
+        self.assertFalse(shoe_size_is_in_stock({'US 9.5': 1}, 'US 9'))
+        self.assertTrue(shoe_size_is_in_stock(['US 10'], 'US 10'))
+        self.assertFalse(shoe_size_is_in_stock(['US 10'], 'US 9'))
+
+    def test_catalog_size_filter_ignores_sold_out_keys(self):
+        only_us8 = self._shoe(
+            name='New Balance 696v6 AC',
+            shoe_type=ProductType.WOMENS_SHOES,
+            sizes={'US 8': 1, 'US 9': 0},
+            qty=1,
+        )
+        us9 = self._shoe(
+            name='Fila Speedserve US 9',
+            shoe_type=ProductType.WOMENS_SHOES,
+            sizes={'US 9': 1, 'US 8.5': 1},
+            qty=2,
+        )
+        half = self._shoe(
+            name='Half Size 9.5',
+            shoe_type=ProductType.WOMENS_SHOES,
+            sizes={'US 9.5': 1},
+            qty=1,
+        )
+        legacy = self._shoe(
+            name='Legacy List US 10',
+            shoe_type=ProductType.WOMENS_SHOES,
+            sizes=['US 10'],
+            qty=1,
+        )
+        coming = self._shoe(
+            name='Coming Soon Gel',
+            shoe_type=ProductType.WOMENS_SHOES,
+            sizes={'US 9': 0, 'US 8.5': 0},
+            qty=0,
+            in_stock=True,
+        )
+        men_sold_out = self._shoe(
+            name='Men 696v6 sold out US 9',
+            shoe_type=ProductType.MENS_SHOES,
+            sizes={'US 9': 0, 'US 10': 1},
+            qty=1,
+        )
+        men_us9 = self._shoe(
+            name='Men FuelCell US 9',
+            shoe_type=ProductType.MENS_SHOES,
+            sizes={'US 9': 2},
+            qty=2,
+        )
+
+        women_us9 = self.client.get('/ge_en/shop/stock/womens-shoes/?ssize=US+9')
+        self.assertEqual(women_us9.status_code, 200)
+        self.assertContains(women_us9, 'Fila Speedserve US 9')
+        self.assertNotContains(women_us9, 'New Balance 696v6 AC')
+        self.assertNotContains(women_us9, 'Half Size 9.5')
+        self.assertNotContains(women_us9, 'Coming Soon Gel')
+        self.assertNotContains(women_us9, 'Legacy List US 10')
+
+        women_us8 = self.client.get('/ge_en/shop/stock/womens-shoes/?ssize=US+8')
+        self.assertContains(women_us8, 'New Balance 696v6 AC')
+        self.assertNotContains(women_us8, 'Fila Speedserve US 9')
+
+        women_us85 = self.client.get('/ge_en/shop/stock/womens-shoes/?ssize=US+8.5')
+        self.assertContains(women_us85, 'Fila Speedserve US 9')
+        self.assertNotContains(women_us85, 'Coming Soon Gel')
+        self.assertNotContains(women_us85, 'New Balance 696v6 AC')
+
+        women_us10 = self.client.get('/ge_en/shop/stock/womens-shoes/?ssize=US+10')
+        self.assertContains(women_us10, 'Legacy List US 10')
+        self.assertNotContains(women_us10, 'New Balance 696v6 AC')
+
+        men_us9_page = self.client.get('/ge_en/shop/stock/mens-shoes/?ssize=US+9')
+        self.assertContains(men_us9_page, 'Men FuelCell US 9')
+        self.assertNotContains(men_us9_page, 'Men 696v6 sold out US 9')
+
+        men_us10_page = self.client.get('/ge_en/shop/stock/mens-shoes/?ssize=US+10')
+        self.assertContains(men_us10_page, 'Men 696v6 sold out US 9')
+        self.assertNotContains(men_us10_page, 'Men FuelCell US 9')
+
+        matched = set(
+            filter_products_by_shoe_size(
+                Product.objects.filter(type__in=[ProductType.WOMENS_SHOES, ProductType.MENS_SHOES]),
+                'US 9',
+            ).values_list('pk', flat=True)
+        )
+        self.assertEqual(matched, {us9.pk, men_us9.pk})
+        self.assertNotIn(only_us8.pk, matched)
+        self.assertNotIn(half.pk, matched)
+        self.assertNotIn(legacy.pk, matched)
+        self.assertNotIn(coming.pk, matched)
+        self.assertNotIn(men_sold_out.pk, matched)
 
 
 class ProductListingInStockSyncTests(TestCase):

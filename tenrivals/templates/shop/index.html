@@ -732,9 +732,6 @@
   </div>
 
   {% if home_collections %}
-  <div class="tr-seam" aria-hidden="true">
-    <img src="{% static 'assets/img/story/close-get-a-grip.png' %}" alt="">
-  </div>
   <div class="tr-story tr-story--home">
   <section class="tr-why" id="why" aria-labelledby="why-title">
     <div class="tr-wrap">
@@ -859,12 +856,12 @@
       <div class="tr-about__intro">
         <div>
           <p class="tr-kicker">{% trans "About Tennis Rivals" %}</p>
-          <h2 id="about-title">{% blocktranslate trimmed %}Your Premium Tennis Destination<br>in Tbilisi, Georgia{% endblocktranslate %}</h2>
+          <h2 id="about-title">{% blocktranslate trimmed %}A player-run tennis shop<br>in Tbilisi{% endblocktranslate %}</h2>
           <p class="tr-lead">{% trans "Expertly curated gear for the dedicated player" %}</p>
         </div>
         <div class="tr-about__mission">
           <p>
-            {% blocktranslate trimmed %}At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We are a community-driven project founded by players, for players. Whether you are stepping onto the clay courts of Mziuri or training at Raketo, we understand that the right equipment is the foundation of your growth. Our mission is to provide the Georgian tennis community with access to the world's most advanced tennis technology, backed by radical transparency and expert advice.{% endblocktranslate %}
+            {% blocktranslate trimmed %}At Tennis Rivals, we are more than just an online tennis shop in Tbilisi. We are a community-driven project founded by players, for players. Whether you are stepping onto the hard courts of Mziuri or the clay of City Sport, or you found a tennis buddy in the Raketo app, we understand that the right equipment is the foundation of your growth. Our mission is to provide the Georgian tennis community with access to the world's most advanced tennis technology, backed by radical transparency and expert advice.{% endblocktranslate %}
           </p>
           <ul class="tr-about__marks" aria-label="{% trans 'Store highlights' %}">
             <li>{% trans "Player-first curation" %}</li>
@@ -874,45 +871,59 @@
           </ul>
         </div>
       </div>
+    </div>
 
+    <aside class="tr-about__cta" aria-label="{% trans 'Get ready for your next session' %}">
+      <div class="tr-wrap tr-about__cta-row">
+        <h3>{% trans "Get ready for your next session" %}</h3>
+        <a class="tr-btn tr-btn--ink" href="{% shop_url 'shop:stock' %}">{% trans "Shop now!" %}</a>
+      </div>
+    </aside>
+
+    <div class="tr-wrap">
       <h3 class="tr-about__why">{% trans "Why choose Tennis Rivals for your gear?" %}</h3>
       <div class="tr-about__grid">
-        <article class="tr-about__card">
-          <div class="tr-about__media">
-            <img src="{% static 'assets/img/story/about-curated.jpg' %}" alt="{% trans 'A tennis ball held toward the camera' %}">
-          </div>
+        <article class="tr-about__card tr-about__card--tl">
+          <img class="tr-about__photo" src="{% static 'assets/img/story/about-curated.jpg' %}" alt="{% trans 'A tennis ball held toward the camera' %}">
           <div class="tr-about__body">
+            <div class="tr-about__copy">
+            <span class="tr-about__cut" aria-hidden="true"></span>
             <span class="tr-about__index">01</span>
-            <p>{% blocktranslate trimmed %}<strong>Curated professional selection:</strong> We do not just stock every racket on the market. We act as a filter, offering a hand-picked selection of high-performance gear from industry leaders like Wilson, Solinco, Prince, and Toroline. From the legendary Wilson Blade v9 to the spin-friendly Solinco Whiteout, every item in our store has been tested on local courts to ensure it meets the needs of players ranging from NTRP 2.5 to 3.5 and beyond.{% endblocktranslate %}</p>
+            <p>{% blocktranslate trimmed %}<strong>Curated professional selection:</strong> We do not just stock every racket on the market. We act as a filter, offering a hand-picked selection of high-performance gear from industry leaders like Wilson, Head, Yonex, and Prince. From the legendary Wilson Blade to the super-multifunctional Head Speed, every item in our store has been tested on local courts to ensure it meets the needs of amateur players and beyond.{% endblocktranslate %}</p>
+            </div>
           </div>
         </article>
-        <article class="tr-about__card">
-          <div class="tr-about__media">
-            <img src="{% static 'assets/img/story/about-shoes.jpg' %}" alt="{% trans 'Tennis shoes off the clay' %}">
-          </div>
+        <article class="tr-about__card tr-about__card--tr">
+          <img class="tr-about__photo" src="{% static 'assets/img/story/about-preorder.jpg' %}" alt="{% trans 'A player with a racket and two tennis balls' %}">
           <div class="tr-about__body">
+            <div class="tr-about__copy">
+            <span class="tr-about__cut" aria-hidden="true"></span>
             <span class="tr-about__index">02</span>
-            <p>{% blocktranslate trimmed %}<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is the soul of tennis. That is why we offer specialized tennis footwear designed for both hard and clay courts. Our size guides and personal consultations help you find the perfect fit to prevent injury and maximize your lateral speed.{% endblocktranslate %}</p>
+            <p>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, and bring it to your door in Tbilisi. Delivery there is free from 30₾, and 10₾ on smaller orders.{% endblocktranslate %}</p>
+            </div>
           </div>
         </article>
-        <article class="tr-about__card">
-          <div class="tr-about__media">
-            <img src="{% static 'assets/img/story/about-official.jpg' %}" alt="{% trans 'A dog in a champion hoodie with a tennis ball' %}">
-          </div>
+        <article class="tr-about__card tr-about__card--bl">
+          <img class="tr-about__photo" src="{% static 'assets/img/story/about-official.jpg' %}" alt="{% trans 'A dog in a champion hoodie with a tennis ball' %}">
           <div class="tr-about__body">
+            <div class="tr-about__copy">
+            <span class="tr-about__cut" aria-hidden="true"></span>
             <span class="tr-about__index">03</span>
             <p>{% blocktranslate trimmed %}<strong>Official and transparent service:</strong> We are proud to be a fully legal business in Georgia. When you buy a tennis racket in Tbilisi from us, you receive an official fiscal receipt. We stand against grey imports, ensuring that every product is authentic and covered by our fair-play return policy.{% endblocktranslate %}</p>
+            </div>
           </div>
         </article>
-        <article class="tr-about__card">
-          <div class="tr-about__media">
-            <img src="{% static 'assets/img/story/about-preorder.jpg' %}" alt="{% trans 'A player with a racket and two tennis balls' %}">
-          </div>
+        <article class="tr-about__card tr-about__card--br">
+          <img class="tr-about__photo" src="{% static 'assets/img/story/about-shoes.jpg' %}" alt="{% trans 'Tennis shoes off the clay' %}">
           <div class="tr-about__body">
+            <div class="tr-about__copy">
+            <span class="tr-about__cut" aria-hidden="true"></span>
             <span class="tr-about__index">04</span>
-            <p>{% blocktranslate trimmed %}<strong>Global pre-orders, local delivery:</strong> Cannot find a specific grip size or a limited-edition frame in Tbilisi? Our global pre-order service connects you to the best warehouses in the US and Europe. We handle the logistics, customs, and paperwork, and bring it to your door in Tbilisi. Delivery there is free from 30₾, and 10₾ on smaller orders.{% endblocktranslate %}</p>
+            <p>{% blocktranslate trimmed %}<strong>The best tennis shoes and apparel in Georgia:</strong> Movement is the soul of tennis. That is why we offer specialized tennis footwear designed for both hard and clay courts. Our size guides and personal consultations help you find the perfect fit to prevent injury and maximize your lateral speed.{% endblocktranslate %}</p>
+            </div>
           </div>
         </article>
+        <img class="tr-about__gem" src="{% static 'assets/img/story/close-get-a-grip.png' %}" alt="">
       </div>
 
       <div class="tr-about__join">
