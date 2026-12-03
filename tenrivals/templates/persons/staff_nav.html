@@ -21,7 +21,6 @@
         <a href="{% url 'administration:staff_stock_stats' %}" class="sidenav-link {% if staff_nav_active == 'stock_stats' %}is-active{% endif %}">Stock stats</a>
         <a href="{% url 'administration:staff_stock_stack' %}" class="sidenav-link {% if staff_nav_active == 'stock_stack' %}is-active{% endif %}">Shelf stack</a>
         <a href="{% url 'administration:staff_stock_arrival_dates' %}" class="sidenav-link {% if staff_nav_active == 'stock_dates' %}is-active{% endif %}">Arrival dates</a>
-        <a href="{% url 'administration:staff_collections' %}" class="sidenav-link {% if staff_nav_active == 'collections' %}is-active{% endif %}">Collections</a>
       </div>
     </div>
 
@@ -98,6 +97,7 @@
       </button>
       <div class="sidenav-collapse" id="staff-nav-marketing" hidden>
         <a href="{% url 'administration:staff_home_banners' %}" class="sidenav-link {% if staff_nav_active == 'banners' %}is-active{% endif %}">Shop home</a>
+        <a href="{% url 'administration:staff_collections' %}" class="sidenav-link {% if staff_nav_active == 'collections' %}is-active{% endif %}">Collections</a>
         <a href="{% url 'administration:staff_blog_posts' %}" class="sidenav-link {% if staff_nav_active == 'blog' %}is-active{% endif %}">Blog</a>
         <a href="{% url 'administration:staff_promo_codes' %}" class="sidenav-link {% if staff_nav_active == 'promo_codes' %}is-active{% endif %}">Promo codes</a>
       </div>
