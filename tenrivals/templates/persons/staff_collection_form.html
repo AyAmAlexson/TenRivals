@@ -6,6 +6,7 @@
 <style>
   .form-control,.form-textarea{width:100%;padding:10px 12px;border:1px solid var(--line);font-size:14px;font-family:inherit}
   .form-textarea{min-height:120px;resize:vertical}
+  .form-textarea--short{min-height:72px}
   .form-control:focus,.form-textarea:focus{outline:none;border-color:var(--accent)}
   .group-card{border:1px solid var(--line);background:#fff;padding:18px;margin-top:14px}
   .group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
@@ -36,11 +37,21 @@
     <div class="form-group">
       <label for="id_banner_image">Collection hero banner (optional)</label>
       <input id="id_banner_image" name="banner_image" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml">
-      <p class="page-meta" style="margin:8px 0 0">Raster: 1600x560 px (or SVG).</p>
+      <p class="page-meta" style="margin:8px 0 0">Photo only, no text in the file. Raster: 1600x560 px (or SVG).</p>
       {% if collection and collection.banner_image %}
       <a href="{{ collection.banner_image.url }}" target="_blank" rel="noopener"><img src="{{ collection.banner_image.url }}" alt="{{ collection.title }}" class="group-image"></a>
       <label class="check-row" style="margin-top:8px"><input type="checkbox" name="remove_banner" value="1"> Remove current banner</label>
       {% endif %}
+    </div>
+    <div class="form-group">
+      <label for="id_hero_heading">Hero heading</label>
+      <textarea id="id_hero_heading" name="hero_heading" class="form-textarea form-textarea--short" maxlength="240">{{ collection.hero_heading|default:'' }}</textarea>
+      <p class="page-meta" style="margin:8px 0 0">Bold uppercase line on the banner. Use a line break for a second line. Leave empty to hide.</p>
+    </div>
+    <div class="form-group">
+      <label for="id_hero_subheading">Hero subheading</label>
+      <textarea id="id_hero_subheading" name="hero_subheading" class="form-textarea form-textarea--short" maxlength="400">{{ collection.hero_subheading|default:'' }}</textarea>
+      <p class="page-meta" style="margin:8px 0 0">Lighter line under the heading, in sentence case. Leave empty to hide.</p>
     </div>
     <div class="form-group">
       <label for="id_description">Collection intro text (optional)</label>

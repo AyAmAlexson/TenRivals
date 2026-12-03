@@ -17,8 +17,37 @@
 {% block extra_css %}
   :root{ --collection-copy-max:820px; }
   .collection-hero{margin:0 0 28px;border:1px solid var(--line);background:#fff;overflow:hidden}
-  .collection-hero__media{aspect-ratio:16/6;background:#f8fafc}
+  .collection-hero__media{position:relative;aspect-ratio:16/6;background:#f8fafc}
   .collection-hero__media img{width:100%;height:100%;object-fit:cover}
+  .collection-hero__media--overlay img{position:absolute;inset:0}
+  .collection-hero__scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg, rgba(16,8,6,.58) 0%, rgba(16,8,6,.22) 42%, rgba(16,8,6,0) 68%);
+  }
+  .collection-hero__copy{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(16px,3vw,36px) 42% clamp(16px,3vw,36px) clamp(20px,4.5vw,56px);
+    color:#fff;
+  }
+  .collection-hero__heading{
+    margin:0;
+    font-size:clamp(28px,4.4vw,56px);
+    line-height:.95;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    text-shadow:0 2px 18px rgba(0,0,0,.28);
+  }
+  .collection-hero__sub{
+    margin:clamp(10px,1.6vw,16px) 0 0;
+    max-width:20em;
+    font-size:clamp(14px,1.45vw,18px);
+    line-height:1.35;
+    font-weight:400;
+    text-transform:none;
+    color:rgba(255,255,255,.94);
+  }
   .collection-hero__body{padding:24px 24px 22px}
   .collection-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;max-width:var(--collection-copy-max)}
   .collection-title{font-size:clamp(20px,2.55vw,28px);line-height:1.1;margin:0 0 12px;max-width:var(--collection-copy-max);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
@@ -101,15 +130,30 @@
   .collection-empty{padding:18px;border:1px solid var(--line);background:#fff;color:var(--muted)}
   .all-products-title{margin:0 0 10px;font-size:22px;max-width:var(--collection-copy-max)}
   @media(max-width:860px){.group-intro{grid-template-columns:1fr}.group-media{max-width:340px}}
+  @media(max-width:720px){
+    .collection-hero__media--overlay{aspect-ratio:16/9}
+    .collection-hero__copy{padding:16px 18% 16px 16px}
+    .collection-hero__heading{font-size:clamp(24px,7.2vw,36px)}
+    .collection-hero__sub{font-size:14px}
+  }
 {% endblock %}
 {% block content %}
   <a class="back-to-blog" href="{% shop_url 'shop:stock' %}">← Back to in stock</a>
 
   <section class="collection-hero">
     {% if collection.banner_image %}
-    <div class="collection-hero__media">
+    <div class="collection-hero__media{% if collection.hero_heading or collection.hero_subheading %} collection-hero__media--overlay{% endif %}">
       {% image_rendition collection.banner_image 1280 as pic %}
+      {% if collection.hero_heading or collection.hero_subheading %}
+      {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 100vw, 900px" alt="" fetchpriority="high" %}
+      <div class="collection-hero__scrim" aria-hidden="true"></div>
+      <div class="collection-hero__copy">
+        {% if collection.hero_heading %}<p class="collection-hero__heading">{{ collection.hero_heading|linebreaksbr }}</p>{% endif %}
+        {% if collection.hero_subheading %}<p class="collection-hero__sub">{{ collection.hero_subheading|linebreaksbr }}</p>{% endif %}
+      </div>
+      {% else %}
       {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 100vw, 900px" alt=collection.title fetchpriority="high" %}
+      {% endif %}
     </div>
     {% endif %}
     <div class="collection-hero__body">

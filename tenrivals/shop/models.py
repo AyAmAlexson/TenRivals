@@ -657,8 +657,23 @@ class ProductCollection(models.Model):
             ),
         ],
         help_text=_(
-            'Raster (PNG/JPEG/WebP) or SVG. Recommended raster size: 1600x560 px '
-            '(wide banner). SVG keeps text sharp at any width.'
+            'Photo only — do not bake text into the file. Heading and subheading '
+            'are drawn on top. Raster (PNG/JPEG/WebP) or SVG. Recommended raster '
+            'size: 1600x560 px (wide banner).'
+        ),
+    )
+    hero_heading = models.TextField(
+        blank=True,
+        help_text=_(
+            'Bold heading over the banner. A line break starts a second line. '
+            'Shown in uppercase. Leave empty to hide.'
+        ),
+    )
+    hero_subheading = models.TextField(
+        blank=True,
+        help_text=_(
+            'Lighter line under the hero heading, in sentence case. '
+            'Leave empty to hide.'
         ),
     )
     description = models.TextField(blank=True)

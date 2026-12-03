@@ -1908,6 +1908,8 @@ def staff_collection_edit(request, collection_id=None):
         title = (request.POST.get("title") or "").strip()[:160]
         raw_slug = (request.POST.get("slug") or "").strip()[:180]
         description = (request.POST.get("description") or "").strip()
+        hero_heading = (request.POST.get("hero_heading") or "").strip()[:240]
+        hero_subheading = (request.POST.get("hero_subheading") or "").strip()[:400]
         if not title:
             messages.error(request, "Collection title is required.")
             return redirect(
@@ -1926,6 +1928,8 @@ def staff_collection_edit(request, collection_id=None):
                 title=title,
                 slug=slug,
                 description=description,
+                hero_heading=hero_heading,
+                hero_subheading=hero_subheading,
                 is_archived=request.POST.get("is_archived") == "1",
                 banner_image=request.FILES.get("banner_image"),
             )
@@ -1933,6 +1937,8 @@ def staff_collection_edit(request, collection_id=None):
             target.title = title
             target.slug = slug
             target.description = description
+            target.hero_heading = hero_heading
+            target.hero_subheading = hero_subheading
             target.is_archived = request.POST.get("is_archived") == "1"
             new_banner = request.FILES.get("banner_image")
             if request.POST.get("remove_banner") == "1" and target.banner_image:
@@ -2061,7 +2067,8 @@ def staff_collection_edit(request, collection_id=None):
             "max_groups": max_groups,
             "staff_nav_active": "collections",
             "page_heading": "Edit collection" if target else "New collection",
-            "page_note": "Banner: raster 1600x560 px or SVG for sharp text. "
+            "page_note": "Banner is a photo without text (raster 1600x560 px or SVG). "
+            "Heading and subheading are drawn on top of the image. "
             "Add/remove products here without affecting the product database.",
         },
     )
