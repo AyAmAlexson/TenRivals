@@ -167,3 +167,6 @@ tenrivals/media/
 *.pem
 *_export.csv
 tenrivals/customers_export.csv
+
+# Production image rollback copies
+backups/
