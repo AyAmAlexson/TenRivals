@@ -14,7 +14,8 @@
   <style>
     :root{--accent:#B20009;--accent-dark:#8E0007;--ink:#1a1a1a;--muted:#64748b;--line:#e5e7eb;--bg:#fff}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Saira',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    html,body{overflow-x:clip;max-width:100%}
+    body{font-family:'Saira',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
     a{text-decoration:none;color:inherit}
     .page{width:100%;max-width:400px}
     .success-logo{height:110px;display:block;margin:0 auto 22px;transform:rotate(-30deg)}
@@ -38,13 +39,18 @@
     .success-kpi__value{font-size:24px;font-weight:800;line-height:1.05}
     .success-card{border:1px solid var(--line);padding:14px 12px;background:#fff;margin-top:12px;width:100%}
     .success-card h2{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-    .success-card p{font-size:15px;line-height:1.55;margin:0 0 10px}
+    .success-card p{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere}
     .success-card p:last-child{margin-bottom:0}
+    .success-card strong{overflow-wrap:anywhere}
     .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+    .actions .btn{min-height:48px}
     @media(max-width:420px){
+      .success-logo{height:84px;margin-bottom:16px}
       .success-title{font-size:20px}
       .success-sub{font-size:15px}
-      .success-kpi__value{font-size:22px}
+      .success-kpi__value{font-size:20px}
+      .success-kpis{gap:8px}
+      .actions,.actions .btn{width:100%}
     }
   </style>
   {% include 'includes/ga4_purchase.html' %}

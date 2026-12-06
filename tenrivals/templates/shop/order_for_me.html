@@ -57,7 +57,7 @@
   .ofm-agree a{color:var(--accent)}
   .ofm-actions{display:flex; justify-content:flex-start; margin-top:12px}
   .ofm-errors{margin-bottom:12px}
-  .ofm-errors .alert{margin-bottom:8px}
+  .ofm-errors .alert{margin:0 0 8px;padding:12px 14px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
   .ofm-modal{position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; z-index:12060; padding:16px}
   .ofm-modal.is-open{display:flex}
   .ofm-modal__card{width:min(520px,100%); background:#fff; border:1px solid var(--line); padding:20px}
@@ -74,10 +74,19 @@
     .ofm-glance__label{max-width:none}
   }
   @media(max-width:760px){
-    .ofm-page{margin:0 -20px; padding:24px 20px 44px}
+    .ofm-page{margin:0 -16px; padding:20px 16px 40px}
     .ofm-grid{grid-template-columns:1fr}
-    .ofm-item{grid-template-columns:1fr; gap:6px}
-    .ofm-item button{width:40px; height:34px}
+    .ofm-input,.ofm-select,.ofm-textarea{font-size:16px;min-height:48px}
+    .ofm-textarea{min-height:96px}
+    .ofm-item{grid-template-columns:1fr 1fr}
+    .ofm-item > div{grid-column:1 / -1}
+    .ofm-item button{width:100%; height:44px}
+    .ofm-radios{flex-direction:column;align-items:flex-start;gap:10px}
+    .ofm-radios label{align-items:flex-start;line-height:1.4}
+    .ofm-actions .btn,.ofm-modal__actions{width:100%}
+    .ofm-actions .btn,.ofm-modal__actions .btn{width:100%;min-height:48px;justify-content:center}
+    .ofm-modal__actions{flex-direction:column}
+    .ofm-agree{overflow-wrap:anywhere}
   }
 {% endblock %}
 {% block content %}

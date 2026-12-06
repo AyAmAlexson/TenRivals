@@ -1,0 +1,17 @@
+    html,body{overflow-x:clip;max-width:100%}
+    .auth-header{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
+    .auth-header img{max-width:min(210px, 70vw);width:auto;height:36px}
+    .auth-card,.auth-card p,.auth-error,.field-error,.subtitle{overflow-wrap:anywhere}
+    @media(max-width:640px){
+      .auth-wrap{align-items:flex-start;justify-content:flex-start;padding:24px 16px calc(28px + env(safe-area-inset-bottom))}
+      .auth-card h1{font-size:20px;line-height:1.15}
+      .field input,
+      .field input[type="email"],
+      .field input[type="text"],
+      .field input[type="tel"],
+      .field input[type="password"]{font-size:16px;min-height:48px}
+      .actions{flex-direction:column-reverse;align-items:stretch;gap:14px}
+      .btn-submit{width:100%;min-height:48px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+      .check-row{overflow-wrap:anywhere}
+      .auth-footer-text{line-height:1.5}
+    }

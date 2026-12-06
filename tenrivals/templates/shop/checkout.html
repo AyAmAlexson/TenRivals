@@ -18,26 +18,32 @@
     body{font-family:'Saira',system-ui,sans-serif;color:var(--ink)}
     a{text-decoration:none;color:inherit}
     .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    html,body{overflow-x:clip;max-width:100%}
     img{display:block;max-width:100%}
     {% include 'shop/includes/shop_public_header_styles.html' %}
     .checkout{padding:26px 0 64px}
-    .grid{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;min-width:0}
     @media(max-width:980px){.grid{grid-template-columns:1fr}}
-    .card{border:1px solid var(--line);padding:18px 16px;margin-bottom:14px;background:#fff;box-shadow:none}
+    .card{display:block;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:0;padding:18px 16px;margin-bottom:14px;background:#fff;box-shadow:none;overflow-wrap:anywhere}
     .card h2{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;width:100%;max-width:100%}
+    .row > *{width:auto;max-width:100%;min-width:0;margin:0;padding:0;flex:initial}
     @media(max-width:640px){.row{grid-template-columns:1fr}}
     label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-    input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);font-family:inherit;font-size:14px}
+    input,select,textarea{width:100%;max-width:100%;padding:10px 12px;border:1px solid var(--line);font-family:inherit;font-size:16px;min-height:48px}
     textarea{min-height:88px;resize:vertical}
     .radio{display:flex;align-items:flex-start;gap:10px;margin:8px 0}
-    .radio input{width:auto;margin-top:2px}
+    .radio input{width:auto;min-height:0;height:18px;margin-top:2px;flex:none}
     .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
     .btn:hover{background:var(--accent-dark)}
     .btn--outline{background:#fff;color:var(--accent);border:1px solid var(--accent)}
     .btn--outline:hover{background:var(--accent);color:#fff}
-    .flash{margin:0 0 10px;padding:10px 12px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:13px}
+    .flash{margin:0 0 10px;padding:12px 14px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+    .checkout-auth-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+    .checkout-mobile-bar{display:none}
+    .checkout-back{margin:0 0 14px}
+    .checkout-back a{color:var(--muted);font-size:13px;display:inline-flex;padding:6px 0}
     .summary-line{display:flex;justify-content:space-between;margin:8px 0;font-size:14px}
     .summary-line--grand{font-weight:800;font-size:16px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
     .checkout-item{display:flex;gap:10px;align-items:center;margin:10px 0}
@@ -61,7 +67,7 @@
       border:none;
       border-right:1px solid var(--line);
       font-family:inherit;
-      font-size:14px;
+      font-size:16px;
       border-radius:0;
     }
     .checkout-promo-form .btn{
@@ -78,6 +84,42 @@
     }
     .checkout-promo-form .btn--outline{border:none}
     .checkout-promo-form .btn--outline:hover{background:var(--accent);color:#fff}
+    @media(max-width:720px){
+      .container{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
+      .checkout{padding-top:16px}
+      .checkout--ready{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+      .grid{display:flex;flex-direction:column;gap:0}
+      .checkout-summary{order:-1}
+      .card{padding:16px 14px}
+      .checkout-step1-intro,.checkout-choice p{max-width:none}
+      .checkout-auth-actions{flex-direction:column;align-items:stretch}
+      .checkout-auth-actions .btn,.checkout-choice > .btn{width:100%;min-height:48px}
+      .checkout-confirm{display:none}
+      .checkout--ready .checkout-mobile-bar{
+        display:flex;
+        position:fixed;
+        left:0;
+        right:0;
+        bottom:0;
+        z-index:40;
+        align-items:center;
+        gap:12px;
+        padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+        background:#fff;
+        border-top:1px solid var(--line);
+        box-shadow:0 -10px 28px rgba(15,23,42,.1);
+      }
+      .checkout-mobile-bar__sum{display:flex;flex-direction:column;min-width:88px}
+      .checkout-mobile-bar__label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+      .checkout-mobile-bar__value{font-size:18px;font-weight:800;letter-spacing:0;line-height:1.1}
+      .checkout-mobile-bar .btn{flex:1;min-height:48px}
+      .radio{min-height:44px;align-items:center;padding:4px 0}
+      .summary-line{gap:12px}
+      .summary-line span:first-child{min-width:0}
+      .checkout-item{align-items:flex-start}
+      .checkout-item__meta{min-width:0;overflow-wrap:anywhere}
+      textarea{min-height:96px}
+    }
   </style>
   {% include 'includes/ga4_begin_checkout.html' %}
 </head>
@@ -85,8 +127,8 @@
 {% include 'includes/google_tag_manager_body.html' %}
 {% include 'shop/includes/shop_public_site_header.html' with search_channel='stock' %}
 
-<main class="container checkout">
-  <p style="margin-bottom:14px"><a href="{% shop_url 'shop:cart' %}" style="color:var(--muted);font-size:13px">← Back to cart</a></p>
+<main class="container checkout{% if checkout_is_authenticated or not show_auth_gate %} checkout--ready{% endif %}">
+  <p class="checkout-back"><a href="{% shop_url 'shop:cart' %}">← Back to cart</a></p>
   {% if user.is_authenticated %}
   <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Saved cart is kept for {{ saved_cart_ttl_days }} days since last activity.</p>
   {% endif %}
@@ -112,7 +154,7 @@
                 <input id="id_login_password" type="password" name="login_password" autocomplete="current-password">
               </div>
             </div>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+            <div class="checkout-auth-actions">
               <button class="btn btn--outline" type="submit" name="action" value="login">LOGIN</button>
               <a href="{% url 'account_signup' %}" style="font-size:13px;color:var(--muted)">No account? Register</a>
             </div>
@@ -183,14 +225,14 @@
           <label class="radio"><input type="radio" value="CARD" disabled> <span>Online card payment, coming soon</span></label>
         </section>
 
-        <section class="card">
+        <section class="card checkout-confirm">
           <h2>5. Confirm</h2>
-          <button class="btn" type="submit" name="action" value="submit_order" id="checkout-submit-btn">CHECKOUT</button>
+          <button class="btn" type="submit" name="action" value="submit_order" data-checkout-submit>CHECKOUT</button>
         </section>
         {% endif %}
       </div>
 
-      <aside class="card">
+      <aside class="card checkout-summary">
         <h2>Order summary</h2>
         <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--line)">
           <label for="id_checkout_promo" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Promo code</label>
@@ -216,6 +258,15 @@
         <div class="summary-line summary-line--grand"><span>Total</span><span>{{ checkout_total }} ₾</span></div>
       </aside>
     </div>
+    {% if checkout_is_authenticated or not show_auth_gate %}
+    <div class="checkout-mobile-bar">
+      <div class="checkout-mobile-bar__sum">
+        <span class="checkout-mobile-bar__label">Total</span>
+        <strong class="checkout-mobile-bar__value">{{ checkout_total }} ₾</strong>
+      </div>
+      <button class="btn" type="submit" name="action" value="submit_order" data-checkout-submit>CHECKOUT</button>
+    </div>
+    {% endif %}
   </form>
 </main>
 
@@ -231,19 +282,19 @@
   // submitters are omitted from the POST body in browsers).
   (function() {
     const form = document.querySelector('main.checkout form[method="post"]');
-    const btn = document.getElementById('checkout-submit-btn');
-    if (!form || !btn) return;
+    const buttons = form ? form.querySelectorAll('[data-checkout-submit]') : [];
+    if (!form || !buttons.length) return;
     form.addEventListener('submit', function(e) {
       const submitter = e.submitter || document.activeElement;
       const isCheckout =
-        submitter === btn ||
+        (submitter && submitter.hasAttribute && submitter.hasAttribute('data-checkout-submit')) ||
         (submitter && submitter.getAttribute && submitter.getAttribute('value') === 'submit_order');
       if (!isCheckout) return;
-      if (btn.dataset.submitting === '1') {
+      if (form.dataset.submitting === '1') {
         e.preventDefault();
         return;
       }
-      btn.dataset.submitting = '1';
+      form.dataset.submitting = '1';
       let hidden = form.querySelector('input[name="action"][data-checkout-guard="1"]');
       if (!hidden) {
         hidden = document.createElement('input');
@@ -253,8 +304,10 @@
         hidden.setAttribute('data-checkout-guard', '1');
         form.appendChild(hidden);
       }
-      btn.disabled = true;
-      btn.textContent = 'PLACING ORDER…';
+      buttons.forEach(function(btn) {
+        btn.disabled = true;
+        btn.textContent = 'PLACING ORDER…';
+      });
     });
   })();
 </script>
