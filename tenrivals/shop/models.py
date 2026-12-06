@@ -1044,6 +1044,19 @@ class StockReceipt(models.Model):
     def __str__(self):
         return f'Receipt #{self.pk}: {self.product_id} ×{self.quantity} @ {self.unit_landed_cost_gel} ₾'
 
+    @property
+    def stock_after(self) -> int:
+        """STOCK listing quantity after this receipt.
+
+        ``on_hand_before`` is the averaging basis recorded with the batch
+        (live listing qty when the form left it blank). When the batch was
+        added to stock, the new on-hand is that basis plus the batch qty.
+        """
+        base = int(self.on_hand_before or 0)
+        if self.stock_added:
+            return base + int(self.quantity)
+        return base
+
 
 class StockWriteOff(models.Model):
     """Staff removal of shelf stock that is not a sale.

@@ -111,8 +111,8 @@
             <th>Product</th>
             <th>Color</th>
             <th>Variant</th>
-            <th class="num">Qty</th>
-            <th>Stock</th>
+            <th class="num" title="Units received in this batch">Qty</th>
+            <th class="num" title="On-hand stock after this batch">Stock</th>
             <th class="num">Unit cost ₾</th>
             <th class="num">Avg before</th>
             <th class="num">Avg after</th>
@@ -127,8 +127,8 @@
             <td>{{ r.product.brand|default:"" }} {{ r.product.name }}</td>
             <td>{{ r.product.color|default:"—" }}</td>
             <td class="mono">{{ r.variant_label|default:"—" }}</td>
-          <td class="mono num">{{ r.quantity }}</td>
-          <td title="{% if r.stock_added %}Batch was added to the stock quantity{% else %}Cost update only, stock unchanged{% endif %}">{% if r.stock_added %}+{{ r.quantity }}{% else %}—{% endif %}</td>
+          <td class="mono num">{% if r.stock_added %}+{{ r.quantity }}{% else %}{{ r.quantity }}{% endif %}</td>
+          <td class="mono num" title="{% if r.stock_added %}On-hand after adding this batch{% else %}Cost update only, stock unchanged{% endif %}">{{ r.stock_after }}</td>
           <td class="mono num">{{ r.unit_landed_cost_gel }}</td>
           <td class="mono num">{{ r.landed_cost_before|default:"—" }}</td>
           <td class="mono num">{{ r.landed_cost_after }}</td>

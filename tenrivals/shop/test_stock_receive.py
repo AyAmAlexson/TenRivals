@@ -55,3 +55,47 @@ class StockReceiveIdempotencyTests(TestCase):
         self.assertEqual(listing.quantity, 2)
         self.product.refresh_from_db()
         self.assertEqual(self.product.landed_cost_gel, Decimal('30.17'))
+
+    def test_recent_receipts_split_added_qty_and_stock_after(self):
+        listing = ProductListing.objects.get(
+            product=self.product, channel=ProductListingChannel.STOCK
+        )
+        listing.quantity = 5
+        listing.save(update_fields=['quantity'])
+
+        response = self.client.post(self.url, self._payload('b' * 32))
+        self.assertEqual(response.status_code, 302)
+
+        receipt = StockReceipt.objects.get(product=self.product)
+        self.assertEqual(receipt.quantity, 2)
+        self.assertEqual(receipt.on_hand_before, 5)
+        self.assertTrue(receipt.stock_added)
+        self.assertEqual(receipt.stock_after, 7)
+
+        page = self.client.get(self.url)
+        self.assertContains(page, 'class="mono num">+2</td>')
+        self.assertContains(page, 'On-hand after adding this batch">7</td>')
+
+    def test_cost_only_receipt_keeps_stock_unchanged(self):
+        listing = ProductListing.objects.get(
+            product=self.product, channel=ProductListingChannel.STOCK
+        )
+        listing.quantity = 5
+        listing.save(update_fields=['quantity'])
+
+        payload = self._payload('c' * 32)
+        payload.pop('lines-0-add_to_stock')
+        payload['lines-0-on_hand'] = '5'
+        response = self.client.post(self.url, payload)
+        self.assertEqual(response.status_code, 302)
+
+        receipt = StockReceipt.objects.get(product=self.product)
+        self.assertFalse(receipt.stock_added)
+        self.assertEqual(receipt.stock_after, 5)
+        listing.refresh_from_db()
+        self.assertEqual(listing.quantity, 5)
+
+        page = self.client.get(self.url)
+        self.assertContains(page, 'class="mono num">2</td>')
+        self.assertContains(page, 'Cost update only, stock unchanged">5</td>')
+        self.assertNotContains(page, 'class="mono num">+2</td>')
