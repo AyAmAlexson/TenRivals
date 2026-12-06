@@ -111,7 +111,25 @@
     .pdp-buy{display:flex; flex-direction:column; min-height:100%}
     .pdp-buy-spacer{flex:1 1 auto; min-height:0}
     .pdp-brand{font-family:'Saira Condensed', 'Saira', sans-serif; font-size:17px; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px}
-    .pdp-title{font-size:clamp(17px,2.2vw,20px); margin:0 0 6px; line-height:1.2; font-weight:800; text-transform:uppercase; letter-spacing:.05em}
+    .pdp-gallery .pdp-title{
+      position:relative;
+      z-index:1;
+      margin:0 0 12px;
+      padding:0 8px;
+      text-align:center;
+      font-size:clamp(40px, 4.6vw, 68px);
+      font-weight:800;
+      line-height:.9;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+    .pdp-main-img.is-hero{
+      position:relative;
+      z-index:2;
+      margin-top:-142px;
+      background:transparent;
+    }
+    .pdp-main-img.is-hero img{object-position:center 30%}
     .pdp-color{font-size:14px; font-weight:400; color:#94a3b8; margin-bottom:20px; text-transform:none; line-height:1.45}
     .pdp-divider{border:none; border-top:1px solid var(--line); margin:0 0 20px}
     .pdp-prices{display:flex; align-items:baseline; gap:12px; margin-bottom:20px}
@@ -326,17 +344,20 @@
       .pdp-staff-edit,.pdp-brand,.pdp-title,.pdp-cell--gallery,.pdp-color,.pdp-price-note,.pdp-ask-row,.pdp-shipping,.pdp-cell--desc,.pdp-cell--specs,#pdp-cart-error{grid-column:1 / -1}
       .pdp-staff-edit{order:0;margin:0 0 4px}
       .pdp-brand{order:1;font-size:13px;letter-spacing:.14em;margin:0 0 2px}
-      .pdp-title{
-        order:2;
+      .pdp-cell--gallery{order:2}
+      .pdp-gallery .pdp-title{
         min-width:0;
-        font-family:'Saira SemiCondensed','Saira',sans-serif !important;
+        font-family:'Saira SemiCondensed','Saira',sans-serif;
         font-weight:800;
         text-transform:uppercase;
-        font-size:clamp(28px,8vw,36px);
-        line-height:1.02;
+        font-size:clamp(34px, 10vw, 52px);
+        line-height:.92;
         letter-spacing:.02em;
-        margin:0;
+        margin:8px 12px 8px;
+        text-align:center;
       }
+      .pdp-main-img.is-hero{margin-top:-104px}
+      .pdp-main-img.is-hero img{object-position:center 8%}
       .pdp-availability-row{
         order:4;
         grid-column:1;
@@ -370,10 +391,9 @@
       .pdp-grid:has(.pdp-variants) .pdp-availability-row{grid-column:1 / -1}
       .pdp-grid:has(.pdp-variants) .pdp-prices{order:6;margin-top:0;align-self:end}
       .pdp-cell--gallery{
-        order:8;
         padding:0;
         margin:2px -16px 0;
-        background:#f4f5f7;
+        background:transparent;
       }
       .pdp-main-img{
         max-width:100%;
@@ -604,7 +624,8 @@
     <div class="pdp-grid">
       <div class="pdp-cell pdp-cell--gallery">
       <div class="pdp-gallery">
-        <div class="pdp-main-img{% if pdp_gallery %} pdp-main-img--zoomable{% endif %}" id="pdp-main-wrap"{% if pdp_gallery %} role="button" tabindex="0" aria-label="View larger image"{% endif %}>
+        <h1 class="pdp-title">{{ product.name }}</h1>
+        <div class="pdp-main-img is-hero{% if pdp_gallery %} pdp-main-img--zoomable{% endif %}" id="pdp-main-wrap"{% if pdp_gallery %} role="button" tabindex="0" aria-label="View larger image"{% endif %}>
           {% if pdp_images %}
           {% image_rendition pdp_images.0 960 as pic %}
           {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 100vw, min(58vw, 640px)" alt=product.name img_id="pdp-main-img" fetchpriority="high" data_index=0 %}
@@ -631,7 +652,6 @@
         <p class="pdp-staff-edit" style="margin-bottom:10px"><a href="{% shop_url 'shop:product_edit' product.pk %}" class="btn btn--outline" style="padding:8px 16px;font-size:13px">Edit product</a></p>
         {% endif %}
         <div class="pdp-brand">{{ product.brand|default:"-" }}</div>
-        <h1 class="pdp-title">{{ product.name }}</h1>
         <div class="pdp-color">
           {% if product.color %}<div>{{ product.color }}</div>{% endif %}
           {% if product.short_description %}<div>{{ product.short_description }}</div>{% endif %}
@@ -957,6 +977,8 @@
           main.srcset = srcset;
           if (this.dataset.index) main.dataset.index = this.dataset.index;
         }
+        var stage = document.getElementById('pdp-main-wrap');
+        if (stage) stage.classList.toggle('is-hero', (this.dataset.index || '0') === '0');
         document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
         this.classList.add('active');
       });
