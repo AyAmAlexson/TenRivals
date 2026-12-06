@@ -141,7 +141,7 @@
 
     /* Variant selector */
     .pdp-variants{margin-bottom:24px}
-    .pdp-variants-label{font-size:13px; color:var(--muted); margin-bottom:8px}
+    .pdp-variants-label{font-size:13px; font-weight:400; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em}
     .pdp-variant-options{display:flex; gap:8px; flex-wrap:wrap}
     .pdp-variant-btn{padding:8px 18px; border:1px solid var(--line); background:#fff; cursor:pointer; font-family:inherit; font-size:13px; color:var(--ink); transition:border-color .15s}
     .pdp-variant-btn.active{border-color:var(--accent); color:var(--accent)}
@@ -355,20 +355,20 @@
         margin:6px 0 0;
       }
       .pdp-price{
-        font-size:clamp(28px,4.2vw,36px);
+        font-size:clamp(40px,9vw,56px);
         font-weight:800;
         letter-spacing:0;
         line-height:1;
         color:var(--accent);
         white-space:nowrap;
       }
-      .pdp-price-old{font-size:15px;white-space:nowrap}
+      .pdp-price-old{font-size:16px;white-space:nowrap}
       .pdp-variants{display:contents}
       .pdp-variants-label{order:5;grid-column:1 / -1;margin:10px 0 6px}
-      .pdp-variant-options{order:6;grid-column:1;min-width:0;align-self:center}
+      .pdp-variant-options{order:6;grid-column:1;min-width:0;align-self:end}
       .pdp-cart-hint{order:7;grid-column:1 / -1;margin:6px 0 0}
       .pdp-grid:has(.pdp-variants) .pdp-availability-row{grid-column:1 / -1}
-      .pdp-grid:has(.pdp-variants) .pdp-prices{order:6;margin-top:0}
+      .pdp-grid:has(.pdp-variants) .pdp-prices{order:6;margin-top:0;align-self:end}
       .pdp-cell--gallery{
         order:8;
         padding:0;
@@ -430,7 +430,7 @@
         bottom:0;
         z-index:80;
         display:grid;
-        grid-template-columns:96px minmax(0,1fr) 58px;
+        grid-template-columns:120px minmax(0,1fr) 58px;
         grid-template-areas:"size add cart";
         gap:8px;
         align-items:stretch;
@@ -475,18 +475,28 @@
         text-transform:uppercase;
         color:var(--muted);
       }
-      .pdp-size-toggle__v{
-        font-size:14px;
+      .pdp-size-select{
+        width:100%;
+        min-width:0;
+        height:22px;
+        margin:0;
+        padding:0 16px 0 0;
+        border:0;
+        border-radius:0;
+        background-color:transparent;
+        background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.2 6 6.2 11 1.2' fill='none' stroke='%231a1a1a' stroke-width='1.6'/></svg>");
+        background-repeat:no-repeat;
+        background-position:right center;
+        appearance:none;
+        font-family:inherit;
+        font-size:16px;
         font-weight:800;
         letter-spacing:.04em;
         text-transform:uppercase;
-        line-height:1.1;
-        max-width:100%;
-        overflow:hidden;
-        text-overflow:ellipsis;
-        white-space:nowrap;
+        color:var(--ink);
+        cursor:pointer;
       }
-      .pdp-purchase.is-size-open .pdp-size-toggle{border-color:var(--accent);color:var(--accent)}
+      .pdp-size-toggle.is-needed{border-color:var(--accent)}
       #pdp-add-cart{
         grid-area:add;
         width:100%;
@@ -690,28 +700,26 @@
           <button type="button" class="pdp-purchase__scrim" id="pdp-size-scrim" aria-label="Close size list"></button>
           {% if pdp_requires_size_pick and pdp_variant_options %}
           <div class="pdp-variants" id="pdp-variants">
-            <div class="pdp-variants-label">
-              {% if product.type == 'RACKET' %}SELECT GRIP SIZE
-              {% elif product.type == 'STRINGS' %}SELECT GAUGE
-              {% else %}SELECT SIZE{% endif %}
-            </div>
+            <div class="pdp-variants-label" id="pdp-size-label" role="status">SELECT SIZE TO ADD TO CART</div>
             <div class="pdp-variant-options" id="pdp-variant-btns" role="radiogroup" aria-label="{% if product.type == 'RACKET' %}Grip size{% elif product.type == 'STRINGS' %}Gauge{% else %}Size{% endif %}">
               {% for opt in pdp_variant_options %}
               <button type="button" class="pdp-variant-btn" data-variant="{{ opt.label }}" data-max-qty="{{ opt.qty }}" aria-pressed="false">{{ opt.label }}</button>
               {% endfor %}
             </div>
-            <p class="pdp-cart-hint" id="pdp-size-hint" role="status">
-              {% if product.type == 'STRINGS' %}Select a gauge to add to cart.{% else %}Select a size to add to cart.{% endif %}
-            </p>
           </div>
           {% endif %}
           <div id="pdp-cart-error" class="pdp-cart-error" role="alert" hidden></div>
           <div class="pdp-purchase__bar">
             {% if pdp_requires_size_pick and pdp_variant_options %}
-            <button type="button" class="pdp-size-toggle" id="pdp-size-toggle" aria-expanded="false" aria-controls="pdp-variants">
+            <label class="pdp-size-toggle" id="pdp-size-toggle">
               <span class="pdp-size-toggle__k">{% if product.type == 'RACKET' %}Grip{% elif product.type == 'STRINGS' %}Gauge{% else %}Size{% endif %}</span>
-              <span class="pdp-size-toggle__v" id="pdp-size-toggle-val">Select</span>
-            </button>
+              <select class="pdp-size-select" id="pdp-size-select" aria-label="{% if product.type == 'RACKET' %}Grip size{% elif product.type == 'STRINGS' %}Gauge{% else %}Size{% endif %}">
+                <option value="">Select</option>
+                {% for opt in pdp_variant_options %}
+                <option value="{{ opt.label }}">{{ opt.label }}</option>
+                {% endfor %}
+              </select>
+            </label>
             {% endif %}
             <div
               class="pdp-add-row"
@@ -1039,7 +1047,7 @@
       const listingQty = parseInt(bundle.getAttribute('data-listing-qty'), 10) || 0;
       const variantLabelWord = bundle.getAttribute('data-variant-label') || 'Size';
       const variantBtns = document.querySelectorAll('#pdp-variant-btns .pdp-variant-btn');
-      const hint = document.getElementById('pdp-size-hint');
+      const sizeLabel = document.getElementById('pdp-size-label');
       const errEl = document.getElementById('pdp-cart-error');
       const addBtn = document.getElementById('pdp-add-cart');
       const qtyVal = document.getElementById('pdp-qty-val');
@@ -1049,16 +1057,47 @@
       const modalText = document.getElementById('pdp-cart-modal-text');
       const purchase = document.getElementById('pdp-purchase');
       const sizeToggle = document.getElementById('pdp-size-toggle');
-      const sizeVal = document.getElementById('pdp-size-toggle-val');
+      const sizeSelect = document.getElementById('pdp-size-select');
       const sizeScrim = document.getElementById('pdp-size-scrim');
       let selectedVariant = '';
       let selectedMax = listingQty;
       let qty = 1;
 
       function setSizeOpen(open) {
-        if (!purchase || !sizeToggle) return;
+        if (!purchase) return;
         purchase.classList.toggle('is-size-open', open);
-        sizeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function clearSizeNeeded() {
+        const list = document.getElementById('pdp-variants');
+        if (list) list.classList.remove('is-needed');
+        if (sizeToggle) sizeToggle.classList.remove('is-needed');
+      }
+      function applyVariant(label) {
+        let matched = null;
+        variantBtns.forEach(function(b) {
+          const on = (b.getAttribute('data-variant') || '') === label && label !== '';
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (on) matched = b;
+        });
+        if (sizeSelect && sizeSelect.value !== (label || '')) sizeSelect.value = label || '';
+        if (!matched) {
+          selectedVariant = '';
+          selectedMax = listingQty;
+          setAddReady(false);
+          syncSizeLabel();
+          syncQtyControls();
+          return;
+        }
+        selectedVariant = label;
+        selectedMax = parseInt(matched.getAttribute('data-max-qty'), 10) || 0;
+        if (qty > selectedMax) qty = Math.max(1, selectedMax);
+        setAddReady(true);
+        syncSizeLabel();
+        clearErr();
+        clearSizeNeeded();
+        syncQtyControls();
+        setSizeOpen(false);
       }
       function setAddReady(ready) {
         if (!addBtn) return;
@@ -1084,6 +1123,11 @@
         return Math.max(1, listingQty);
       }
 
+      function syncSizeLabel() {
+        if (!sizeLabel) return;
+        sizeLabel.textContent = selectedVariant ? 'SELECT SIZE' : 'SELECT SIZE TO ADD TO CART';
+      }
+
       function syncQtyControls() {
         const maxQ = currentMaxQty();
         if (qtyVal) qtyVal.textContent = String(qty);
@@ -1093,41 +1137,23 @@
 
       variantBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
-          variantBtns.forEach(function(b) {
-            b.classList.remove('is-selected');
-            b.setAttribute('aria-pressed', 'false');
-          });
-          btn.classList.add('is-selected');
-          btn.setAttribute('aria-pressed', 'true');
-          selectedVariant = btn.getAttribute('data-variant') || '';
-          selectedMax = parseInt(btn.getAttribute('data-max-qty'), 10) || 0;
-          if (qty > selectedMax) qty = Math.max(1, selectedMax);
-          setAddReady(true);
-          if (sizeVal) sizeVal.textContent = selectedVariant || 'Select';
-          if (hint) hint.textContent = '';
-          clearErr();
-          syncQtyControls();
-          setSizeOpen(false);
-          if (purchase) {
-            const list = document.getElementById('pdp-variants');
-            if (list) list.classList.remove('is-needed');
-          }
+          applyVariant(btn.getAttribute('data-variant') || '');
         });
       });
+      if (sizeSelect) {
+        sizeSelect.addEventListener('change', function() {
+          applyVariant(sizeSelect.value);
+        });
+      }
       function focusSizeList() {
         const list = document.getElementById('pdp-variants');
-        if (!list) return;
-        list.classList.add('is-needed');
-        list.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      if (sizeToggle) {
-        sizeToggle.addEventListener('click', function() {
-          if (window.matchMedia('(max-width: 1024px)').matches) {
-            focusSizeList();
-            return;
-          }
-          setSizeOpen(!(purchase && purchase.classList.contains('is-size-open')));
-        });
+        if (list) list.classList.add('is-needed');
+        if (sizeToggle) sizeToggle.classList.add('is-needed');
+        if (sizeSelect && window.matchMedia('(max-width: 1024px)').matches) {
+          sizeSelect.focus();
+          return;
+        }
+        if (list) list.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       if (sizeScrim) sizeScrim.addEventListener('click', function() { setSizeOpen(false); });
 
@@ -1148,7 +1174,6 @@
       if (addBtn) addBtn.addEventListener('click', function() {
         clearErr();
         if (requiresSize && !selectedVariant) {
-          if (hint) hint.textContent = 'Select a variant before adding to cart.';
           if (window.matchMedia('(max-width: 1024px)').matches) focusSizeList();
           else setSizeOpen(true);
           return;
