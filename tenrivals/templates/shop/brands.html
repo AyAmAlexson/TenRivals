@@ -2,7 +2,7 @@
 {% load catalog_tags %}
 {% load static %}
 {% load l10n %}
-{% block title %}All our brands | Tenrivals{% endblock %}
+{% block title %}{{ seo_page_title|default:"Tennis Brands | Tenrivals" }}{% endblock %}
 {% block extra_css %}
 {{ block.super }}
     .brands-all-hero{margin-bottom:8px}

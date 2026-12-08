@@ -1,4 +1,16 @@
 {% extends 'shop/base_marketing.html' %}
+{% block title %}{% if seo_page_title %}{{ seo_page_title }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block extra_head %}
+{% if seo_meta_description %}
+<meta name="description" content="{{ seo_meta_description }}">
+{% endif %}
+{% if seo_canonical_url %}
+<link rel="canonical" href="{{ seo_canonical_url }}">
+{% endif %}
+{% if schema_org_json %}
+<script type="application/ld+json">{{ schema_org_json|safe }}</script>
+{% endif %}
+{% endblock %}
 {% block extra_css %}
     {{ block.super }}
     /* Stay inside .container padding — negative margins broke alignment at 1024px (24px) vs 32px and caused horizontal scroll on phones. */

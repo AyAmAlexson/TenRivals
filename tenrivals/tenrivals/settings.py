@@ -68,8 +68,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
+    # One hop to https://apex, including www and plain http, before SecurityMiddleware.
     'tenrivals.canonical_host_middleware.CanonicalHostMiddleware',
+    'django.middleware.security.SecurityMiddleware',
     # Reject crawl/filter spam before session/auth work (keeps dyno alive under bot floods).
     'shop.middleware.AbuseShieldMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

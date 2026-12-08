@@ -642,7 +642,7 @@
     <div class="tr-wrap tr-who__grid">
       <div class="tr-skew">
         <div class="tr-skew__block" aria-hidden="true"></div>
-        <img class="tr-skew__photo" src="{% static 'assets/img/story/who-get-a-grip.png' %}" alt="{% trans 'A player tying tennis shoes on a clay court' %}">
+        <img class="tr-skew__photo" src="{% static 'assets/img/story/who-get-a-grip.webp' %}" width="540" height="675" alt="{% trans 'A player tying tennis shoes on a clay court' %}" loading="lazy" decoding="async">
         <div class="tr-skew__cap">
           <strong>{% trans "Online-first" %}</strong>
           <span>{% trans "So the price stays honest and the delivery stays fast." %}</span>
@@ -751,7 +751,7 @@
       <article class="tr-split{% if forloop.counter|divisibleby:2 %} tr-split--flip{% endif %}{% if not collection.banner_image %} tr-split--text{% endif %}">
         {% if collection.banner_image %}
         <div class="tr-split__media">
-          {% image_rendition collection.banner_image 960 as pic %}
+          {% image_rendition collection.banner_image 960 1 as pic %}
           {% if forloop.first %}
           {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 100vw, 560px" alt=collection.title fetchpriority="low" %}
           {% else %}
@@ -786,7 +786,7 @@
               <a class="story-card" href="{% shop_url 'shop:blog_post' slug=post.slug %}">
                 {% if post.teaser_image %}
                 <div class="story-card__media">
-                  {% image_rendition post.teaser_image 640 as pic %}
+                  {% image_rendition post.teaser_image 640 1 as pic %}
                   {% include 'shop/includes/responsive_img.html' with sizes="(max-width:640px) 78vw, 320px" alt=post.title loading="lazy" fetchpriority="low" %}
                 </div>
                 {% else %}
@@ -814,7 +814,7 @@
 
   <div class="tr-story tr-story--home">
   <section class="tr-quote" aria-label="{% trans 'What we believe' %}">
-    <img class="tr-quote__photo" src="{% static 'assets/img/illustrations/ball_on_court_3.png' %}" alt="">
+    <img class="tr-quote__photo" src="{% static 'assets/img/illustrations/ball_on_court_3_960.webp' %}" srcset="{% static 'assets/img/illustrations/ball_on_court_3_960.webp' %} 960w, {% static 'assets/img/illustrations/ball_on_court_3.webp' %} 1536w" sizes="100vw" width="1536" height="1024" alt="" loading="lazy" decoding="async">
     <div class="tr-quote__scrim" aria-hidden="true"></div>
     <div class="tr-wrap">
       <figure class="tr-quote__inner">

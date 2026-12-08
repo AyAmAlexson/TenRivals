@@ -1,10 +1,11 @@
 {% extends 'shop/base_marketing.html' %}
 {% load catalog_tags %}
 {% block shop_social_meta %}
-{% include 'includes/shop_og_meta.html' with og_title="Blog | Tenrivals" og_description="Guides, gear notes, and updates from Tenrivals in Tbilisi, Georgia." og_url=seo_canonical_url %}
+<meta name="description" content="{{ seo_meta_description }}">
+{% include 'includes/shop_og_meta.html' with og_title=seo_page_title og_description=seo_meta_description og_url=seo_canonical_url %}
 <link rel="canonical" href="{{ seo_canonical_url }}">
 {% endblock %}
-{% block title %}Blog | Tenrivals{% endblock %}
+{% block title %}{{ seo_page_title }}{% endblock %}
 {% block extra_css %}
     .marketing-main{padding:0}
     .footer{margin-top:0}
@@ -27,7 +28,7 @@
   <a class="blog-card" href="{% shop_url 'shop:blog_post' slug=post.slug %}">
     <div class="blog-card__media">
       {% if post.teaser_image %}
-      {% image_rendition post.teaser_image 640 as pic %}
+      {% image_rendition post.teaser_image 640 1 as pic %}
       {% if forloop.counter0 < 4 %}
       {% include 'shop/includes/responsive_img.html' with sizes="(max-width:1100px) 50vw, 33vw" alt="" fetchpriority="low" %}
       {% else %}

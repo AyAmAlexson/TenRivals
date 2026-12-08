@@ -1,18 +1,11 @@
 {% extends 'shop/info/layout.html' %}
 {% load catalog_tags %}
-{% block title %}{{ seo_page_title }}{% endblock %}
-{% block extra_head %}
-{{ block.super }}
-{% if seo_meta_description %}
-<meta name="description" content="{{ seo_meta_description }}">
-{% endif %}
-{% if schema_org_json %}
-<script type="application/ld+json">{{ schema_org_json|safe }}</script>
-{% endif %}
-{% endblock %}
 {% block info_main %}
 <header class="info-hero">
   <h1 class="info-hero__h1">How to choose tennis racket weight in Tbilisi</h1>
+  {% if seo_date_published %}
+  <p class="article-meta"><time datetime="{{ seo_date_published }}">{{ seo_date_published }}</time>{% if seo_date_modified and seo_date_modified != seo_date_published %} · updated <time datetime="{{ seo_date_modified }}">{{ seo_date_modified }}</time>{% endif %}</p>
+  {% endif %}
   <p class="info-hero__lead">
     A short, practical guide for club players in Tbilisi and Georgia: how racket mass relates to
     power, control, and arm comfort, and how Tenrivals can help you try models we keep in stock or

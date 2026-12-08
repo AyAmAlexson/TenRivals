@@ -447,13 +447,11 @@ def index(request):
             'home_category_cards': _home_category_cards(site_loc),
             'featured_stock_brands': FEATURED_STOCK_BRANDS,
             'seo_page_title': _(
-                'Tenrivals | Tennis rackets, shoes & strings | Tbilisi, Georgia'
+                'Tennis Shop in Tbilisi | Tennis Rivals'
             ),
             'seo_meta_description': _(
-                'Buy tennis equipment in Tbilisi, Georgia: in-stock Wilson, HEAD, Babolat, '
-                'Prince; preorder from the EU and USA with official import. Free Tbilisi '
-                'delivery from 30 GEL, 10 GEL below that, shipping across Georgia. '
-                'Tenrivals online store.'
+                'In-stock tennis rackets, shoes, and strings in Tbilisi. '
+                'Free delivery from 30 GEL at Tenrivals.'
             ),
             'seo_canonical_url': absolute_public_shop_url(request, home_path),
             'schema_org_json': json.dumps(site_organization_json_ld(request)),
@@ -489,10 +487,20 @@ def company_story(request):
 
 
 def brands(request):
+    from .seo_catalog import absolute_public_shop_url
+
+    path = shop_reverse('shop:brands', site_locale=getattr(request, 'site_locale', None))
     return render(
         request,
         'shop/brands.html',
-        {'featured_stock_brands': FEATURED_STOCK_BRANDS},
+        {
+            'featured_stock_brands': FEATURED_STOCK_BRANDS,
+            'seo_page_title': 'Tennis Brands | Tenrivals',
+            'seo_meta_description': (
+                'Wilson, HEAD, Babolat, Yonex, and other tennis brands in stock at Tenrivals in Tbilisi.'
+            ),
+            'seo_canonical_url': absolute_public_shop_url(request, path),
+        },
     )
 
 
@@ -543,6 +551,7 @@ def product_detail(request, pk):
         pdp_product_json_ld,
         pdp_seo_title,
         site_organization_json_ld,
+        type_code_to_slug,
     )
 
     price_ld = None
@@ -575,6 +584,7 @@ def product_detail(request, pk):
             "stock_listing_qty": stock_listing_qty,
             "preorder_listing_qty": preorder_listing_qty,
             "pdp_type_breadcrumb_label": _pdp_breadcrumb_type_label(product),
+            "pdp_type_slug": type_code_to_slug(product.type),
             "pdp_cart_enabled": pdp_cart_enabled,
             "pdp_requires_size_pick": pdp_requires_size_pick,
             "pdp_variant_options_json": json.dumps(variant_opts),
@@ -625,6 +635,9 @@ def _catalog_browse_context(
         catalog_seo_texts,
         early_brand_lists_for_catalog,
         match_brand_from_slug,
+        catalog_item_list_json_ld,
+        catalog_robots_directive,
+        racket_catalog_href,
         shoe_brand_tab_href,
         shoe_surface_tab_href,
         site_organization_json_ld,
@@ -838,9 +851,10 @@ def _catalog_browse_context(
         )
     else:
         products = products.order_by('-in_stock', '-sort_price', 'id')
+    products = list(products)
     type_tabs = [(choice.value, choice.label) for choice in ProductType]
 
-    product_count = products.count()
+    product_count = len(products)
     storefront_collections = []
     if browse_mode == 'stock':
         try:
@@ -908,7 +922,13 @@ def _catalog_browse_context(
             site_locale=site_loc,
         )
     seo_canonical_url = absolute_public_shop_url(request, canonical_rel)
+    seo_robots = catalog_robots_directive(request.GET)
     schema_org_json = json.dumps(site_organization_json_ld(request))
+    item_list_json = ''
+    if products and not seo_robots:
+        item_list_json = json.dumps(
+            catalog_item_list_json_ld(request, products, seo_canonical_url)
+        )
     brand_schema_json = ''
     seo_brand_lead = ''
     if brand_catalog_slug:
@@ -972,10 +992,10 @@ def _catalog_browse_context(
                     type_code=type_code,
                     shoe_brand='all',
                     surface=surface_filter,
-                    catalog_brand=catalog_brand,
+                    catalog_brand='',
                     site_locale=site_loc,
                 ),
-                'is_active': shoe_brand == 'all',
+                'is_active': shoe_brand == 'all' and not catalog_brand,
             }
         )
         for b in shoe_brands:
@@ -993,6 +1013,112 @@ def _catalog_browse_context(
                     ),
                     'is_active': shoe_brand == b,
                 }
+            )
+
+    racket_brand_tabs: list[dict[str, object]] = []
+    racket_weight_tabs: list[dict[str, object]] = []
+    racket_head_tabs: list[dict[str, object]] = []
+    racket_pattern_tabs: list[dict[str, object]] = []
+    if show_racket_filters and browse_mode == 'stock':
+        active_racket_brand = (
+            racket_brand if racket_brand not in ('', 'all') else (catalog_brand or 'all')
+        )
+
+        def _racket_tab(label, *, brand, weight, head, pattern, keep_lock, active):
+            return {
+                'label': label,
+                'href': racket_catalog_href(
+                    site_locale=site_loc,
+                    brand_name=brand,
+                    weight=weight,
+                    head=head,
+                    pattern=pattern,
+                    catalog_brand=catalog_brand,
+                    keep_catalog_brand=keep_lock,
+                ),
+                'is_active': active,
+            }
+
+        racket_brand_tabs.append(
+            _racket_tab(
+                'All brands',
+                brand='all',
+                weight=racket_weight,
+                head=racket_head,
+                pattern=racket_pattern,
+                keep_lock=False,
+                active=active_racket_brand == 'all',
+            )
+        )
+        for b in racket_brands:
+            racket_brand_tabs.append(
+                _racket_tab(
+                    b,
+                    brand=b,
+                    weight=racket_weight,
+                    head=racket_head,
+                    pattern=racket_pattern,
+                    keep_lock=False,
+                    active=active_racket_brand == b,
+                )
+            )
+        for value, label in (
+            ('all', 'All weight'),
+            ('lt280', '<280'),
+            ('280_299', '280-299'),
+            ('300', '300'),
+            ('ge301', '301+'),
+        ):
+            racket_weight_tabs.append(
+                _racket_tab(
+                    label,
+                    brand=racket_brand,
+                    weight=value,
+                    head=racket_head,
+                    pattern=racket_pattern,
+                    keep_lock=True,
+                    active=racket_weight == value,
+                )
+            )
+        for value, label in (
+            ('all', 'All head'),
+            ('lt100', '<100'),
+            ('100', '100'),
+            ('ge101', '101+'),
+        ):
+            racket_head_tabs.append(
+                _racket_tab(
+                    label,
+                    brand=racket_brand,
+                    weight=racket_weight,
+                    head=value,
+                    pattern=racket_pattern,
+                    keep_lock=True,
+                    active=racket_head == value,
+                )
+            )
+        racket_pattern_tabs.append(
+            _racket_tab(
+                'All patterns',
+                brand=racket_brand,
+                weight=racket_weight,
+                head=racket_head,
+                pattern='all',
+                keep_lock=True,
+                active=racket_pattern == 'all',
+            )
+        )
+        for sp in racket_patterns:
+            racket_pattern_tabs.append(
+                _racket_tab(
+                    sp,
+                    brand=racket_brand,
+                    weight=racket_weight,
+                    head=racket_head,
+                    pattern=sp,
+                    keep_lock=True,
+                    active=racket_pattern == sp,
+                )
             )
 
     return {
@@ -1025,7 +1151,13 @@ def _catalog_browse_context(
         'shoe_size_all_href': shoe_size_all_href,
         'storefront_collections': storefront_collections,
         'seo_canonical_url': seo_canonical_url,
+        'seo_robots': seo_robots,
+        'item_list_json': item_list_json,
         'schema_org_json': schema_org_json,
+        'racket_brand_tabs': racket_brand_tabs,
+        'racket_weight_tabs': racket_weight_tabs,
+        'racket_head_tabs': racket_head_tabs,
+        'racket_pattern_tabs': racket_pattern_tabs,
         'brand_schema_json': brand_schema_json,
         'seo_brand_lead': seo_brand_lead,
         'brand_nav_slug': brand_nav_slug,
@@ -1088,7 +1220,7 @@ def product_search(request):
         tile_mode = 'stock'
         search_channel = ''
 
-    return render(
+    response = render(
         request,
         'shop/search_results.html',
         {
@@ -1098,6 +1230,8 @@ def product_search(request):
             'tile_browse_mode': tile_mode,
         },
     )
+    response['X-Robots-Tag'] = 'noindex, follow'
+    return response
 
 
 def collection_detail(request, slug):
@@ -1174,6 +1308,18 @@ def collection_detail(request, slug):
         all_products = fallback
 
     product_count = len(all_products)
+    from .seo_catalog import absolute_public_shop_url, catalog_item_list_json_ld
+
+    loc = getattr(request, 'site_locale', None)
+    collection_path = shop_reverse('shop:collection_detail', site_locale=loc, slug=collection.slug)
+    seo_canonical_url = absolute_public_shop_url(request, collection_path)
+    description = _clip_public_text(
+        (collection.description or '').strip()
+        or f'{collection.title} at the Tenrivals tennis shop in Tbilisi.'
+    )
+    title = f'{collection.title} | Tennis Rivals'
+    if len(title) > 60:
+        title = _clip_public_text(collection.title, 60)
     return render(
         request,
         'shop/collection_detail.html',
@@ -1183,6 +1329,12 @@ def collection_detail(request, slug):
             'all_products': all_products,
             'product_count': product_count,
             'browse_mode': 'stock',
+            'seo_page_title': title,
+            'seo_meta_description': description,
+            'seo_canonical_url': seo_canonical_url,
+            'item_list_json': json.dumps(
+                catalog_item_list_json_ld(request, all_products, seo_canonical_url)
+            ) if all_products else '',
         },
     )
 
@@ -1223,6 +1375,12 @@ def brand_catalog(request, brand_slug):
         if encoded:
             url = f'{url}?{encoded}'
         return redirect(url, permanent=True)
+    cleaned = _catalog_clean_redirect(
+        request,
+        locked_brand_name=matched,
+    )
+    if cleaned:
+        return cleaned
     return render(
         request,
         'shop/catalog_browse.html',
@@ -1235,7 +1393,62 @@ def brand_catalog(request, brand_slug):
     )
 
 
+def _catalog_clean_redirect(
+    request,
+    *,
+    path_type_slug=None,
+    path_brand_slug=None,
+    path_surface_slug=None,
+    locked_brand_name=None,
+):
+    """Permanent redirect to the same catalog without default or path-duplicate params."""
+    if request.method != 'GET':
+        return None
+    from .seo_catalog import brand_to_slug, clean_catalog_target
+
+    resolved = None
+    if not path_brand_slug:
+        candidates = []
+        brand_q = (request.GET.get('brand') or '').strip()
+        shoe_q = (request.GET.get('sbrand') or '').strip()
+        cbrand_q = (request.GET.get('cbrand') or '').strip()
+        if brand_q and brand_q != 'all':
+            candidates.append(brand_q)
+        if shoe_q and shoe_q != 'all':
+            candidates.append(shoe_q)
+        if locked_brand_name:
+            candidates.append(locked_brand_name)
+        if cbrand_q:
+            candidates.append(cbrand_q)
+        for raw in candidates:
+            matched = _matched_stock_brand(raw)
+            if matched:
+                resolved = brand_to_slug(matched)
+                break
+    target = clean_catalog_target(
+        request_path=request.path,
+        query=request.GET,
+        site_locale=getattr(request, 'site_locale', None),
+        path_type_slug=path_type_slug,
+        path_brand_slug=path_brand_slug,
+        path_surface_slug=path_surface_slug,
+        locked_brand_name=locked_brand_name,
+        resolved_brand_slug=resolved,
+    )
+    if not target or target == request.get_full_path():
+        return None
+    return redirect(target, permanent=True)
+
+
 def stock(request, type_slug=None, brand_slug=None, surface_slug=None):
+    cleaned = _catalog_clean_redirect(
+        request,
+        path_type_slug=type_slug,
+        path_brand_slug=brand_slug,
+        path_surface_slug=surface_slug,
+    )
+    if cleaned:
+        return cleaned
     if not type_slug and not brand_slug and not surface_slug:
         cbrand = (request.GET.get('cbrand') or '').strip()
         if cbrand and set(request.GET.keys()) <= {'cbrand'}:
@@ -1349,8 +1562,14 @@ def _send_order_for_me_staff_email(request, order: OrderForMe):
     )
 
 
-@login_required
 def order_for_me_create(request):
+    """Login-only form. Guests keep the temporary login redirect; the form stays out of the index."""
+    if not request.user.is_authenticated:
+        from django.contrib.auth.views import redirect_to_login
+
+        response = redirect_to_login(request.get_full_path())
+        response['X-Robots-Tag'] = 'noindex, nofollow'
+        return response
     contact = _order_for_me_initial_contact(request)
     items = [{'item_url': '', 'item_comment': ''}]
     max_items = 6
@@ -1452,7 +1671,7 @@ def order_for_me_create(request):
             _send_order_for_me_staff_email(request, order)
             return redirect(f'{shop_reverse("shop:order_for_me", site_locale=request.site_locale)}?' + urlencode({'submitted': '1'}))
 
-    return render(
+    response = render(
         request,
         'shop/order_for_me.html',
         {
@@ -1462,6 +1681,8 @@ def order_for_me_create(request):
             'success_modal': success_modal,
         },
     )
+    response['X-Robots-Tag'] = 'noindex, nofollow'
+    return response
 
 
 def blog_index(request):
@@ -1473,6 +1694,10 @@ def blog_index(request):
         'shop/blog_index.html',
         {
             'blog_posts': posts,
+            'seo_page_title': 'Tennis Blog | Tenrivals',
+            'seo_meta_description': (
+                'Guides and gear notes from the Tenrivals tennis shop in Tbilisi.'
+            ),
             'seo_canonical_url': absolute_public_shop_url(request, blog_path),
         },
     )
@@ -1566,9 +1791,30 @@ def blog_post(request, slug):
     blog_og_image_url = (
         request.build_absolute_uri(post.hero_image.url) if post.hero_image else ''
     )
-    seo_og_description = (post.lead or '').strip()[:320] or (
-        'Tennis gear guides and updates from Tenrivals in Tbilisi, Georgia.'
+    seo_og_description = _clip_public_text(
+        (post.lead or '').strip()
+        or 'Tennis gear guides from Tenrivals in Tbilisi, Georgia.'
     )
+    published = post.published_at
+    published_iso = published.date().isoformat() if published else ''
+    modified_iso = ''
+    if published and post.updated_at and post.updated_at.date() > published.date():
+        modified_iso = post.updated_at.date().isoformat()
+    from .seo_catalog import article_json_ld, site_organization_json_ld
+
+    schema_bits = [site_organization_json_ld(request)]
+    if published_iso:
+        schema_bits.append(
+            article_json_ld(
+                request,
+                headline=post.title,
+                description=seo_og_description,
+                url=seo_canonical_url,
+                date_published=published_iso,
+                date_modified=modified_iso or None,
+                schema_type='BlogPosting',
+            )
+        )
 
     return render(
         request,
@@ -1577,11 +1823,21 @@ def blog_post(request, slug):
             'post': post,
             'article_sections': article_sections,
             'seo_canonical_url': seo_canonical_url,
-            'seo_og_title': f'{post.title} | Tenrivals',
+            'seo_og_title': _clip_public_text(f'{post.title} | Tenrivals', limit=60),
             'seo_og_description': seo_og_description,
+            'seo_meta_description': seo_og_description,
+            'seo_date_published': published_iso,
+            'seo_date_modified': modified_iso,
             'blog_og_image_url': blog_og_image_url,
+            'schema_org_json': json.dumps(schema_bits),
         },
     )
+
+
+def _clip_public_text(text: str, limit: int = 155) -> str:
+    from .seo_catalog import _clip_meta
+
+    return _clip_meta(text, limit)
 
 
 _SHOP_STATIC_PAGE_TEMPLATES = {
@@ -1600,23 +1856,109 @@ _SHOP_STATIC_PAGE_TEMPLATES = {
 }
 
 
+_INFO_PAGE_SEO = {
+    'delivery': (
+        'Delivery in Tbilisi | Tenrivals',
+        'Tbilisi delivery is free from 30 GEL and 10 GEL below that. Tenrivals ships tennis gear across Georgia.',
+    ),
+    'payment': (
+        'Payment and Delivery | Tenrivals',
+        'Pay on delivery by card or cash in GEL. Tbilisi delivery is free from 30 GEL at Tenrivals.',
+    ),
+    'returns': (
+        'Returns | Tenrivals',
+        'How returns work for tennis gear bought from Tenrivals in Tbilisi, Georgia.',
+    ),
+    'size_guide': (
+        'Tennis Size Guide | Tenrivals',
+        'Racket grip sizes and shoe conversions for players buying tennis gear in Tbilisi.',
+    ),
+    'contacts': (
+        'Contact Tenrivals | Tbilisi',
+        'Email, phone, and messaging contacts for the Tenrivals tennis shop in Tbilisi.',
+    ),
+    'terms': (
+        'Terms of Sale | Tenrivals',
+        'Terms of sale for the Tenrivals tennis shop in Tbilisi, Georgia.',
+    ),
+    'privacy': (
+        'Privacy Policy | Tenrivals',
+        'How Tenrivals handles personal data for orders, accounts, and shop messages.',
+    ),
+    'dmca': (
+        'Copyright Notice | Tenrivals',
+        'How to send Tenrivals a copyright notice about the tennis shop website.',
+    ),
+    'company': (
+        'Company Details | Tenrivals',
+        'Legal entity, identification code, and contacts for the Tenrivals tennis shop.',
+    ),
+    'accessibility': (
+        'Accessibility | Tenrivals',
+        'How to reach Tenrivals if a page of the tennis shop is hard to use.',
+    ),
+    'cookies': (
+        'Cookie Policy | Tenrivals',
+        'Cookies used by the Tenrivals tennis shop and how to control them.',
+    ),
+    'sitemap': (
+        'Sitemap | Tenrivals',
+        'Public pages of the Tenrivals tennis shop in Tbilisi: catalog, guides, and policies.',
+    ),
+}
+
+
 def shop_info_page(request, page_key: str):
     template = _SHOP_STATIC_PAGE_TEMPLATES.get(page_key)
     if template is None:
         raise Http404('Page not found')
     context: dict = {}
-    if page_key == 'payment':
-        from .seo_catalog import site_organization_json_ld
+    seo = _INFO_PAGE_SEO.get(page_key)
+    if seo:
+        context['seo_page_title'] = seo[0]
+        context['seo_meta_description'] = seo[1]
+    from .seo_catalog import absolute_public_shop_url, site_organization_json_ld
+    from .site_locale import shop_reverse
 
-        context['seo_page_title'] = (
-            'Payment & delivery | Tennis shop Tbilisi, Georgia | Tenrivals'
+    page_name = {
+        'delivery': 'shop:info_delivery',
+        'payment': 'shop:info_payment',
+        'returns': 'shop:info_returns',
+        'size_guide': 'shop:info_size_guide',
+        'contacts': 'shop:info_contacts',
+        'terms': 'shop:legal_terms',
+        'privacy': 'shop:legal_privacy',
+        'dmca': 'shop:legal_dmca',
+        'company': 'shop:legal_company',
+        'accessibility': 'shop:legal_accessibility',
+        'cookies': 'shop:legal_cookies',
+        'sitemap': 'shop:legal_sitemap',
+    }.get(page_key)
+    if page_name:
+        context['seo_canonical_url'] = absolute_public_shop_url(
+            request,
+            shop_reverse(page_name, site_locale=getattr(request, 'site_locale', None)),
         )
-        context['seo_meta_description'] = (
-            'Pay on delivery with card or cash in GEL, bank transfer for clubs, '
-            'Tbilisi delivery free from 30 GEL (10 GEL below that), shipping across Georgia. '
-            'Preorder from the EU/USA with official import | Tenrivals.'
-        )
+    if page_key == 'payment':
         context['schema_org_json'] = json.dumps(site_organization_json_ld(request))
+    if page_key == 'size_guide':
+        from .seo_catalog import article_json_ld
+
+        context['seo_date_published'] = '2026-04-08'
+        context['seo_date_modified'] = '2026-12-02'
+        context['schema_org_json'] = json.dumps(
+            [
+                site_organization_json_ld(request),
+                article_json_ld(
+                    request,
+                    headline='Tennis size guide',
+                    description=context['seo_meta_description'],
+                    url=context['seo_canonical_url'],
+                    date_published=context['seo_date_published'],
+                    date_modified=context['seo_date_modified'],
+                ),
+            ]
+        )
     if page_key == 'sitemap':
         try:
             from .models import ProductCollection
@@ -1924,7 +2266,7 @@ def cart(request):
     ev = _promo_eval_for_request(request, rows)
     promo_discount = ev.discount_gross if ev.ok else Decimal('0.00')
     cart_total = (subtotal - promo_discount).quantize(Decimal('0.01'))
-    return render(
+    response = render(
         request,
         'shop/cart.html',
         {
@@ -1938,6 +2280,8 @@ def cart(request):
             'saved_cart_ttl_days': CART_TTL_DAYS,
         },
     )
+    response['X-Robots-Tag'] = 'noindex, follow'
+    return response
 
 
 @require_POST
@@ -2220,7 +2564,9 @@ def checkout(request):
                     request, 'shop:checkout_success', order_id=completed_id
                 )
         messages.error(request, 'Your cart is empty.')
-        return _shop_redirect(request, 'shop:cart')
+        response = _shop_redirect(request, 'shop:cart')
+        response['X-Robots-Tag'] = 'noindex, follow'
+        return response
 
     if request.method == 'POST' and request.POST.get('action') == 'guest_continue':
         # PRG: persist guest path across refresh (otherwise show_auth_gate reopens on GET).
@@ -2562,7 +2908,7 @@ def checkout(request):
                         request, 'shop:checkout_success', order_id=order_id
                     )
 
-    return render(
+    response = render(
         request,
         'shop/checkout.html',
         {
@@ -2583,6 +2929,8 @@ def checkout(request):
             else Decimal('0.00'),
         },
     )
+    response['X-Robots-Tag'] = 'noindex, follow'
+    return response
 
 
 def checkout_success(request, order_id: int):
@@ -2590,7 +2938,7 @@ def checkout_success(request, order_id: int):
         SalesOrder.objects.select_related('customer').prefetch_related('lines', 'lines__product'),
         pk=order_id,
     )
-    return render(
+    response = render(
         request,
         'shop/checkout_success.html',
         {
@@ -2600,26 +2948,34 @@ def checkout_success(request, order_id: int):
             'show_cod': 'delivery' in (order.payment_method or '').lower(),
         },
     )
+    response['X-Robots-Tag'] = 'noindex, follow'
+    return response
 
 
 _GUIDE_PAGES = {
     'racket-weight': {
         'template': 'shop/guides/how_to_choose_racket_weight.html',
-        'title': (
-            'How to choose tennis racket weight | Tbilisi, Georgia | Tenrivals'
-        ),
+        'title': 'Racket Weight Guide | Tenrivals',
         'meta': (
-            'Light vs heavy tennis rackets: swingweight, arm comfort, and level. '
-            'Tenrivals shop in Tbilisi | in-stock and EU preorder with official import to Georgia.'
+            'How racket weight affects power, control, and arm comfort. '
+            'A short guide from the Tenrivals shop in Tbilisi.'
         ),
+        'headline': 'How to choose tennis racket weight',
+        'published': '2026-04-28',
+        'modified': '2026-12-02',
+        'url_name': 'shop:guide_racket_weight',
     },
     'clay-shoes-tbilisi': {
         'template': 'shop/guides/clay_court_shoes_tbilisi.html',
-        'title': 'Clay-court tennis shoes Tbilisi | What to buy | Tenrivals',
+        'title': 'Clay Court Shoes in Tbilisi | Tenrivals',
         'meta': (
-            'Herringbone outsoles, durability on Georgian clay courts, and brands (HEAD, Wilson, '
-            'Babolat). Buy in Tbilisi with delivery free from 30 GEL, or preorder from the EU via Tenrivals.'
+            'What to look for in clay-court tennis shoes for Tbilisi clubs, '
+            'and where to buy them at Tenrivals.'
         ),
+        'headline': 'Clay-court tennis shoes for Tbilisi',
+        'published': '2026-04-28',
+        'modified': '2026-05-08',
+        'url_name': 'shop:guide_clay_shoes',
     },
 }
 
@@ -2628,14 +2984,34 @@ def shop_guide(request, slug: str):
     meta = _GUIDE_PAGES.get(slug)
     if not meta:
         raise Http404
-    from .seo_catalog import site_organization_json_ld
+    from .seo_catalog import absolute_public_shop_url, article_json_ld, site_organization_json_ld
 
+    page_path = shop_reverse(
+        meta['url_name'],
+        site_locale=getattr(request, 'site_locale', None),
+    )
+    page_url = absolute_public_shop_url(request, page_path)
     return render(
         request,
         meta['template'],
         {
             'seo_page_title': meta['title'],
             'seo_meta_description': meta['meta'],
-            'schema_org_json': json.dumps(site_organization_json_ld(request)),
+            'seo_canonical_url': page_url,
+            'seo_date_published': meta['published'],
+            'seo_date_modified': meta['modified'],
+            'schema_org_json': json.dumps(
+                [
+                    site_organization_json_ld(request),
+                    article_json_ld(
+                        request,
+                        headline=meta['headline'],
+                        description=meta['meta'],
+                        url=page_url,
+                        date_published=meta['published'],
+                        date_modified=meta['modified'],
+                    ),
+                ]
+            ),
         },
     )

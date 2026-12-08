@@ -14,13 +14,15 @@ register = template.Library()
 
 
 @register.simple_tag
-def image_rendition(image, default_width=960):
+def image_rendition(image, default_width=960, require_variant=False):
     """src / srcset for a stored image. Does not open the file during render."""
     try:
         width = int(default_width)
     except (TypeError, ValueError):
         width = 960
-    return _image_rendition(image, width)
+    if isinstance(require_variant, str):
+        require_variant = require_variant not in ('', '0', 'false', 'False')
+    return _image_rendition(image, width, require_variant=bool(require_variant))
 
 
 @register.simple_tag
