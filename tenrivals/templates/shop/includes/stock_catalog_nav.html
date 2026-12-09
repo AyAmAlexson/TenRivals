@@ -12,7 +12,7 @@
         <div>
           <div class="dropdown-title">{% trans "Brands" %}</div>
           {% for b in racket_brands %}
-          <a class="dropdown-item" href="{{ catalog_url }}?type=RACKET&amp;brand={{ b|urlencode }}">{{ b }}</a>
+          <a class="dropdown-item" href="{% shop_url 'shop:stock_catalog_brand' 'rackets' b|slugify %}">{{ b }}</a>
           {% empty %}
           <span class="dropdown-item" style="opacity:.5">{% trans "No brands in stock" %}</span>
           {% endfor %}
@@ -81,7 +81,7 @@
         <div>
           <div class="dropdown-title">{% trans "Men's brands" %}</div>
           {% for b in m_shoe_brands %}
-          <a class="dropdown-item" href="{{ catalog_url }}?type=M_SHOES&amp;sbrand={{ b|urlencode }}">{{ b }}</a>
+          <a class="dropdown-item" href="{% shop_url 'shop:stock_catalog_brand' 'mens-shoes' b|slugify %}">{{ b }}</a>
           {% empty %}
           <span class="dropdown-item" style="opacity:.5">-</span>
           {% endfor %}
@@ -89,7 +89,7 @@
         <div>
           <div class="dropdown-title">{% trans "Women's brands" %}</div>
           {% for b in w_shoe_brands %}
-          <a class="dropdown-item" href="{{ catalog_url }}?type=W_SHOES&amp;sbrand={{ b|urlencode }}">{{ b }}</a>
+          <a class="dropdown-item" href="{% shop_url 'shop:stock_catalog_brand' 'womens-shoes' b|slugify %}">{{ b }}</a>
           {% empty %}
           <span class="dropdown-item" style="opacity:.5">-</span>
           {% endfor %}

@@ -7,7 +7,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
   </a>
   {% endif %}
-  <a class="product-tile__link" href="{% shop_url 'shop:product_detail' p.pk %}{% if browse_mode == 'preorder' %}?channel=preorder{% elif qty > 0 or p.in_stock %}?channel=stock{% else %}?channel=preorder{% endif %}">
+  <a class="product-tile__link" href="{% shop_url 'shop:product_detail' p.pk %}{% if browse_mode == 'preorder' %}?channel=preorder{% elif qty > 0 or p.in_stock %}{% else %}?channel=preorder{% endif %}">
     <div class="product-tile__media">
       {% if p.main_image %}
       {% image_rendition p.main_image 640 as pic %}

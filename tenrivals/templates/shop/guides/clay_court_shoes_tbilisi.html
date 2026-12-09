@@ -1,18 +1,11 @@
 {% extends 'shop/info/layout.html' %}
 {% load catalog_tags %}
-{% block title %}{{ seo_page_title }}{% endblock %}
-{% block extra_head %}
-{{ block.super }}
-{% if seo_meta_description %}
-<meta name="description" content="{{ seo_meta_description }}">
-{% endif %}
-{% if schema_org_json %}
-<script type="application/ld+json">{{ schema_org_json|safe }}</script>
-{% endif %}
-{% endblock %}
 {% block info_main %}
 <header class="info-hero">
   <h1 class="info-hero__h1">Clay-court tennis shoes for Tbilisi clubs</h1>
+  {% if seo_date_published %}
+  <p class="article-meta"><time datetime="{{ seo_date_published }}">{{ seo_date_published }}</time>{% if seo_date_modified and seo_date_modified != seo_date_published %} · updated <time datetime="{{ seo_date_modified }}">{{ seo_date_modified }}</time>{% endif %}</p>
+  {% endif %}
   <p class="info-hero__lead">
     Georgian outdoor courts are often har-tru or slow hard, so you still want a herringbone-style outsole
     for grip and slides. Here is what to look for when you buy tennis shoes in Tbilisi or

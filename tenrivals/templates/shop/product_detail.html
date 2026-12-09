@@ -581,22 +581,11 @@
   <main class="container">
     <div class="breadcrumb">
       <a href="{% shop_url 'shop:index' %}">Home</a><span>/</span>
-      {% if pdp_mode == 'stock' %}
       <a href="{% shop_url 'shop:stock' %}">Stock</a><span>/</span>
-      {% if product.type == 'RACKET' %}
-      <a href="{% shop_url 'shop:stock_catalog_type' 'rackets' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
-      {% elif product.type == 'M_SHOES' %}
-      <a href="{% shop_url 'shop:stock_catalog_type' 'mens-shoes' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
-      {% elif product.type == 'W_SHOES' %}
-      <a href="{% shop_url 'shop:stock_catalog_type' 'womens-shoes' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
-      {% elif product.type == 'J_SHOES' %}
-      <a href="{% shop_url 'shop:stock_catalog_type' 'junior-shoes' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
+      {% if pdp_type_slug %}
+      <a href="{% shop_url 'shop:stock_catalog_type' pdp_type_slug %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
       {% else %}
-      <a href="{% shop_url 'shop:stock' %}?type={{ product.type }}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
-      {% endif %}
-      {% else %}
-      <a href="{% shop_url 'shop:order_for_me' %}">Order for me</a><span>/</span>
-      <a href="{% shop_url 'shop:order_for_me' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
+      <a href="{% shop_url 'shop:stock' %}">{{ pdp_type_breadcrumb_label }}</a><span>/</span>
       {% endif %}
       <span class="breadcrumb__current">{{ product.name }}</span>
     </div>

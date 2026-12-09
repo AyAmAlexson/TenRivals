@@ -1,6 +1,7 @@
 {% extends 'shop/base_marketing.html' %}
 {% load catalog_tags %}
 {% block title %}Order for me | Tenrivals{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block extra_css %}
   .ofm-page{margin:0 -32px; padding:28px 32px 52px; background:linear-gradient(180deg,#f1f5f9 0%,#fff 100%)}
   .ofm-hero{max-width:980px; margin:0 auto 18px}
@@ -225,7 +226,7 @@
       <h3 class="ofm-modal__title" id="ofm-success-title">Request submitted</h3>
       <p class="ofm-modal__text">Thank you, your request has been submitted successfully. We will contact you within 48 hours.</p>
       <div class="ofm-modal__actions">
-        <a class="btn" href="{% shop_url 'shop:order_for_me' %}">Place another order</a>
+        <a class="btn" href="{% shop_url 'shop:order_for_me_request' %}">Place another order</a>
         <a class="btn btn--outline" href="{% shop_url 'shop:stock' %}">Back to in stock</a>
       </div>
     </div>

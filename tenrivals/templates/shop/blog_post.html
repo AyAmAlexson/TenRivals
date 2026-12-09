@@ -1,14 +1,18 @@
 {% extends 'shop/base_marketing.html' %}
 {% load catalog_tags %}
 {% block shop_social_meta %}
+<meta name="description" content="{{ seo_meta_description }}">
 {% if blog_og_image_url %}
 {% include 'includes/shop_og_meta.html' with og_title=seo_og_title og_description=seo_og_description og_url=seo_canonical_url og_image_url=blog_og_image_url %}
 {% else %}
 {% include 'includes/shop_og_meta.html' with og_title=seo_og_title og_description=seo_og_description og_url=seo_canonical_url %}
 {% endif %}
 <link rel="canonical" href="{{ seo_canonical_url }}">
+{% if schema_org_json %}
+<script type="application/ld+json">{{ schema_org_json|safe }}</script>
+{% endif %}
 {% endblock %}
-{% block title %}{{ post.title }} | Tenrivals{% endblock %}
+{% block title %}{{ seo_og_title }}{% endblock %}
 {% block extra_head %}
 {% if post.hero_image %}
 {% image_rendition post.hero_image 1280 as pic %}
@@ -214,8 +218,8 @@
 
   <header class="article-head">
     <h1 class="article-title" itemprop="headline">{{ post.title }}</h1>
-    {% if post.published_at %}
-    <p class="article-meta"><time datetime="{{ post.published_at|date:'c' }}" itemprop="datePublished">{{ post.published_at|date:"F j, Y" }}</time></p>
+    {% if seo_date_published %}
+    <p class="article-meta"><time datetime="{{ seo_date_published }}">{{ post.published_at|date:"F j, Y" }}</time>{% if seo_date_modified %} · updated <time datetime="{{ seo_date_modified }}">{{ seo_date_modified }}</time>{% endif %}</p>
     {% endif %}
     {% if post.lead %}
     <p class="article-lead" itemprop="description">{{ post.lead }}</p>

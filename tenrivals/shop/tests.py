@@ -767,7 +767,7 @@ class CatalogSeoTextsTests(TestCase):
         seo = self._seo('stock', ProductType.BALLS)
         self.assertEqual(
             seo['seo_page_title'],
-            'Tennis Balls | To Buy in Tbilisi | Tennis Rivals',
+            'Tennis Balls | Tennis Rivals',
         )
         self.assertEqual(
             seo['seo_page_h1'],
@@ -778,7 +778,7 @@ class CatalogSeoTextsTests(TestCase):
         seo = self._seo('stock', ProductType.RACKET, racket_brand='Wilson')
         self.assertEqual(
             seo['seo_page_title'],
-            'Wilson Tennis Rackets | To Buy in Tbilisi | Tennis Rivals',
+            'Wilson Tennis Rackets | Tennis Rivals',
         )
         self.assertEqual(
             seo['seo_page_h1'],
@@ -794,7 +794,7 @@ class CatalogSeoTextsTests(TestCase):
         )
         self.assertEqual(
             seo['seo_page_title'],
-            "ASICS Men's Clay Court Tennis Shoes | To Buy in Tbilisi | Tennis Rivals",
+            "ASICS Men's Clay Court Tennis Shoes | Tennis Rivals",
         )
         self.assertEqual(
             seo['seo_page_h1'],
@@ -805,7 +805,7 @@ class CatalogSeoTextsTests(TestCase):
         seo = self._seo('preorder', None)
         self.assertEqual(
             seo['seo_page_title'],
-            'Tennis Equipment | Preorder to Georgia | Tennis Rivals',
+            'Tennis Equipment | Preorder | Tennis Rivals',
         )
         self.assertEqual(
             seo['seo_page_h1'],
@@ -816,7 +816,7 @@ class CatalogSeoTextsTests(TestCase):
         seo = self._seo('stock', None, catalog_brand='Wilson', product_count=6)
         self.assertEqual(
             seo['seo_page_title'],
-            'Wilson Tennis Equipment | To Buy in Tbilisi | Tennis Rivals',
+            'Wilson Tennis Equipment | Tennis Rivals',
         )
         self.assertIn('Wilson', seo['seo_meta_description'])
         self.assertNotIn('Babolat', seo['seo_meta_description'])
@@ -841,7 +841,7 @@ class BrandCatalogPageTests(TestCase):
         response = self.client.get('/ge_en/shop/brands/wilson/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Wilson Grip Test')
-        self.assertContains(response, 'Wilson Tennis Equipment | To Buy in Tbilisi | Tennis Rivals')
+        self.assertContains(response, 'Wilson Tennis Equipment | Tennis Rivals')
         self.assertContains(response, 'Shop by brand')
         self.assertContains(response, 'rel="canonical" href="https://tenrivals.com/ge_en/shop/brands/wilson/"')
         self.assertNotContains(response, 'catalog-brand-row')

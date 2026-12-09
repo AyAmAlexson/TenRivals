@@ -1,10 +1,18 @@
 {% extends 'shop/base_marketing.html' %}
 {% load catalog_tags %}
 {% load static %}
-{% block title %}{{ collection.title }} | Tenrivals{% endblock %}
+{% block title %}{{ seo_page_title }}{% endblock %}
+{% block shop_social_meta %}
+<meta name="description" content="{{ seo_meta_description }}">
+{% include 'includes/shop_og_meta.html' with og_title=seo_page_title og_description=seo_meta_description og_url=seo_canonical_url %}
+<link rel="canonical" href="{{ seo_canonical_url }}">
+{% if item_list_json %}
+<script type="application/ld+json">{{ item_list_json|safe }}</script>
+{% endif %}
+{% endblock %}
 {% block extra_head %}
   {% if collection.banner_image %}
-  {% image_rendition collection.banner_image 1280 as pic %}
+  {% image_rendition collection.banner_image 1280 1 as pic %}
   {% if pic.src %}
   <link rel="preload" as="image" href="{{ pic.src }}"{% if pic.srcset %} imagesrcset="{{ pic.srcset }}" imagesizes="(max-width:900px) 100vw, 900px"{% endif %} fetchpriority="high">
   {% endif %}
@@ -143,7 +151,7 @@
   <section class="collection-hero">
     {% if collection.banner_image %}
     <div class="collection-hero__media{% if collection.hero_heading or collection.hero_subheading %} collection-hero__media--overlay{% endif %}">
-      {% image_rendition collection.banner_image 1280 as pic %}
+      {% image_rendition collection.banner_image 1280 1 as pic %}
       {% if collection.hero_heading or collection.hero_subheading %}
       {% include 'shop/includes/responsive_img.html' with sizes="(max-width:900px) 100vw, 900px" alt="" fetchpriority="high" %}
       <div class="collection-hero__scrim" aria-hidden="true"></div>

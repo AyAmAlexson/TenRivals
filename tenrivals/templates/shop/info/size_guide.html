@@ -1,8 +1,10 @@
 {% extends 'shop/info/layout.html' %}
-{% block title %}Size guide | Tenrivals{% endblock %}
 {% block info_main %}
 <header class="info-hero">
   <h1 class="info-hero__h1">Precision Fitting for Every Player</h1>
+  {% if seo_date_published %}
+  <p class="article-meta"><time datetime="{{ seo_date_published }}">{{ seo_date_published }}</time>{% if seo_date_modified and seo_date_modified != seo_date_published %} · updated <time datetime="{{ seo_date_modified }}">{{ seo_date_modified }}</time>{% endif %}</p>
+  {% endif %}
   <p class="info-hero__lead">Tennis is a game of precision, and that starts with your gear. A grip that is too small or shoes that are too tight can lead to tennis elbow or blisters that keep you off the court.</p>
 </header>
 

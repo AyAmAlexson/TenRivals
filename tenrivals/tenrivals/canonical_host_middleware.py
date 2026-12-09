@@ -21,12 +21,17 @@ class CanonicalHostMiddleware:
         self.enabled = bool(getattr(settings, 'CANONICAL_REDIRECT_WWW', False))
 
     def __call__(self, request):
-        if self.enabled:
+        if self.enabled and self.canonical_host:
             host = _host_without_port(request.get_host())
-            if host == f'www.{self.canonical_host}':
-                scheme = 'https' if request.is_secure() else 'http'
-                if getattr(settings, 'SECURE_SSL_REDIRECT', False):
-                    scheme = 'https'
-                target = f'{scheme}://{self.canonical_host}{request.get_full_path()}'
-                return HttpResponsePermanentRedirect(target)
+            is_www = host == f'www.{self.canonical_host}'
+            is_apex = host == self.canonical_host
+            if is_www or is_apex:
+                needs_https = bool(getattr(settings, 'SECURE_SSL_REDIRECT', False)) and (
+                    not request.is_secure()
+                )
+                if is_www or needs_https:
+                    # www and http collapse to the https apex in a single redirect.
+                    # Path and query are copied as-is. Locale choice stays a later hop.
+                    target = f'https://{self.canonical_host}{request.get_full_path()}'
+                    return HttpResponsePermanentRedirect(target)
         return self.get_response(request)

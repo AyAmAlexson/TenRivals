@@ -10,6 +10,7 @@ from shop.sitemaps import (
     ProductCollectionSitemap,
     ProductSitemap,
     ShopStaticSitemap,
+    StockCatalogSitemap,
 )
 from shop.site_locale import ACTIVE_SITE_LOCALE_PATTERN
 from shop.views import robots_txt
@@ -25,6 +26,7 @@ _SHOP_SITEMAPS = {
     'blog': BlogPostSitemap,
     'collections': ProductCollectionSitemap,
     'brands': BrandCatalogSitemap,
+    'catalog': StockCatalogSitemap,
 }
 
 # Shop storefront under /<locale>/shop/..., legacy /shop → redirect, language switcher endpoint.

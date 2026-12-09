@@ -49,6 +49,24 @@ class CanonicalHostMiddlewareTests(SimpleTestCase):
         CANONICAL_REDIRECT_WWW=True,
         SECURE_SSL_REDIRECT=True,
     )
+    @override_settings(
+        CANONICAL_HOST='tenrivals.com',
+        CANONICAL_REDIRECT_WWW=True,
+        SECURE_SSL_REDIRECT=True,
+    )
+    def test_http_www_reaches_https_apex_in_one_hop(self):
+        request = RequestFactory().get(
+            '/ge_en/shop/stock/rackets/?utm_source=ig',
+            HTTP_HOST='www.tenrivals.com',
+            secure=False,
+        )
+        response = self._middleware()(request)
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(
+            response['Location'],
+            'https://tenrivals.com/ge_en/shop/stock/rackets/?utm_source=ig',
+        )
+
     def test_apex_host_passes_through(self):
         request = RequestFactory().get(
             '/ge_ru/shop/stock/balls/',

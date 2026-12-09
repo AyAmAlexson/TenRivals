@@ -2,7 +2,9 @@
 
 HTML render must not open the original file and must not enqueue work. Variants
 are built when a photo is saved, or by ``build_image_renditions``, and recorded
-in StoredImageRendition. Until that row exists, the template keeps the original URL.
+in StoredImageRendition. Product photos keep the original URL until that row
+exists. Decorative banners pass ``require_variant`` and omit the image until a
+WebP variant exists, so a multi-megabyte original is not in the HTML.
 """
 
 from __future__ import annotations
@@ -51,7 +53,11 @@ class ImageRendition:
         return bool(self.src)
 
 
-def image_rendition(image, default_width: int = 960) -> ImageRendition | None:
+def image_rendition(
+    image,
+    default_width: int = 960,
+    require_variant: bool = False,
+) -> ImageRendition | None:
     """Public URL set for a FieldFile. Never opens the file."""
     name = _source_name(image)
     if not name:
@@ -59,12 +65,27 @@ def image_rendition(image, default_width: int = 960) -> ImageRendition | None:
     original = _public_url(name)
     if not original:
         return None
-    if _extension(name) in _SKIP_EXTENSIONS:
-        return ImageRendition(src=original, srcset='', full=original, width=0, height=0)
+    ext = _extension(name)
+    meta = _lookup(name) if ext in _SKIP_EXTENSIONS or require_variant else None
+    if ext in _SKIP_EXTENSIONS:
+        variants = (meta or {}).get('variants') or {}
+        if not variants:
+            # A stored empty rendition means the file is a real vector, safe to use.
+            # A missing row on a decorative banner is hidden so multi-MB SVG originals
+            # are not part of the storefront response.
+            if require_variant and meta is None:
+                return ImageRendition(src='', srcset='', full='', width=0, height=0)
+            return ImageRendition(src=original, srcset='', full=original, width=0, height=0)
+        meta = meta
+    elif require_variant and not (meta or {}).get('variants'):
+        meta = _lookup(name)
 
-    meta = _lookup(name)
+    if not meta or ext not in _SKIP_EXTENSIONS:
+        meta = meta or _lookup(name)
     variants = (meta or {}).get('variants') or {}
     if not variants:
+        if require_variant:
+            return ImageRendition(src='', srcset='', full='', width=0, height=0)
         return ImageRendition(src=original, srcset='', full=original, width=0, height=0)
 
     pairs: list[tuple[int, str]] = []
@@ -104,7 +125,8 @@ def schedule_build(source_name: str) -> None:
     name = (source_name or '').strip()
     if not name or not getattr(settings, 'SHOP_BUILD_IMAGE_RENDITIONS', False):
         return
-    if _extension(name) in _SKIP_EXTENSIONS or _extension(name) not in _RASTER_EXTENSIONS:
+    ext = _extension(name)
+    if ext not in _RASTER_EXTENSIONS and ext != '.svg':
         return
     try:
         build_rendition(name)
@@ -144,14 +166,19 @@ def build_rendition(source_name: str, *, force: bool = False) -> str:
     if not name:
         return 'missing'
     ext = _extension(name)
-    if ext in _SKIP_EXTENSIONS or ext not in _RASTER_EXTENSIONS:
-        _store(name, 0, 0, {})
-        return 'unsupported'
-
     if not force:
         current = _row_meta(name)
         if current and int(current.get('version') or 0) == RENDITION_VERSION:
             return 'skipped'
+    if ext == '.svg':
+        embedded = _open_svg_embedded(name)
+        if embedded is None:
+            _store(name, 0, 0, {})
+            return 'unsupported'
+        return _store_width_variants(name, embedded)
+    if ext in _SKIP_EXTENSIONS or ext not in _RASTER_EXTENSIONS:
+        _store(name, 0, 0, {})
+        return 'unsupported'
 
     try:
         with default_storage.open(name, 'rb') as handle:
@@ -171,10 +198,54 @@ def build_rendition(source_name: str, *, force: bool = False) -> str:
         _store(name, 0, 0, {})
         return 'unsupported'
 
+    return _store_width_variants(name, im)
+
+
+def _open_svg_embedded(source_name: str) -> Image.Image | None:
+    """Largest bitmap embedded in an SVG. Pure vectors return None."""
+    import base64
+    import re
+
+    try:
+        with default_storage.open(source_name, 'rb') as handle:
+            raw = handle.read()
+    except Exception:
+        logger.warning('SVG rendition source missing: %s', source_name, exc_info=True)
+        return None
+    text = raw.decode('utf-8', errors='ignore')
+    blobs = re.findall(
+        r'data:image/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=\s]+)',
+        text,
+        flags=re.I,
+    )
+    best = b''
+    for blob in blobs:
+        payload = re.sub(r'\s+', '', blob)
+        if len(payload) <= len(best):
+            continue
+        try:
+            decoded = base64.b64decode(payload, validate=False)
+        except Exception:
+            continue
+        if len(decoded) > len(best):
+            best = decoded
+    if not best:
+        return None
+    try:
+        im = Image.open(io.BytesIO(best))
+        im.load()
+        return ImageOps.exif_transpose(im)
+    except Exception:
+        logger.exception('Could not read embedded SVG image %s', source_name)
+        return None
+
+
+def _store_width_variants(name: str, im: Image.Image) -> str:
     im = _cap_longest_side(im)
     width, height = im.size
     if width < 1 or height < 1:
         _store(name, 0, 0, {})
+        im.close()
         return 'unsupported'
 
     targets = [w for w in WIDTHS if w <= width]

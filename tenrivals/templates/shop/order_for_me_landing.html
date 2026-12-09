@@ -1,0 +1,123 @@
+{% extends 'shop/base_marketing.html' %}
+{% load catalog_tags %}
+{% block title %}{{ seo_page_title }}{% endblock %}
+{% block shop_social_meta %}
+<meta name="description" content="{{ seo_meta_description }}">
+{% include 'includes/shop_og_meta.html' with og_title=seo_page_title og_description=seo_meta_description og_url=seo_canonical_url %}
+<link rel="canonical" href="{{ seo_canonical_url }}">
+{% if schema_org_json %}
+<script type="application/ld+json">{{ schema_org_json|safe }}</script>
+{% endif %}
+{% endblock %}
+{% block extra_css %}
+  .ofm-page{margin:0 -32px; padding:28px 32px 52px; background:linear-gradient(180deg,#f1f5f9 0%,#fff 100%)}
+  .ofm-hero{max-width:980px; margin:0 auto 18px}
+  .ofm-title{font-size:clamp(18px,2.4vw,24px); line-height:1.12; margin:0 0 10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em}
+  .ofm-sub{font-size:16px; line-height:1.55; color:var(--muted); margin:0; font-weight:400; text-transform:none}
+  .ofm-glance{
+    list-style:none; margin:22px 0 0; padding:18px 8px 16px;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    background:#fff; border:1px solid var(--line);
+  }
+  .ofm-glance__item{display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0}
+  .ofm-glance__n{font-size:12px; font-weight:800; letter-spacing:.12em; line-height:1; color:var(--accent); margin-bottom:8px}
+  .ofm-glance__rail{position:relative; width:100%; height:56px; display:flex; align-items:center; justify-content:center; margin-bottom:12px}
+  .ofm-glance__item:not(:first-child) .ofm-glance__rail::before,
+  .ofm-glance__item:not(:last-child) .ofm-glance__rail::after{
+    content:""; position:absolute; top:50%; height:2px; background:#e5e7eb; transform:translateY(-50%);
+  }
+  .ofm-glance__item:not(:first-child) .ofm-glance__rail::before{left:0; right:50%; margin-right:34px}
+  .ofm-glance__item:not(:last-child) .ofm-glance__rail::after{left:50%; right:0; margin-left:34px}
+  .ofm-glance__icon{
+    width:56px; height:56px; background:var(--accent); color:#fff;
+    display:grid; place-items:center; position:relative; z-index:1;
+  }
+  .ofm-glance__icon svg{width:28px; height:28px; display:block}
+  .ofm-glance__label{
+    max-width:168px; font-size:13px; font-weight:800; letter-spacing:.03em; line-height:1.25;
+    text-transform:uppercase; color:var(--ink);
+  }
+  .ofm-cta{max-width:980px; margin:28px auto 0}
+  .ofm-cta .btn{min-height:48px}
+  .ofm-cta__note{margin:12px 0 0; font-size:16px; font-weight:400; line-height:1.5; text-transform:none; color:var(--muted)}
+  .ofm-notes{max-width:980px; margin:36px auto 0}
+  .ofm-notes__title{margin:0 0 14px; font-family:inherit; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase}
+  .ofm-notes__list{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+  .ofm-notes__list li{display:grid; grid-template-columns:32px minmax(0,1fr); gap:10px; align-items:start}
+  .ofm-notes__n{font-size:13px; font-weight:800; letter-spacing:.04em; line-height:1.5; color:var(--accent)}
+  .ofm-notes__list p{margin:0; font-size:16px; font-weight:400; line-height:1.5; text-transform:none; color:var(--ink)}
+  @media(max-width:900px){
+    .ofm-glance{grid-template-columns:1fr; gap:14px; padding:16px}
+    .ofm-glance__item{flex-direction:row; align-items:center; text-align:left; gap:12px}
+    .ofm-glance__n{margin:0; width:28px; flex:none}
+    .ofm-glance__rail{width:56px; height:56px; flex:none; margin:0}
+    .ofm-glance__icon{width:56px; height:56px}
+    .ofm-glance__rail::before,.ofm-glance__rail::after{display:none}
+    .ofm-glance__label{max-width:none}
+  }
+  @media(max-width:760px){
+    .ofm-page{margin:0 -16px; padding:20px 16px 40px}
+    .ofm-cta .btn{width:100%; justify-content:center}
+  }
+{% endblock %}
+{% block content %}
+<div class="ofm-page">
+  <section class="ofm-hero">
+    <h1 class="ofm-title">Order for me</h1>
+    <p class="ofm-sub">Send links to any products from online stores in Europe, USA, or China, and we will order and deliver them for you.</p>
+    <ol class="ofm-glance" aria-label="How it works">
+      <li class="ofm-glance__item">
+        <span class="ofm-glance__n">01</span>
+        <div class="ofm-glance__rail">
+          <span class="ofm-glance__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 14.6 14.6 9.4"/><path d="M8 16.4a3.6 3.6 0 0 1 0-5.1l.8-.8a3.6 3.6 0 0 1 5.1 0"/><path d="M16 7.6a3.6 3.6 0 0 1 0 5.1l-.8.8a3.6 3.6 0 0 1-5.1 0"/></svg></span>
+        </div>
+        <span class="ofm-glance__label">Send us links</span>
+      </li>
+      <li class="ofm-glance__item">
+        <span class="ofm-glance__n">02</span>
+        <div class="ofm-glance__rail">
+          <span class="ofm-glance__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 6.2h9.4A2.2 2.2 0 0 1 15.8 8.4v4.4a2.2 2.2 0 0 1-2.2 2.2H8l-2.8 2.4v-2.4H4.2A2.2 2.2 0 0 1 2 12.8V8.4a2.2 2.2 0 0 1 2.2-2.2z"/><path d="M6.2 9.6h6.2M6.2 12.2h4"/><circle cx="17.2" cy="16.4" r="4.2"/><path d="M17.2 14.4v2.1l1.5.9"/></svg></span>
+        </div>
+        <span class="ofm-glance__label">A quote in 48 hours</span>
+      </li>
+      <li class="ofm-glance__item">
+        <span class="ofm-glance__n">03</span>
+        <div class="ofm-glance__rail">
+          <span class="ofm-glance__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 3.6h7.2v6.4L10.2 18.2a2.1 2.1 0 0 1-3 0l-1.4-1.4a2.1 2.1 0 0 1 0-3L11.2 3.6z"/><circle cx="15.4" cy="7.6" r=".9" fill="currentColor" stroke="none"/><path d="M8.4 12.2 10.2 14l3.4-3.5"/></svg></span>
+        </div>
+        <span class="ofm-glance__label">The price is fixed</span>
+      </li>
+      <li class="ofm-glance__item">
+        <span class="ofm-glance__n">04</span>
+        <div class="ofm-glance__rail">
+          <span class="ofm-glance__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.2h10M7 19.8h10"/><path d="M8.2 4.6c.3 3 2.2 4.4 3.8 5.8-1.6 1.4-3.5 2.8-3.8 5.8"/><path d="M15.8 4.6c-.3 3-2.2 4.4-3.8 5.8 1.6 1.4 3.5 2.8 3.8 5.8"/><path d="M9.4 17.4c.7-.9 1.6-1.3 2.6-1.3s1.9.4 2.6 1.3" fill="currentColor" stroke="none"/></svg></span>
+        </div>
+        <span class="ofm-glance__label">±21 days<br>waiting time</span>
+      </li>
+      <li class="ofm-glance__item">
+        <span class="ofm-glance__n">05</span>
+        <div class="ofm-glance__rail">
+          <span class="ofm-glance__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 10.2 4.8l7 3.4v6.2l-7 3.4-7-3.4V8.2z"/><path d="M3.2 8.2 10.2 11.6l7-3.4"/><path d="M10.2 11.6v6.2"/><circle cx="17.4" cy="16.2" r="3.3"/><path d="M17.4 14.8v2.8M16.3 15.7h2.2"/></svg></span>
+        </div>
+        <span class="ofm-glance__label">Pay on delivery</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="ofm-cta">
+    <a class="btn" href="{{ quote_url }}">{{ quote_label }}</a>
+    <p class="ofm-cta__note">Sending a request does not obligate you to buy. The price is fixed only after you confirm the quote.</p>
+  </div>
+
+  <section class="ofm-notes" aria-labelledby="ofm-notes-title">
+    <h2 class="ofm-notes__title" id="ofm-notes-title">How it works</h2>
+    <ol class="ofm-notes__list">
+      <li><span class="ofm-notes__n">01</span><p>Send product links and add details such as color, size, and variant.</p></li>
+      <li><span class="ofm-notes__n">02</span><p>Receive a quote within 48 hours using your selected contact method.</p></li>
+      <li><span class="ofm-notes__n">03</span><p>Confirm the order. The final price is fixed at this moment and will not change.</p></li>
+      <li><span class="ofm-notes__n">04</span><p>Receive your order in about 21 days. Most orders arrive earlier, but in rare cases may take longer.</p></li>
+      <li><span class="ofm-notes__n">05</span><p>Pay on delivery using your preferred payment method.</p></li>
+    </ol>
+  </section>
+</div>
+{% endblock %}

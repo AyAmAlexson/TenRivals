@@ -694,6 +694,21 @@ class ProductCollection(models.Model):
     def __str__(self):
         return self.title
 
+    def save(self, *args, **kwargs):
+        from shop.image_uploads import assign_optimized_filefield, imagefield_changed
+
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'banner_image' not in update_fields:
+            return super().save(*args, **kwargs)
+        prev = ProductCollection.objects.filter(pk=self.pk).first() if self.pk else None
+        if self.banner_image and imagefield_changed(prev, self, 'banner_image'):
+            assign_optimized_filefield(self.banner_image, max_width=1600, max_height=900)
+        saved = super().save(*args, **kwargs)
+        from shop.responsive_images import schedule_saved_images
+
+        schedule_saved_images(self, ('banner_image',))
+        return saved
+
 
 class ProductCollectionGroup(models.Model):
     """Optional visual/content block with its own product subset inside a collection."""

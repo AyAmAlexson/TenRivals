@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ seo_page_title|default:"Tenrivals | Tennis shop, Tbilisi, Georgia" }}</title>
   <meta name="description" content="{{ seo_meta_description|default_if_none:'' }}">
+  {% if seo_robots %}<meta name="robots" content="{{ seo_robots }}">{% endif %}
   {% include 'includes/shop_og_meta.html' with og_title=seo_page_title og_description=seo_meta_description og_url=seo_canonical_url %}
   <link rel="canonical" href="{{ seo_canonical_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,6 +221,9 @@
   {% if brand_schema_json %}
   <script type="application/ld+json">{{ brand_schema_json|safe }}</script>
   {% endif %}
+  {% if item_list_json %}
+  <script type="application/ld+json">{{ item_list_json|safe }}</script>
+  {% endif %}
 </head>
 <body>
 {% include 'includes/google_tag_manager_body.html' %}
@@ -316,9 +320,8 @@
         <div class="preorder-filter-group">
           <span class="preorder-filter-label" id="preorder-filter-racket-brand">Racket brand</span>
           <div class="preorder-tabs" role="group" aria-labelledby="preorder-filter-racket-brand">
-            <a class="preorder-tab {% if racket_brand_active == 'all' %}active{% endif %}" href="{% if browse_mode == 'stock' and active_type_slug %}{% shop_url 'shop:stock_catalog_type' active_type_slug %}{% if catalog_brand %}?cbrand={{ catalog_brand|urlencode }}{% endif %}{% else %}?type={{ active_type_code }}&brand=all&w={{ racket_weight_active }}&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}{% endif %}">All brands</a>
-            {% for b in racket_brands %}
-              <a class="preorder-tab {% if racket_brand_active == b %}active{% endif %}" href="{% if browse_mode == 'stock' and active_type_slug %}{% shop_url 'shop:stock_catalog_brand' active_type_slug b|slugify %}{% if racket_weight_active != 'all' or racket_head_active != 'all' or racket_pattern_active != 'all' %}?w={{ racket_weight_active }}&amp;head={{ racket_head_active }}&amp;pat={{ racket_pattern_active }}{% endif %}{% if catalog_brand %}{% if racket_weight_active != 'all' or racket_head_active != 'all' or racket_pattern_active != 'all' %}&amp;{% else %}?{% endif %}cbrand={{ catalog_brand|urlencode }}{% endif %}{% else %}?type={{ active_type_code }}&brand={{ b|urlencode }}&w={{ racket_weight_active }}&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}{% endif %}">{{ b }}</a>
+            {% for tab in racket_brand_tabs %}
+            <a class="preorder-tab {% if tab.is_active %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
             {% endfor %}
           </div>
         </div>
@@ -326,30 +329,26 @@
         <div class="preorder-filter-group">
           <span class="preorder-filter-label" id="preorder-filter-racket-weight">Racket weight</span>
           <div class="preorder-tabs" role="group" aria-labelledby="preorder-filter-racket-weight">
-            <a class="preorder-tab {% if racket_weight_active == 'all' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w=all&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}">All weight</a>
-            <a class="preorder-tab {% if racket_weight_active == 'lt280' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w=lt280&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}"><280</a>
-            <a class="preorder-tab {% if racket_weight_active == '280_299' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w=280_299&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}">280-299</a>
-            <a class="preorder-tab {% if racket_weight_active == '300' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w=300&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}">300</a>
-            <a class="preorder-tab {% if racket_weight_active == 'ge301' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w=ge301&head={{ racket_head_active }}&pat={{ racket_pattern_active }}{{ cbrand_qs }}">301+</a>
+            {% for tab in racket_weight_tabs %}
+            <a class="preorder-tab {% if tab.is_active %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
+            {% endfor %}
           </div>
         </div>
 
         <div class="preorder-filter-group">
           <span class="preorder-filter-label" id="preorder-filter-head">Head size</span>
           <div class="preorder-tabs" role="group" aria-labelledby="preorder-filter-head">
-            <a class="preorder-tab {% if racket_head_active == 'all' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head=all&pat={{ racket_pattern_active }}{{ cbrand_qs }}">All head</a>
-            <a class="preorder-tab {% if racket_head_active == 'lt100' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head=lt100&pat={{ racket_pattern_active }}{{ cbrand_qs }}"><100</a>
-            <a class="preorder-tab {% if racket_head_active == '100' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head=100&pat={{ racket_pattern_active }}{{ cbrand_qs }}">100</a>
-            <a class="preorder-tab {% if racket_head_active == 'ge101' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head=ge101&pat={{ racket_pattern_active }}{{ cbrand_qs }}">101+</a>
+            {% for tab in racket_head_tabs %}
+            <a class="preorder-tab {% if tab.is_active %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
+            {% endfor %}
           </div>
         </div>
 
         <div class="preorder-filter-group">
           <span class="preorder-filter-label" id="preorder-filter-pattern">String pattern</span>
           <div class="preorder-tabs" role="group" aria-labelledby="preorder-filter-pattern">
-            <a class="preorder-tab {% if racket_pattern_active == 'all' %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head={{ racket_head_active }}&pat=all{{ cbrand_qs }}">All patterns</a>
-            {% for sp in racket_patterns %}
-              <a class="preorder-tab {% if racket_pattern_active == sp %}active{% endif %}" href="?type={{ active_type_code }}&brand={{ racket_brand_active|urlencode }}&w={{ racket_weight_active }}&head={{ racket_head_active }}&pat={{ sp|urlencode }}{{ cbrand_qs }}">{{ sp }}</a>
+            {% for tab in racket_pattern_tabs %}
+            <a class="preorder-tab {% if tab.is_active %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
             {% endfor %}
           </div>
         </div>
@@ -424,7 +423,7 @@
             <a class="collection-card" href="{% shop_url 'shop:collection_detail' coll.slug %}">
               <div class="collection-card__media">
                 {% if coll.banner_image %}
-                {% image_rendition coll.banner_image 320 as pic %}
+                {% image_rendition coll.banner_image 320 1 as pic %}
                 {% include 'shop/includes/responsive_img.html' with sizes="120px" alt=coll.title loading="lazy" %}
                 {% endif %}
               </div>
