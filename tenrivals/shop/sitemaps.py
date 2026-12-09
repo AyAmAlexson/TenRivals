@@ -37,12 +37,14 @@ class ShopStaticSitemap(Sitemap):
     priority = 0.85
 
     def items(self):
-        # Cart, search, checkout, and the login-only order form are not public documents.
+        # Cart, search, checkout, and the login-only quote form are not public documents.
+        # The Order for Me explanation page is public.
         return [
             'shop:index',
             'shop:stock',
             'shop:brands',
             'shop:partners',
+            'shop:order_for_me',
             'shop:blog_index',
             'shop:guide_racket_weight',
             'shop:guide_clay_shoes',

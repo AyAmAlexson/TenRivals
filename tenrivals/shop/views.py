@@ -1562,8 +1562,40 @@ def _send_order_for_me_staff_email(request, order: OrderForMe):
     )
 
 
+def order_for_me_landing(request):
+    """Public explanation of Order for Me. Guests get 200 here; the form is a separate URL."""
+    loc = getattr(request, 'site_locale', None)
+    page_path = shop_reverse('shop:order_for_me', site_locale=loc)
+    form_path = shop_reverse('shop:order_for_me_request', site_locale=loc)
+    if request.user.is_authenticated:
+        quote_url = form_path
+        quote_label = 'Get a quote'
+    else:
+        quote_url = f"{reverse('account_login')}?{urlencode({'next': form_path})}"
+        quote_label = 'Sign in to get a quote'
+    from .seo_catalog import site_organization_json_ld
+
+    title = 'Order for Me | Tenrivals'
+    description = (
+        'Send product links from Europe, the USA, or China. '
+        'Tenrivals quotes the order in Tbilisi, and you pay on delivery.'
+    )
+    return render(
+        request,
+        'shop/order_for_me_landing.html',
+        {
+            'seo_page_title': title,
+            'seo_meta_description': description,
+            'seo_canonical_url': absolute_public_shop_url(request, page_path),
+            'quote_url': quote_url,
+            'quote_label': quote_label,
+            'schema_org_json': json.dumps(site_organization_json_ld(request)),
+        },
+    )
+
+
 def order_for_me_create(request):
-    """Login-only form. Guests keep the temporary login redirect; the form stays out of the index."""
+    """Login-only quote form. Guests are sent to sign in and return here."""
     if not request.user.is_authenticated:
         from django.contrib.auth.views import redirect_to_login
 
@@ -1669,7 +1701,7 @@ def order_for_me_create(request):
                 )
             order = OrderForMe.objects.prefetch_related('items').get(pk=order.pk)
             _send_order_for_me_staff_email(request, order)
-            return redirect(f'{shop_reverse("shop:order_for_me", site_locale=request.site_locale)}?' + urlencode({'submitted': '1'}))
+            return redirect(f'{shop_reverse("shop:order_for_me_request", site_locale=request.site_locale)}?' + urlencode({'submitted': '1'}))
 
     response = render(
         request,

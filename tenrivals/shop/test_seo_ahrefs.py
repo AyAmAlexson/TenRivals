@@ -73,11 +73,12 @@ class AhrefsSitemapTests(TestCase):
         self.assertIn(f'/ge_en/shop/product/{self.racket.pk}/', body)
         self.assertIn(f'/ge_en/shop/product/{self.shoe.pk}/', body)
         self.assertNotIn(f'/ge_en/shop/product/{self.hidden_pk}/', body)
+        self.assertIn('/ge_en/shop/order-for-me/</loc>', body)
+        self.assertNotIn('/ge_en/shop/order-for-me/request/', body)
         for path in (
             '/ge_en/shop/cart/',
             '/ge_en/shop/checkout/',
             '/ge_en/shop/search/',
-            '/ge_en/shop/order-for-me/',
         ):
             self.assertNotIn(path, body)
         self.assertIn('2026-12-02', body)
@@ -300,12 +301,27 @@ class AhrefsUtilityPageTests(TestCase):
             quantity=5,
         )
 
-    def test_guest_order_form_stays_behind_login(self):
+    def test_guest_sees_a_public_order_page(self):
         response = self.client.get('/ge_en/shop/order-for-me/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Sign in to get a quote')
+        self.assertContains(
+            response,
+            'rel="canonical" href="https://tenrivals.com/ge_en/shop/order-for-me/"',
+        )
+        self.assertContains(
+            response,
+            '/accounts/login/?next=%2Fge_en%2Fshop%2Forder-for-me%2Frequest%2F',
+        )
+        self.assertNotContains(response, 'name="robots" content="noindex')
+        self.assertNotIn('noindex', response.headers.get('X-Robots-Tag', ''))
+
+    def test_guest_order_form_stays_behind_login(self):
+        response = self.client.get('/ge_en/shop/order-for-me/request/')
         self.assertEqual(response.status_code, 302)
         location = response['Location']
         self.assertIn('/accounts/login/', location)
-        self.assertIn('next=/ge_en/shop/order-for-me/', location)
+        self.assertIn('next=/ge_en/shop/order-for-me/request/', location)
         self.assertIn('noindex, nofollow', response['X-Robots-Tag'])
 
     def test_signed_in_customer_sees_the_order_form(self):
@@ -316,9 +332,13 @@ class AhrefsUtilityPageTests(TestCase):
             last_name='Buyer',
         )
         self.client.force_login(user)
-        response = self.client.get('/ge_en/shop/order-for-me/')
+        landing = self.client.get('/ge_en/shop/order-for-me/')
+        self.assertEqual(landing.status_code, 200)
+        self.assertContains(landing, 'href="/ge_en/shop/order-for-me/request/"')
+        response = self.client.get('/ge_en/shop/order-for-me/request/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="robots" content="noindex, nofollow"')
+        self.assertContains(response, 'Contact details')
         self.assertIn('noindex, nofollow', response['X-Robots-Tag'])
 
     def test_empty_cart_checkout_returns_to_cart(self):
