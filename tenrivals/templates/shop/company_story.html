@@ -49,11 +49,13 @@
           <a class="tr-btn" href="{% shop_url 'shop:stock' %}">{% trans "Shop in stock" %}</a>
           <a class="tr-btn tr-btn--ghost" href="#why">{% trans "Why buy here" %}</a>
         </div>
-        <div class="tr-chips" aria-label="{% trans 'Store highlights' %}">
-          <span class="tr-chip">{% trans "Player-first" %}</span>
-          <span class="tr-chip">{% trans "Official receipt" %}</span>
-          <span class="tr-chip">{% trans "Free delivery from 30 GEL" %}</span>
-          <span class="tr-chip">{% trans "US and EU preorder" %}</span>
+        <div class="tr-chips-clip">
+          <div class="tr-chips" aria-label="{% trans 'Store highlights' %}">
+            <span class="tr-chip">{% trans "Player-first" %}</span>
+            <span class="tr-chip">{% trans "Official receipt" %}</span>
+            <span class="tr-chip">{% trans "Free delivery from 30 GEL" %}</span>
+            <span class="tr-chip">{% trans "US and EU preorder" %}</span>
+          </div>
         </div>
       </div>
       <div class="tr-hero__collage" aria-hidden="true">

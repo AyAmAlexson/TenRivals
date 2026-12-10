@@ -1672,7 +1672,7 @@ msgstr "უფასო მიწოდება 30 ლარიდან"
 
 #: templates/shop/company_story.html:56 templates/shop/index.html:591
 msgid "US and EU preorder"
-msgstr "წინასწარი შეკვეთა აშშ-დან და ევროკავშირიდან"
+msgstr "წინასწარი შეკვეთა აშშ-დან და ევროკავშირიდან"
 
 #: templates/shop/company_story.html:77
 msgid "What we stand for"

@@ -168,30 +168,53 @@
   box-shadow:0 12px 30px rgba(0,0,0,.35);
   z-index:2;
 }
+/* Separator dots live in each chip's left margin. The row is shifted left
+   and clipped so a dot never sits at the start of a wrapped line. */
+.tr-chips-clip{
+  --chip-sep:28px;
+  overflow:hidden;
+  max-width:100%;
+  container-type:inline-size;
+}
 .tr-chips{
   display:flex;
   flex-wrap:wrap;
-  align-items:baseline;
+  align-items:flex-start;
   row-gap:8px;
-  margin-top:20px;
-  max-width:42em;
+  margin:20px 0 0 calc(var(--chip-sep) * -1);
+  width:calc(100% + var(--chip-sep));
+  font-size:13px;
 }
 .tr-chip{
+  position:relative;
+  flex:none;
+  width:max-content;
+  max-width:calc(100% - var(--chip-sep));
+  margin-left:var(--chip-sep);
   font-size:13px;
   font-weight:400;
+  line-height:1.35;
   letter-spacing:.06em;
   text-transform:uppercase;
   color:rgba(255,255,255,.72);
 }
-.tr-chip + .tr-chip::before{
+.tr-chip::before{
   content:"";
-  display:inline-block;
+  position:absolute;
+  right:calc(100% + (var(--chip-sep) - 4px) / 2);
+  top:calc((1.35em - 4px) / 2);
   width:4px;
   height:4px;
-  margin:0 12px 2px;
   border-radius:50%;
   background:var(--accent);
-  vertical-align:middle;
+}
+/* Russian copy is too wide for one line and too uneven as 3+1.
+   Cap the row so it breaks into two pairs. */
+html[lang="ru"] .tr-hero .tr-chips{max-width:44em}
+/* English fits on one line above ~660px. Between that and a 2+2 break,
+   greedy wrap leaves the last chip alone. */
+@container (min-width: 470px) and (max-width: 660px){
+  html[lang="en"] .tr-hero .tr-chips{max-width:35em}
 }
 
 /* Values — icon stacks */
