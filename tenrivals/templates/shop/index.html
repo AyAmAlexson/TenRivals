@@ -185,6 +185,11 @@
     .shop-home-main .product-rail__cell:not(.story-rail__cell) .product-tile__brand{font-size:12px; margin:0 0 4px}
     .shop-home-main .product-rail__cell:not(.story-rail__cell) .product-tile__model{font-size:13px; margin:0 0 6px}
     .shop-home-main .product-rail__cell:not(.story-rail__cell) .product-tile__price{font-size:15px}
+    /* Final price always sits on the bottom line; old price goes above it. Two lines are reserved so tiles stay aligned. */
+    .shop-home-main .product-rail__cell:not(.story-rail__cell) .product-tile__prices{
+      flex-direction:column-reverse; flex-wrap:nowrap; align-items:flex-start; gap:2px;
+      min-height:42px; line-height:20px;
+    }
     .carousel-controls{
       --carousel-accent:var(--accent);
       --carousel-muted:#94a3b8;
