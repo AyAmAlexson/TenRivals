@@ -59,6 +59,7 @@ urlpatterns = [
     ),
     path('accounts/', include('allauth.urls')),
     path('administration/', include(('persons.administration_urls', 'administration'), namespace='administration')),
+    path('api/staff/v1/', include(('shop.staff_content_api_urls', 'staff_content_api'), namespace='staff_content_api')),
     path('persons/', include('persons.urls')),
     path('league/', include('rivals.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

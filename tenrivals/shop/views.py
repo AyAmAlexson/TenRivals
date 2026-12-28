@@ -2015,6 +2015,7 @@ def robots_txt(request):
         '# Admin & internal apps',
         'Disallow: /admin/',
         'Disallow: /administration/',
+        'Disallow: /api/staff/',
         'Disallow: /league/',
         'Disallow: /__debug__/',
         '',

@@ -118,6 +118,7 @@ ALLOWED_PATHS = (
     '/accounts/signup/',
     '/accounts/logout/',
     '/admin/',
+    '/api/staff/',
     '/static/',
     '/media/',
 )

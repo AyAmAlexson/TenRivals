@@ -12,6 +12,8 @@ env = environ.Env()
 SECRET_KEY = env('SECRET_KEY')
 # DEBUG controlled via env; default False (production-safe)
 DEBUG = env.bool('DEBUG', default=False)
+# Bearer token for /api/staff/v1/ catalog and editorial writes. Empty disables the API.
+STAFF_CONTENT_API_TOKEN = env.str('STAFF_CONTENT_API_TOKEN', default='').strip()
 USE_S3 = env.bool('USE_S3', default=('DYNO' in os.environ))
 
 ALLOWED_HOSTS = [
@@ -98,7 +100,7 @@ if DEBUG:
         '127.0.0.1',
     ]
     DEBUG_TOOLBAR_CONFIG = {
-       'SHOW_TOOLBAR_CALLBACK': lambda request: True,
+       'SHOW_TOOLBAR_CALLBACK': lambda request: not request.path.startswith('/api/'),
        'RESULTS_CACHE_SIZE': 100,
    }
 
