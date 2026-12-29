@@ -93,6 +93,7 @@ from .models import (
     Shoe,
     String,
 )
+from .new_in_stock import flag_new_in_stock
 from .sales_order_stock import (
     get_variant_qty_map,
     product_requires_variant,
@@ -427,6 +428,7 @@ def index(request):
             )[:_HOME_NEW_WOMENS_SHOES],
         )
     )
+    flag_new_in_stock([*featured_products, *new_arrivals])
     home_collections = list(
         ProductCollection.objects.filter(is_archived=False).order_by('-updated_at', 'title')
     )
@@ -852,6 +854,7 @@ def _catalog_browse_context(
     else:
         products = products.order_by('-in_stock', '-sort_price', 'id')
     products = list(products)
+    flag_new_in_stock(products)
     type_tabs = [(choice.value, choice.label) for choice in ProductType]
 
     product_count = len(products)
@@ -1219,6 +1222,8 @@ def product_search(request):
     else:
         tile_mode = 'stock'
         search_channel = ''
+    products = list(products)
+    flag_new_in_stock(products)
 
     response = render(
         request,
@@ -1306,6 +1311,9 @@ def collection_detail(request, slug):
             }
         )
         all_products = fallback
+    flag_new_in_stock(
+        chain(all_products, *(section['products'] for section in group_sections))
+    )
 
     product_count = len(all_products)
     from .seo_catalog import absolute_public_shop_url, catalog_item_list_json_ld

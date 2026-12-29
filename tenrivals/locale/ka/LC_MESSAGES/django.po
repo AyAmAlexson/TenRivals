@@ -130,6 +130,11 @@ msgstr "რეკომენდებული მარცხნივ"
 msgid "Scroll featured products right"
 msgstr "რეკომენდებული მარჯვნივ"
 
+#: shop/home_preview.py templates/shop/includes/product_tile.html
+msgctxt "product tile"
+msgid "New"
+msgstr "ახალი"
+
 #: shop/home_preview.py:95
 msgid "New Arrivals"
 msgstr "ახალი შემოსული"

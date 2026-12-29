@@ -130,6 +130,11 @@ msgstr "Прокрутить избранные влево"
 msgid "Scroll featured products right"
 msgstr "Прокрутить избранные вправо"
 
+#: shop/home_preview.py templates/shop/includes/product_tile.html
+msgctxt "product tile"
+msgid "New"
+msgstr "Новое"
+
 #: shop/home_preview.py:95
 msgid "New Arrivals"
 msgstr "Новинки"

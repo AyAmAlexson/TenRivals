@@ -1,5 +1,6 @@
 {% load catalog_tags %}
-{# p, request required. browse_mode: "stock" | "preorder" | "home" | omit (same as home). tile_fetch: optional int — first tiles on home rails get faster image hints. STOCK qty = shelf in Tbilisi. PREORDER qty = preorder slots; 0 = vitrine (coming soon). Preorder catalog uses preorder_listing_qty for tile copy when annotated. #}
+{% load i18n %}
+{# p, request required. browse_mode: "stock" | "preorder" | "home" | omit (same as home). tile_fetch: optional int — first tiles on home rails get faster image hints. STOCK qty = shelf in Tbilisi. PREORDER qty = preorder slots; 0 = vitrine (coming soon). Preorder catalog uses preorder_listing_qty for tile copy when annotated. p.is_new_in_stock comes from flag_new_in_stock(). #}
 <div class="product-tile">
   {% with qty=p.stock_listing_qty|default:0 po=p.preorder_listing_qty|default:0 %}
   {% if user.is_staff %}
@@ -26,7 +27,11 @@
     </div>
     <div class="product-tile__meta">
       <div class="product-tile__body">
-        {% if p.brand %}<p class="product-tile__brand">{{ p.brand }}</p>{% endif %}
+        {% if p.is_new_in_stock and browse_mode != 'preorder' %}
+        <p class="product-tile__brand">{{ p.brand|default:'' }} <span class="product-tile__chip">{% trans "New" context "product tile" %}</span></p>
+        {% elif p.brand %}
+        <p class="product-tile__brand">{{ p.brand }}</p>
+        {% endif %}
         <p class="product-tile__model">{{ p.name }}</p>
         {% if p.color %}
         <p class="product-tile__color">{{ p.color }}</p>

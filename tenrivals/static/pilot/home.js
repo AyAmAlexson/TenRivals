@@ -803,7 +803,7 @@ function ProductTile({ product, labels }) {
         </div>
         <div className="product-tile__meta">
           <div className="product-tile__body">
-            ${product.brand ? html`<p className="product-tile__brand">${product.brand}</p>` : null}
+            ${product.brand || product.isNew ? html`<p className="product-tile__brand">${product.brand}${product.isNew ? html` <span className="product-tile__chip">${labels.newInStock}</span>` : null}</p>` : null}
             <p className="product-tile__model">${product.name}</p>
             ${product.color ? html`<p className="product-tile__color">${product.color}</p>` : null}
             ${product.short ? html`<p className="product-tile__short">${product.short}</p>` : null}

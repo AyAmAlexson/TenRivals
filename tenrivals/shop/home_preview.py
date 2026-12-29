@@ -12,6 +12,7 @@ from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
 from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 
 from .catalog_utils import (
     FEATURED_STOCK_BRANDS,
@@ -28,6 +29,7 @@ from .models import (
     Product,
     ProductType,
 )
+from .new_in_stock import flag_new_in_stock
 from .responsive_images import image_rendition
 from .site_locale import django_lang_for_site_locale, shop_reverse
 
@@ -52,6 +54,15 @@ def build_home_preview_payload(request) -> dict:
     hero_row = HomeHeroContent.load()
     hero_text = hero_row.localized_strings(django_lang_for_site_locale(loc))
     stock_url = shop_reverse('shop:stock', site_locale=loc)
+    featured = list(
+        annotate_stock_listing_quantity(
+            Product.objects.filter(is_active=True, featured_product=True)
+            .select_related(*_PRODUCT_SUBCLASS_SELECT, 'category')
+            .order_by('-created_at')
+        )[:_HOME_FEATURED_PRODUCTS]
+    )
+    arrivals = _new_arrivals()
+    flag_new_in_stock([*featured, *arrivals])
     return {
         'labels': _labels(),
         'hero': {
@@ -81,14 +92,7 @@ def build_home_preview_payload(request) -> dict:
             'prev': _('Scroll featured products left'),
             'next': _('Scroll featured products right'),
             'tone': 'red',
-            'products': [
-                _product(request, product)
-                for product in annotate_stock_listing_quantity(
-                    Product.objects.filter(is_active=True, featured_product=True)
-                    .select_related(*_PRODUCT_SUBCLASS_SELECT, 'category')
-                    .order_by('-created_at')
-                )[:_HOME_FEATURED_PRODUCTS]
-            ],
+            'products': [_product(request, product) for product in featured],
         },
         'promos': _promos(),
         'arrivals': {
@@ -98,7 +102,7 @@ def build_home_preview_payload(request) -> dict:
             'prev': _('Scroll new arrivals left'),
             'next': _('Scroll new arrivals right'),
             'tone': 'blue',
-            'products': [_product(request, product) for product in _new_arrivals()],
+            'products': [_product(request, product) for product in arrivals],
         },
         'aurora': _aurora(loc),
         'stories': _stories(loc),
@@ -119,6 +123,7 @@ def _labels() -> dict:
         'heroPlaceholder': _('Hero image — add slides in Staff → Shop home'),
         'editProduct': 'Edit product',
         'comingSoon': 'Coming soon · Pre-order',
+        'newInStock': pgettext('product tile', 'New'),
         'storyFallback': _('Ten Rivals'),
     }
 
@@ -294,6 +299,7 @@ def _product(request, product) -> dict:
         'color': product.color or '',
         'short': product.short_description or '',
         'type': product.get_type_display(),
+        'isNew': product.is_new_in_stock,
         'image': _picture(
             product.main_image,
             640,
