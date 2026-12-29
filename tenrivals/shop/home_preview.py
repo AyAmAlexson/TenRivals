@@ -124,6 +124,7 @@ def _labels() -> dict:
         'editProduct': 'Edit product',
         'comingSoon': 'Coming soon · Pre-order',
         'newInStock': pgettext('product tile', 'New'),
+        'sale': pgettext('product tile', 'Sale'),
         'storyFallback': _('Ten Rivals'),
     }
 
@@ -300,6 +301,7 @@ def _product(request, product) -> dict:
         'short': product.short_description or '',
         'type': product.get_type_display(),
         'isNew': product.is_new_in_stock,
+        'isSale': price['kind'] == 'sale' and product.actual_price < product.initial_price,
         'image': _picture(
             product.main_image,
             640,

@@ -29,6 +29,7 @@ from shop.stock_receipts import receive_stock_batch, undo_stock_receipt
 from shop.stock_units import assign_received_on, at_noon, sync_on_hand_gaps
 
 CHIP = 'class="product-tile__chip"'
+SALE_CHIP = 'class="product-tile__chip product-tile__chip--sale"'
 TODAY = date(2026, 12, 29)
 
 
@@ -282,19 +283,56 @@ class NewInStockTests(TestCase):
         self.assertIn('Fresh Vitrine', everything)
         self.assertEqual(everything.count(CHIP), 1)
 
-    def test_chip_and_sale_price_share_a_tile(self):
+    def test_new_and_sale_chips_follow_each_other(self):
         product = self._product(actual_price=Decimal('30.00'))
         self._receive(product, timezone.now())
         html = self._get('/ge_en/shop/stock/')
         self.assertEqual(html.count(CHIP), 1)
+        self.assertEqual(html.count(SALE_CHIP), 1)
+        self.assertLess(html.index(CHIP), html.index(SALE_CHIP))
         self.assertIn('product-tile__price--sale">30.00', html)
         self.assertIn('product-tile__price-old">40.00', html)
 
-    def test_chip_is_localized(self):
-        self._receive(self._product(), timezone.now())
-        for locale, label in (('ge_en', 'New'), ('ge_ru', 'Новое'), ('ge_ka', 'ახალი')):
+    def test_sale_chip_needs_a_lower_price_and_stock(self):
+        self._product('Fresh Discount', listing=2, actual_price=Decimal('30.00'))
+        html = self._get('/ge_en/shop/stock/')
+        self.assertEqual(html.count(SALE_CHIP), 1)
+        self.assertNotIn(CHIP, html)
+        Product.objects.update(actual_price=Decimal('40.00'))
+        self.assertNotIn(SALE_CHIP, self._get('/ge_en/shop/stock/'))
+        Product.objects.update(actual_price=None)
+        self.assertNotIn(SALE_CHIP, self._get('/ge_en/shop/stock/'))
+        Product.objects.update(actual_price=Decimal('30.00'))
+        ProductListing.objects.update(quantity=0)
+        self.assertNotIn(SALE_CHIP, self._get('/ge_en/shop/stock/'))
+
+    def test_sale_chip_on_preorder_tiles_with_a_price(self):
+        product = Product.objects.create(
+            name='Fresh Preorder',
+            type=ProductType.ACCESSORIES,
+            initial_price=Decimal('40.00'),
+            actual_price=Decimal('30.00'),
+        )
+        listing = ProductListing.objects.create(
+            product=product, channel=ProductListingChannel.PREORDER, quantity=2
+        )
+        url = '/ge_en/shop/search/?q=Fresh&channel=preorder'
+        self.assertEqual(self._get(url).count(SALE_CHIP), 1)
+        listing.quantity = 0
+        listing.save()
+        self.assertNotIn(SALE_CHIP, self._get(url))
+
+    def test_chips_are_localized(self):
+        self._receive(self._product(actual_price=Decimal('30.00')), timezone.now())
+        for locale, new, sale in (
+            ('ge_en', 'New', 'Sale'),
+            ('ge_ru', 'Новое', 'Скидка'),
+            ('ge_ka', 'ახალი', 'აქცია'),
+        ):
             with self.subTest(locale=locale):
-                self.assertIn(f'{CHIP}>{label}</span>', self._get(f'/{locale}/shop/stock/'))
+                html = self._get(f'/{locale}/shop/stock/')
+                self.assertIn(f'{CHIP}>{new}</span>', html)
+                self.assertIn(f'{SALE_CHIP}>{sale}</span>', html)
 
     def test_query_count_does_not_grow_with_products(self):
         def count() -> int:

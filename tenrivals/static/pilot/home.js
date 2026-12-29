@@ -797,13 +797,17 @@ function ProductTile({ product, labels }) {
       ` : null}
       <a className="product-tile__link" href=${product.href}>
         <div className="product-tile__media">
+          <div className="product-tile__chips">
+            ${product.isNew ? html`<span className="product-tile__chip">${labels.newInStock}</span>` : null}
+            ${product.isSale ? html`<span className="product-tile__chip product-tile__chip--sale">${labels.sale}</span>` : null}
+          </div>
           ${product.image
             ? html`<${Picture} image=${product.image} />`
             : html`<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" style=${{ opacity: 0.35 }}><rect x="8" y="12" width="32" height="28" rx="2" stroke="currentColor" strokeWidth="1.5" /><path d="M8 32l8-8 6 6 8-10 10 12" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><circle cx="18" cy="20" r="3" stroke="currentColor" strokeWidth="1.5" /></svg>`}
         </div>
         <div className="product-tile__meta">
           <div className="product-tile__body">
-            ${product.brand || product.isNew ? html`<p className="product-tile__brand">${product.brand}${product.isNew ? html` <span className="product-tile__chip">${labels.newInStock}</span>` : null}</p>` : null}
+            ${product.brand ? html`<p className="product-tile__brand">${product.brand}</p>` : null}
             <p className="product-tile__model">${product.name}</p>
             ${product.color ? html`<p className="product-tile__color">${product.color}</p>` : null}
             ${product.short ? html`<p className="product-tile__short">${product.short}</p>` : null}

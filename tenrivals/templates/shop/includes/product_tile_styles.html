@@ -31,6 +31,7 @@
   }
   .product-tile__link:hover .product-tile__model{color:var(--tile-accent, #B20009)}
   .product-tile__media{
+    position:relative;
     aspect-ratio:1/1;
     background:var(--tile-photo-bg, #fff);
     display:flex; align-items:center; justify-content:center;
@@ -57,12 +58,17 @@
     color:var(--tile-muted, #64748b);
     margin:0 0 6px;
   }
+  .product-tile__chips{
+    position:absolute; top:8px; left:8px; right:8px; z-index:1;
+    display:flex; flex-wrap:wrap; gap:4px;
+  }
   .product-tile__chip{
-    display:inline-block; vertical-align:middle; margin:-3px 0 -2px; padding:3px 6px 2px;
-    border:1px solid currentColor; background:#fff; color:#334155;
-    font-family:'Saira',system-ui,sans-serif; font-size:10px; font-weight:800; line-height:1;
+    padding:5px 8px 4px;
+    background:#0f766e; color:#fff;
+    font-size:11px; font-weight:800; line-height:1;
     text-transform:uppercase; letter-spacing:.1em; white-space:nowrap;
   }
+  .product-tile__chip--sale{background:var(--tile-accent, #B20009)}
   .product-tile__model{
     font-size:14px; font-weight:400; line-height:1.4;
     color:var(--tile-ink, #1a1a1a);
@@ -96,6 +102,8 @@
     .product-grid{grid-template-columns:repeat(2, 1fr); gap:14px 12px}
     .product-tile{padding:14px 12px}
     .product-tile__meta{padding-top:14px}
+    .product-tile__chips{top:4px; left:4px; right:4px}
+    .product-tile__chip{padding:4px 6px 3px; font-size:10px; letter-spacing:.06em}
     .product-tile__model{font-size:13px}
   }
 </style>

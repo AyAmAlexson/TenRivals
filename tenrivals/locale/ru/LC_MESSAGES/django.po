@@ -135,6 +135,11 @@ msgctxt "product tile"
 msgid "New"
 msgstr "Новое"
 
+#: shop/home_preview.py templates/shop/includes/product_tile.html
+msgctxt "product tile"
+msgid "Sale"
+msgstr "Скидка"
+
 #: shop/home_preview.py:95
 msgid "New Arrivals"
 msgstr "Новинки"

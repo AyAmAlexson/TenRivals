@@ -10,6 +10,10 @@
   {% endif %}
   <a class="product-tile__link" href="{% shop_url 'shop:product_detail' p.pk %}{% if browse_mode == 'preorder' %}?channel=preorder{% elif qty > 0 or p.in_stock %}{% else %}?channel=preorder{% endif %}">
     <div class="product-tile__media">
+      <div class="product-tile__chips">
+        {% if p.is_new_in_stock and browse_mode != 'preorder' %}<span class="product-tile__chip">{% trans "New" context "product tile" %}</span>{% endif %}
+        {% if p.actual_price and p.actual_price < p.initial_price %}{% if browse_mode == 'preorder' and po > 0 or browse_mode != 'preorder' and qty > 0 %}<span class="product-tile__chip product-tile__chip--sale">{% trans "Sale" context "product tile" %}</span>{% endif %}{% endif %}
+      </div>
       {% if p.main_image %}
       {% image_rendition p.main_image 640 as pic %}
       {% if browse_mode == 'home' %}
@@ -27,11 +31,7 @@
     </div>
     <div class="product-tile__meta">
       <div class="product-tile__body">
-        {% if p.is_new_in_stock and browse_mode != 'preorder' %}
-        <p class="product-tile__brand">{{ p.brand|default:'' }} <span class="product-tile__chip">{% trans "New" context "product tile" %}</span></p>
-        {% elif p.brand %}
-        <p class="product-tile__brand">{{ p.brand }}</p>
-        {% endif %}
+        {% if p.brand %}<p class="product-tile__brand">{{ p.brand }}</p>{% endif %}
         <p class="product-tile__model">{{ p.name }}</p>
         {% if p.color %}
         <p class="product-tile__color">{{ p.color }}</p>
